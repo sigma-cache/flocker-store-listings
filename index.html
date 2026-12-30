@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Flocker · Listing previews</title>
+    <link rel="icon" href="assets/icons/flocker-wing.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="views.css" />
+    <script defer src="content.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="views.js"></script>
+    <script defer src="preview.js"></script>
+  </head>
+  <body>
+    <div class="workspace">
+      <aside class="workbench" aria-label="Preview controls">
+        <div class="workbench-brand">
+          <img src="assets/icons/flocker-wing.svg" alt="" /> Flocker
+        </div>
+        <h1>Listing previews</h1>
+        <p>Pick a screen, then open it in capture view.</p>
+        <nav id="screen-picker" aria-label="Screens"></nav>
+        <div class="workbench-controls">
+          <a id="capture-link" href="?capture=1#feed">Open capture view</a>
+          <a id="listing-link" href="?listing=1#feed/pool">Open listing view</a>
+          <a href="edit.html">Edit content &amp; photos</a>
+          <button type="button" data-action="reset">Reset demo activity</button>
+        </div>
+      </aside>
+      <header class="listing-copy" id="listing-copy" hidden><h1></h1></header>
+      <main class="phone" aria-label="Flocker mobile preview">
+        <div id="screen" class="screen"></div>
+        <div id="app-tabs"></div>
+        <div id="toast" class="toast" role="status" hidden></div>
+        <dialog id="overlay" aria-label="Flocker actions" tabindex="-1"></dialog>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+.editor-body {
+  background: #ebedf6;
+}
+.editor {
+  width: min(100% - 20px, 660px);
+  margin: 20px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 9px 38px #161e4612;
+}
+.editor header {
+  margin-bottom: 18px;
+}
+.editor header a {
+  font-size: 12px;
+  color: var(--brand);
+}
+.editor h1 {
+  margin: 6px 0 2px;
+  font-size: 24px;
+  font-weight: 600;
+}
+.editor p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.edit-label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.edit-label input,
+.edit-label select,
+.edit-label textarea {
+  padding: 8px 9px;
+  min-width: 0;
+  background: #f4f6fa;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.edit-label textarea {
+  min-height: 66px;
+  resize: vertical;
+}
+.editor-photo {
+  display: grid;
+  gap: 8px;
+  padding: 9px;
+  margin: 0 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.editor-photo legend {
+  padding: 0 3px;
+  font-size: 12px;
+}
+.editor-photo img {
+  width: 95px;
+  aspect-ratio: 1;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.editor-photo-inputs {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr);
+  gap: 10px;
+}
+.editor-photo-inputs .edit-label {
+  margin-bottom: 5px;
+}
+.edit-actions {
+  display: flex;
+  gap: 7px;
+  margin: 14px 0 8px;
+}
+#edit-status {
+  margin-top: 8px;
+  color: var(--brand);
+  min-height: 18px;
+}
+
+.add-photo {
+  padding: 0 12px;
+}
+.remove-photo {
+  color: var(--brand);
+  font-size: 12px;
+  min-height: 30px;
+}

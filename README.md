@@ -1,0 +1,50 @@
+# Flocker App Store screenshot kit
+
+Open **index.html** in Chrome or Safari. The preview and editor work from local files and use fictional demo accounts and activity.
+
+For a fresh clone, copy `assets/events/` and `assets/people/` from your private, licensed screenshot-kit handoff. The public repository includes the code, interface graphics, fonts, and `assets/SOURCES.md`. The event photos and portraits stay in the local checkout.
+
+## Choose a screen
+
+- **Events** use a shared feed-card layout. Golden Hour Pool Party is live, Taco Tuesday is an invitation, Rooftop Soccer requests approval, and Campfire & Guitar has ended. Each card links to its event details and guest list. Scroll the feed or use the left-hand picker.
+- **Posts** use a shared layout with a different photo and caption for each gathering. These are moments from past gatherings. The campfire recap also links to its ended event. Posts have likes and comments. Events have RSVPs.
+- **Other screenshots** include Profile with Attending and Saved, Friends, Inbox with Activity and Messages, event chat, Event Review, and the RSVP popup. Tap a portrait to open its profile, or tap the event title to reach details.
+- **Open capture view** shows only the app screen. **Open listing view** adds the editable headline and background. The listing design can say “Discover events near you” above the app UI.
+
+## Edit photos and words
+
+1. Open **Edit content & photos**. Pick an event, post, person or listing shot.
+2. Edit its words or choose an image from your computer. Use the two percentages to move the crop focus left/right and up/down. For faces, start with a square that leaves room around the head. The editor makes a centered square when it imports a new portrait. A separate profile cover can use a taller crop.
+3. Choose **Download content.js** and replace the folder’s existing `content.js` with it. Rename browser downloads such as `content (1).js` to `content.js` before replacing the original. Open or reload **index.html** to review the result.
+4. Open the listing shot in the editor to update its headline, description and photo sources. **Download shot notes** makes a Markdown copy of those fields.
+
+You can also open `content.js` in any text editor. Change the `images` or `photo` paths to use another bundled photo, or copy an asset into `assets` and use its relative path. Use **Four faces on the feed card** in the editor to choose the featured guests. In the source, `guests`, `maybe`, `host` and `featuredGuests` control who appears. `people` stores names and photos shared across screens. `posts` holds each independent recap. `listing` holds the outer layout’s text and photo notes. `initial` controls the starting saves and RSVP answers. Use **Reset demo activity** after changing those defaults. Prototype behavior and layout live in `preview.js`, `views.js`, `style.css` and `views.css`.
+
+## Generate screenshots
+
+The exporter writes iPhone and Android PNGs to `exports/`, with a `.txt` beside each PNG. Each text file records the description, route, source images and corresponding license references. Treat the supplied images as draft creative for review.
+
+For an individual crop, use capture or listing view, set the browser’s responsive viewport, and use its device screenshot command. For a repeatable batch, use the optional exporter with a local installation of Node and Playwright. The previews and editor do not depend on Playwright.
+
+```sh
+node capture.mjs ios listing                 # 1320 × 2868
+node capture.mjs android listing             # 1080 × 1920
+node capture.mjs ios capture                 # app screen alone
+node capture.mjs ios listing feed/pool       # just the selected shot
+```
+
+Install Playwright in a separate tools folder if you do not already have it, then use `npx playwright install chromium` there. Set `PLAYWRIGHT_MODULE` to that folder’s `node_modules/playwright` path when running the exporter. `CHROME_BIN` can point at a local Chrome executable. Set `FLOCKER_SHOT_DIR` to write exports to a different folder. Batch output starts from the scripted RSVP and save defaults so the same edit gives the same result.
+
+Confirm the slots your listing needs before uploading. [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [Google Play preview asset guidelines](https://support.google.com/googleplay/android-developer/answer/9866151)
+
+## Image sources
+
+The covers and post crops use four stock photos purchased for the Flocker video project. The handoff is for Flocker collaborators working under the applicable asset license terms. The portraits are face-centered crops from the supplied Pexels photos. The original portrait files are in the local photo library. `assets/SOURCES.md` records the supplier and license source. Keep the source page, creator, access date and applicable license or identifiable-person permission with each replacement. Avoid implying that any stock model uses or endorses Flocker. [Pexels license](https://www.pexels.com/license/)
+
+The web views use Flocker’s typography, colors and screen conventions from the mobile source. They model selected local interactions for screenshot production. Compare final selections with the app build you plan to submit.
+
+## Local photo library
+
+The local `photo-library` folder holds the selected portraits and their source notes, the original Pexels downloads, and original copies of the four event photographs used in the kit. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The photo library, browser photos, and generated exports are Git-ignored.
+
+The initial screenshot drafts and standalone handoff ZIP are in Downloads. Open this checkout’s `index.html` to work on the listing or use the export commands above to generate a new set.
