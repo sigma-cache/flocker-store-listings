@@ -24,6 +24,18 @@
         >Choose what to edit
         <select id="record-picker"></select
       ></label>
+      <details class="portrait-browser" id="portrait-browser">
+        <summary>Browse portraits</summary>
+        <label class="edit-label" for="portrait-filter">Show portraits</label>
+        <select id="portrait-filter">
+          <option value="">All portraits</option>
+          <option value="men">Men</option>
+          <option value="women">Women</option>
+          <option value="unsorted">Unsorted</option>
+        </select>
+        <div class="portrait-grid" id="portrait-grid"></div>
+        <p id="portrait-empty" hidden>No portraits in this group.</p>
+      </details>
       <form id="edit-form"></form>
       <div class="edit-actions">
         <button type="button" id="download-content" class="primary-button">

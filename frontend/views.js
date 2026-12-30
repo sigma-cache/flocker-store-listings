@@ -924,30 +924,39 @@
     const photo = fold.querySelector("img");
     const column = fold.querySelector(".zoe-profile-compact-text");
     const page = root.querySelector(".zoe-profile");
-    const statsHeight = 89;
-    const card = [page.clientWidth - 20, page.clientHeight - statsHeight];
     const bio = fold.querySelector("[data-folded-bio]");
-    const size = () => {
-      const width = Math.min(
-        (card[0] * column.offsetHeight) / card[1],
-        page.clientWidth - 10 - 9 - 140,
-      );
-      photo.style.width = `${width}px`;
-      photo.style.height = `${(width * card[1]) / card[0]}px`;
-      photo.style.borderRadius = `${width * 0.24}px`;
-    };
-    size();
-    if (bio && bio.offsetHeight > 37) {
-      const words = bio.dataset.foldedBio.split(" ");
-      do {
-        words.pop();
-        bio.textContent = `${words.join(" ")}… `;
+    const measure = () => {
+      if (!fold.isConnected) return;
+      // Use the same starting geometry even when a tab was opened before the font loaded.
+      photo.removeAttribute("style");
+      if (bio) bio.textContent = bio.dataset.foldedBio;
+      const cardWidth = page.clientWidth - 20;
+      const cardHeight = page.clientHeight - 89;
+      if (cardWidth <= 0 || cardHeight <= 0) return;
+      const size = () => {
+        const width = Math.min(
+          (cardWidth * column.offsetHeight) / cardHeight,
+          page.clientWidth - 10 - 9 - 140,
+        );
+        photo.style.width = `${width}px`;
+        photo.style.height = `${(width * cardHeight) / cardWidth}px`;
+        photo.style.borderRadius = `${width * 0.24}px`;
+      };
+      size();
+      if (bio && bio.offsetHeight > 37) {
+        const words = bio.dataset.foldedBio.split(" ");
         const more = document.createElement("b");
         more.textContent = "more";
-        bio.append(more);
-      } while (bio.offsetHeight > 37 && words.length > 1);
-    }
-    size();
+        do {
+          words.pop();
+          bio.textContent = `${words.join(" ")}… `;
+          bio.append(more);
+        } while (bio.offsetHeight > 37 && words.length > 1);
+      }
+      size();
+    };
+    measure();
+    document.fonts?.ready.then(() => requestAnimationFrame(measure));
   }
 
   function bind(root, ctx) {

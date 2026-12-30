@@ -91,3 +91,59 @@
   font-size: 12px;
   min-height: 30px;
 }
+
+
+.portrait-browser {
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px;
+}
+.portrait-browser summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.portrait-browser .edit-label {
+  display: inline-block;
+  margin: 10px 5px 0 0;
+}
+.portrait-browser select {
+  font-size: 13px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  max-height: min(40vh, 280px);
+  overflow-y: auto;
+  padding: 3px;
+}
+.portrait-option {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.portrait-option:hover,
+.portrait-option[aria-current="true"] {
+  background: var(--raised);
+  border-color: var(--line);
+}
+.portrait-option[aria-current="true"] {
+  border-color: var(--blue);
+}
+.portrait-option img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 5px;
+}

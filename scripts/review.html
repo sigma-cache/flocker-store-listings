@@ -375,8 +375,9 @@
           const [platform, id, scope] = location.hash.slice(1).split("/");
           const group =
             groups.find((item) => item.id === platform) || groups[0];
-          const shot = group.shots.find((item) => item.id === id) || group.shots[0];
-          return { group, shot, scope: scope === "all" ? "all" : shot.category };
+          const requested = group.shots.find((item) => item.id === id);
+          const shot = requested || group.shots[0];
+          return { group, shot, scope: scope === "all" || !requested ? "all" : shot.category };
         }
 
         function shotLink(group, shot, scope) {
@@ -390,8 +391,8 @@
           if (lastPlatform !== group.id) {
             const options = [...new Set(group.shots.map((item) => item.category))];
             category.replaceChildren(
-              ...options.map((name) => new Option(name, name)),
               new Option("All screenshots", "all"),
+              ...options.map((name) => new Option(name, name)),
             );
           }
           category.value = scope;

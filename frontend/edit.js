@@ -3,6 +3,10 @@
   const form = document.querySelector("#edit-form");
   const picker = document.querySelector("#record-picker");
   const status = document.querySelector("#edit-status");
+  const portraitBrowser = document.querySelector("#portrait-browser");
+  const portraitFilter = document.querySelector("#portrait-filter");
+  const portraitGrid = document.querySelector("#portrait-grid");
+  const portraitEmpty = document.querySelector("#portrait-empty");
   const records = {
     events: data.events,
     posts: data.posts,
@@ -58,6 +62,39 @@
     });
     picker.append(group);
   }
+  function showPortraits() {
+    if (!portraitBrowser.open) return;
+    const filter = portraitFilter.value;
+    const candidates = records.people
+      .map((person, index) => ({ person, index }))
+      .filter(({ person }) => !filter || (person.portraitGroup || "unsorted") === filter)
+      .sort((a, b) => a.person.name.localeCompare(b.person.name));
+    portraitGrid.replaceChildren(
+      ...candidates.map(({ person, index }) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "portrait-option";
+        const value = `people/${index}`;
+        if (picker.value === value) button.setAttribute("aria-current", "true");
+        const image = document.createElement("img");
+        image.src = person.photo;
+        image.alt = "";
+        image.loading = "lazy";
+        button.append(image, person.name);
+        button.addEventListener("click", () => {
+          picker.value = value;
+          render();
+          form.querySelector("input")?.focus();
+        });
+        return button;
+      }),
+    );
+    portraitEmpty.hidden = candidates.length > 0;
+  }
+  portraitBrowser.addEventListener("toggle", showPortraits);
+  portraitFilter.addEventListener("change", showPortraits);
+  if (new URLSearchParams(location.search).has("portraits")) portraitBrowser.open = true;
+
   function labelled(label, input) {
     const outer = document.createElement("label");
     outer.className = "edit-label";
@@ -76,15 +113,20 @@
     input.value = value;
     input.addEventListener("input", () => {
       record[key] = numeric ? Number(input.value) : input.value;
+      if (key === "name") {
+        picker.selectedOptions[0].textContent = record.name;
+        showPortraits();
+      }
     });
     return labelled(label, input);
   }
   function selectField(label, record, key, options) {
     const select = document.createElement("select");
     for (const [value, name] of options) select.append(option(value, name));
-    select.value = record[key];
+    select.value = record[key] ?? "";
     select.addEventListener("change", () => {
       record[key] = select.value;
+      if (key === "portraitGroup") showPortraits();
     });
     return labelled(label, select);
   }
@@ -118,6 +160,7 @@
     const set = (value) => {
       if (square) record[personKey] = value;
       else record.images[index] = value;
+      if (personKey === "photo") showPortraits();
     };
     const outer = document.createElement("fieldset");
     outer.className = "editor-photo";
@@ -270,8 +313,18 @@
       });
       form.append(add);
     }
-    if (type === "people")
-      form.append(photoField(record, 0, "photo"), photoField(record, 0, "profilePhoto"));
+    if (type === "people") {
+      form.append(
+        selectField("Portrait group", record, "portraitGroup", [
+          ["", "Unsorted"],
+          ["men", "Men"],
+          ["women", "Women"],
+        ]),
+        photoField(record, 0, "photo"),
+        photoField(record, 0, "profilePhoto"),
+      );
+    }
+    showPortraits();
     if (type === "listing")
       form.append(
         selectField("Background", record, "tone", [

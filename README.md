@@ -44,7 +44,7 @@ Install Playwright in a separate tools folder if you do not already have it, the
 
 ## Review screenshots on desktop
 
-Open `app-previews/index.html` in your checkout. Choose a category and then a thumbnail on the left. The selected image fits the right pane. Choose **All screenshots** to browse the complete set for the current platform. Use **Download PNG** for the original image and **Image notes** for its source record.
+Open `app-previews/index.html` in your checkout. Choose a category and then a thumbnail on the left. The selected image fits the right pane. **All screenshots** is the default and shows the complete set for the current platform. Use **Download PNG** for the original image and **Image notes** for its source record.
 
 If the gallery is missing or the screenshots have changed, generate them in listing mode and run `node scripts/review.mjs`. The HTML and its companion `review-images.js` must stay together.
 
@@ -111,7 +111,7 @@ The web views use Flocker’s typography, colors and screen conventions from the
 
 The local `photo-library` folder holds the selected portraits and their source notes, the original Pexels downloads, and original copies of the four event photographs used in the kit. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The photo library, browser photos, and generated exports are Git-ignored.
 
-The remaining portrait originals and their local source notes are together in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
+In the editor, open **Browse portraits** to filter the demo portraits by Men, Women, or Unsorted. Select a thumbnail to edit its fictional profile. The remaining portrait originals and their local source notes are together in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
 
 The preview’s event-card rail uses a white wing until Going and a blue wing for Going. The RSVP popup and bottom sheet offer the usual choices.
 

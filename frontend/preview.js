@@ -481,6 +481,8 @@
       !(route === "inbox" && ["activity", "new"].includes(id)) &&
       !(route === "profile" && actualId && actualId !== data.me);
     main.classList.toggle("has-tabs", showTabs);
+    // The folded profile measures its viewport while binding. Set the tab height first.
+    renderTabs(route, showTabs);
     if (route === "feed") screen.innerHTML = feed();
     else if (route === "event" && event(id))
       screen.innerHTML = eventPage(event(id));
@@ -494,7 +496,6 @@
     } else
       screen.innerHTML =
         '<header class="plain-header"><h1>Screen unavailable</h1></header><a class="return-home" href="#feed">Back to the feed</a>';
-    renderTabs(route, showTabs);
     if (route === "feed") {
       const viewport = screen.querySelector(".feed-scroll");
       const cards = [...viewport.children];

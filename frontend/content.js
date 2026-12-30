@@ -2,6 +2,7 @@ window.flockerContent = {
   me: "maya",
   people: {
     maya: {
+      portraitGroup: "women",
       name: "Mia Reyes",
       handle: "miareyes",
       photo: "assets/people/kaboompics-32723.jpg",
@@ -10,6 +11,7 @@ window.flockerContent = {
       mutuals: 0,
     },
     sofia: {
+      portraitGroup: "women",
       name: "Sofia Reyes",
       handle: "sofiareyes",
       photo: "assets/people/5945056.jpg",
@@ -17,6 +19,7 @@ window.flockerContent = {
       mutuals: 5,
     },
     theo: {
+      portraitGroup: "men",
       name: "Theo Park",
       handle: "theopark",
       photo: "assets/people/cast-19.jpg",
@@ -25,6 +28,7 @@ window.flockerContent = {
       mutuals: 4,
     },
     jules: {
+      portraitGroup: "men",
       name: "Jules Rivera",
       handle: "julesrivera",
       photo: "assets/people/cast-01.jpg",
@@ -33,18 +37,20 @@ window.flockerContent = {
       mutuals: 6,
     },
     lena: {
+      portraitGroup: "women",
       name: "Lena Brooks",
       handle: "lenabrooks",
       photo: "assets/people/13723210.jpg",
       mutuals: 3,
     },
-    nia: { name: "Nia James", handle: "niajames", photo: "assets/people/7502617.jpg", mutuals: 3 },
-    dev: { name: "Dev Shah", handle: "devshah", photo: "assets/people/40071012.jpg", mutuals: 2 },
-    ari: { name: "Ari Lane", handle: "arilane", photo: "assets/people/34942519.jpg", mutuals: 4 },
-    ro: { name: "Ro Allen", handle: "roallen", photo: "assets/people/18846710.jpg", mutuals: 1 },
-    izzy: { name: "Izzy Hart", handle: "izzyhart", photo: "assets/people/6370307.jpg", mutuals: 6 },
-    noa: { name: "Noa Kim", handle: "noakim", photo: "assets/people/35121651.jpg", mutuals: 2 },
+    nia: { portraitGroup: "women", name: "Nia James", handle: "niajames", photo: "assets/people/7502617.jpg", mutuals: 3 },
+    dev: { portraitGroup: "men", name: "Dev Shah", handle: "devshah", photo: "assets/people/40071012.jpg", mutuals: 2 },
+    ari: { portraitGroup: "men", name: "Ari Lane", handle: "arilane", photo: "assets/people/34942519.jpg", mutuals: 4 },
+    ro: { portraitGroup: "women", name: "Ro Allen", handle: "roallen", photo: "assets/people/18846710.jpg", mutuals: 1 },
+    izzy: { portraitGroup: "women", name: "Izzy Hart", handle: "izzyhart", photo: "assets/people/6370307.jpg", mutuals: 6 },
+    noa: { portraitGroup: "women", name: "Noa Kim", handle: "noakim", photo: "assets/people/35121651.jpg", mutuals: 2 },
     bea: {
+      portraitGroup: "women",
       name: "Bea Morales",
       handle: "beamorales",
       photo: "assets/people/cast-08.jpg",
@@ -53,13 +59,15 @@ window.flockerContent = {
       mutuals: 3,
     },
     june: {
+      portraitGroup: "men",
       name: "June Bell",
       handle: "junebell",
       photo: "assets/people/12772053.jpg",
       mutuals: 1,
     },
-    sam: { name: "Sam Vega", handle: "samvega", photo: "assets/people/29848434.jpg", mutuals: 2 },
+    sam: { portraitGroup: "women", name: "Sam Vega", handle: "samvega", photo: "assets/people/29848434.jpg", mutuals: 2 },
     kai: {
+      portraitGroup: "men",
       name: "Kai Ellis",
       handle: "kaiellis",
       photo: "assets/people/cast-10.jpg",
@@ -67,8 +75,9 @@ window.flockerContent = {
       bio: "Usually the person laughing off-camera.",
       mutuals: 5,
     },
-    ren: { name: "Ren Ortiz", handle: "renortiz", photo: "assets/people/27623271.jpg", mutuals: 2 },
+    ren: { portraitGroup: "women", name: "Ren Ortiz", handle: "renortiz", photo: "assets/people/27623271.jpg", mutuals: 2 },
     emma: {
+      portraitGroup: "women",
       name: "Emma Reed",
       handle: "emmareed",
       photo: "assets/people/cast-02.jpg",
@@ -77,6 +86,7 @@ window.flockerContent = {
       mutuals: 3,
     },
     kate: {
+      portraitGroup: "women",
       name: "Kate Miller",
       handle: "katemiller",
       photo: "assets/people/cast-03.jpg",
@@ -85,6 +95,7 @@ window.flockerContent = {
       mutuals: 4,
     },
     ben: {
+      portraitGroup: "men",
       name: "Ben Foster",
       handle: "benfoster",
       photo: "assets/people/cast-04.jpg",
@@ -93,6 +104,7 @@ window.flockerContent = {
       mutuals: 1,
     },
     dan: {
+      portraitGroup: "men",
       name: "Dan Kim",
       handle: "dankim",
       photo: "assets/people/cast-05.jpg",
@@ -101,6 +113,7 @@ window.flockerContent = {
       mutuals: 2,
     },
     mia: {
+      portraitGroup: "women",
       name: "Mia Ortiz",
       handle: "miaortiz",
       photo: "assets/people/cast-06.jpg",
@@ -109,6 +122,7 @@ window.flockerContent = {
       mutuals: 3,
     },
     jack: {
+      portraitGroup: "men",
       name: "Jack Hayes",
       handle: "jackhayes",
       photo: "assets/people/cast-07.jpg",
@@ -117,6 +131,7 @@ window.flockerContent = {
       mutuals: 4,
     },
     malik: {
+      portraitGroup: "men",
       name: "Malik Brooks",
       handle: "malikbrooks",
       photo: "assets/people/cast-09.jpg",
@@ -125,6 +140,7 @@ window.flockerContent = {
       mutuals: 2,
     },
     elle: {
+      portraitGroup: "women",
       name: "Elle Morgan",
       handle: "ellemorgan",
       photo: "assets/people/cast-11.jpg",
@@ -133,6 +149,7 @@ window.flockerContent = {
       mutuals: 4,
     },
     jay: {
+      portraitGroup: "men",
       name: "Jay Carter",
       handle: "jaycarter",
       photo: "assets/people/cast-12.jpg",
@@ -141,6 +158,7 @@ window.flockerContent = {
       mutuals: 1,
     },
     ivy: {
+      portraitGroup: "women",
       name: "Ivy Lane",
       handle: "ivylane",
       photo: "assets/people/cast-13.jpg",
@@ -149,6 +167,7 @@ window.flockerContent = {
       mutuals: 2,
     },
     alex: {
+      portraitGroup: "women",
       name: "Alex Park",
       handle: "alexpark",
       photo: "assets/people/cast-14.jpg",
@@ -157,6 +176,7 @@ window.flockerContent = {
       mutuals: 3,
     },
     claire: {
+      portraitGroup: "women",
       name: "Claire Walsh",
       handle: "clairewalsh",
       photo: "assets/people/cast-15.jpg",
@@ -165,6 +185,7 @@ window.flockerContent = {
       mutuals: 4,
     },
     liv: {
+      portraitGroup: "women",
       name: "Liv Baker",
       handle: "livbaker",
       photo: "assets/people/cast-16.jpg",
@@ -173,6 +194,7 @@ window.flockerContent = {
       mutuals: 1,
     },
     leo: {
+      portraitGroup: "men",
       name: "Leo Cruz",
       handle: "leocruz",
       photo: "assets/people/cast-17.jpg",
@@ -181,6 +203,7 @@ window.flockerContent = {
       mutuals: 2,
     },
     ava: {
+      portraitGroup: "women",
       name: "Ava Cole",
       handle: "avacole",
       photo: "assets/people/unsplash-Ll9YOG20UFI.jpg",
@@ -189,6 +212,7 @@ window.flockerContent = {
       mutuals: 3,
     },
     tess: {
+      portraitGroup: "women",
       name: "Tess Diaz",
       handle: "tessdiaz",
       photo: "assets/people/kaboompics-39640.jpg",
@@ -197,6 +221,7 @@ window.flockerContent = {
       mutuals: 3,
     },
     nina: {
+      portraitGroup: "women",
       name: "Nina Lee",
       handle: "ninalee",
       photo: "assets/people/kaboompics-41532.jpg",
@@ -205,6 +230,7 @@ window.flockerContent = {
       mutuals: 4,
     },
     max: {
+      portraitGroup: "men",
       name: "Max Santos",
       handle: "maxsantos",
       photo: "assets/people/17910791.jpg",
