@@ -1,40 +1,30 @@
 ---
 name: flocker-listing-workflow
-description: Maintain Flocker's local App Store and Google Play screenshot kit, from staging events and portraits to matching the native app, exporting images, and handing the gallery to a designer. Use for listing artwork, screenshot parity, and the offline editor or review gallery.
+description: Make Flocker’s App Store and Google Play screenshots with pixel-perfect native UI, selected stock photos, and editable demo copy. Use when staging screenshots, refreshing native screens, or updating the editor and gallery.
 ---
 
 # Flocker listing workflow
 
-The listing gives someone a quick, honest look at finding events and people on Flocker. Keep the product screen recognizable, make the scene worth looking at, and make the result reproducible for the next person. The [README](../../README.md) holds the editor, simulator, export, and handoff steps.
+Make beautiful, idealized App Store and Google Play screenshots. Reproduce the actual Flocker app pixel for pixel on iOS and Android. Inside the app screen, change the backgrounds, faces, and demo wording. Match the native typography, sizes, weights, colors, spacing, icons, and layout. Put marketing headlines such as “Discover events near you” outside the app screen.
 
-## Agree on what should change
+## Start with the actual app
 
-Identify the screenshot or interaction, the outcome the user wants, the reference they trust, and what they have already approved. State how you will tell the change worked. Use the current preview and the latest review notes as the starting point. Preserve shots outside the requested edit and record any newly approved choice with its review. A crop request, a browser layout complaint, and a native app bug can look similar in a PNG but call for different fixes. Confirm the intended scope when the distinction would change the product or invalidate approved artwork.
+- Open the matching screen and state in both simulators. Use the native source for glyphs, dimensions, fonts, and layout. Use captures from the app build you plan to submit to check the result. Match device size, theme, tab, scroll position, and open menu. Compare the whole app screen at matching dimensions and inspect the final PNG. Scale the whole app screen as one unit inside the listing artwork.
+- On feed cards, check the host portrait above the right rail, the size and placement of every glyph and count, and the bottom tabs. The feed has a filter at the top and Search in the bottom bar. Event cards keep Details visible and show time, place, and Going and Maybe counts when present.
+- Keep the native RSVP choices in the feed popup and Event Details bottom sheet, including the question mark for Maybe.
+- Compare Profile Events and Saved after layout settles. The compact portrait should stay the same size when switching tabs. Reproduce a suspected app bug in the native app before opening a separate native PR.
+- Record the native commit, devices, and screens checked. Verify each changed screen on both platforms before claiming pixel parity.
 
-## Use the running app as the reference
+Jason approved three display differences for the listing. Use a blue wing for Going and a white wing for the other feed card states. Keep right-rail icons solid white or color, including on ended events. Omit the phone clock, battery, and status glyphs and preserve the safe-area spacing. Flag other differences as parity gaps.
 
-Use the native checkout to implement interface behavior and appearance. Use the build intended for submission to confirm it. Check the same state on iOS and Android with the same theme and a settled scroll position. Read the native component for the exact icons, typography, spacing, safe areas, and navigation. A website mock, old screenshot, or simulator placeholder can explain where to look. Label it as such when sharing comparisons.
+## Stage the people and the event
 
-Keep the marketing headline and background outside the app surface. Scale that surface as a unit so the host portrait, action rail, guest faces, Details link and bottom tabs retain their relative positions on both listing canvases. Compare the full screen, including the footer, at export size.
+- Use sharp stock photos of real young adults, with a Gen Z cast and enough strong portraits of men to vary the guest rows. Stage the pool party, Taco Tuesday, campfire, and rooftop soccer as four feed events and four separate posts. Show the gathering in the event cover and a specific moment from it in the post. Check the crop under the actual UI at output size. Keep the people who carry the scene in frame and make the action easy to see. Preserve approved compositions and pick a sharper source frame if needed.
+- Stage a consistent story across screens. Keep names, portraits, event dates, RSVP states, and guest counts in sync. Make the caption describe what the photo shows. Cast each four-person guest row with a mix of men and women and varied skin tones. Use Jason’s selections and casting notes. Square portraits should have one clear primary face. A second person is fine when the primary face still reads at card size. Keep accepted originals in the men and women folders. Check the [rejected source IDs](../../frontend/assets/rejected-portrait-ids.tsv) and [removed-photo records](../../frontend/assets/SOURCES.md) before reusing portraits.
+- Keep each selected photo’s creator, source URL or stock ID, access date, and license evidence with the [source records](../../frontend/assets/SOURCES.md). Record the exact clip and timecode for a video still. Keep the description and source list with each screenshot.
 
-An event card shows time, place, Going and Maybe counts where present, and Details. The feed opens an anchored RSVP popup. Event Details opens a bottom sheet. Both menus retain their actual choices, including the question mark for Maybe.
+## Hand it to Zoe
 
-Preserve the approved listing exceptions to native. The feed's RSVP rail shows a blue wing for Going and a white wing for every other state. Ended events keep solid rail icons. The dark listing preview reserves the device insets while omitting OS status glyphs.
-
-Find the layer responsible before changing a screen. Compare direct entry with navigation between screens after the layout settles. For example, a compact Profile portrait changed size between Events and Saved because the listing measured before the tab bar and fonts had settled. The native tabs matched on both simulators, so the fix belonged in the browser kit. A native PR needs a reproducible native issue and the requested scope.
-
-## Stage scenes people can understand quickly
-
-Use the same fictional profile ID, name and portrait wherever that person appears. Keep event covers focused on what is happening and recaps focused on what people did together. Select different frames when the same gathering appears in both. Review crops in the portrait-shaped listing with the actual text and rail over the image. Favor readable faces, clear action and useful light. Keep an approved composition when a higher-resolution original addresses softness. A closer crop can enlarge blur already in the source.
-
-Use the local portrait groups to cast varied guest rows. Look for a mix of skin tones, gender presentation, expressions and styles, with one clear primary face per small card. Include secondary people when they work as part of the composition. Treat the Men and Women filters as editable labels for fictional casting. Before casting or sourcing, check the [rejected IDs](../../frontend/assets/rejected-portrait-ids.tsv) and the removed-photo entries in [SOURCES.md](../../frontend/assets/SOURCES.md). Keep removed portraits out of the kit even if a copy still exists. Add removals to the appropriate record so later searches respect the decision.
-
-Use the [image records](../../frontend/assets/SOURCES.md) to track who supplied the image, the source URL or stock ID, the license, and the status of any permission for identifiable people. For video, record the clip and timecode for the exact still. A downloadable file and a purchase record establish different things from permission for a specific public use. Record unresolved permissions before calling artwork ready for submission. Keep original files and purchase records in the local library. Share approved asset bundles and editor exports that contain embedded photos through the private handoff.
-
-## Make it easy to review and repeat
-
-Keep the editable content in one place and use the offline editor for words, portraits and crops. A designer can review the outputs without the mobile source checkout. **All screenshots** starts the gallery. Categories narrow the thumbnail list, the selected image fits the right pane, and **Download PNG** returns the original. Events and Saved on the same compact profile should show the same portrait dimensions.
-
-Rebuild affected PNGs and image notes for both stores, then rebuild the gallery. Link to the regenerated gallery in the handoff. Check the selected preview, category and platform switching, original download, and fit on a short desktop window. When work changes shared rendering, check the four event and four post variants plus Profile, Friends, Event Review, Inbox and Chat, Event Details, and RSVP options. Report which native states you verified and which are still open.
-
-Get a second review before marking a native parity refresh ready. Use the visible Claude helper in Herdr when requested. Give the reviewer the specific claim and the comparison images. Explain any feedback you chose to leave out. The evidence is the running screen, the measured result, and the rebuilt gallery.
+- The handoff is a repo clone with the photos, source records, and working preview gallery. Check it from a fresh clone. Zoe can open the gallery and edit copy, people, and crops in the browser. Jason or an engineer maintains native parity and generates the updated PNGs and gallery from her edits. Follow the [README](../../README.md) for commands and the current asset handoff status.
+- The desktop gallery opens in black with **All screenshots** selected. Categories filter the thumbnails on the left. Selecting a thumbnail fits the whole image in the right pane, even on a short desktop window. Test this in a browser and check that **Download PNG** returns the full image.
+- Regenerate affected iOS and Android PNGs, image notes, and the gallery. When shared UI changes, check the four event cards, four posts, Profile with Events and Saved, Friends, Review, Inbox and Chat, RSVP options, and Event Details. Have Claude review the comparisons in the visible Herdr window. Report any disagreements and which states still lack native proof.

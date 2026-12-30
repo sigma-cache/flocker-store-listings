@@ -1,12 +1,16 @@
 # Flocker App Store screenshot kit
 
-Open [frontend/index.html](frontend/index.html) in Chrome or Safari. The preview and editor work from local files and use fictional demo accounts and activity.
+## For Zoe
 
-For a fresh clone, copy the handoff’s `assets/events/` and `assets/people/` directories into `frontend/assets/`. The public repository includes the code, interface graphics, fonts, and [source notes](frontend/assets/SOURCES.md). The event photos and portraits stay in the local checkout.
+1. Open `app-previews/index.html` in your checkout. Pick a screenshot from the left and use **Download PNG** for the full-size image.
+2. To change the wording or photos, open [frontend/index.html](frontend/index.html) in Chrome or Safari and choose **Edit content & photos**.
+3. Send the updated `content.js` and any new photo source notes to Jason or the engineer generating the next PNGs and gallery.
+
+**Current handoff status.** The GitHub repo is public and a fresh clone has no photos or gallery. The complete handoff requires the selected photo originals, browser crops, license records, and gallery in the clone. Confirm private repo access with Jason before adding paid stock originals. With the local files, put the event photos and portrait crops in `frontend/assets/events/` and `frontend/assets/people/`, then follow the gallery steps below.
 
 ## Working agreement
 
-The [listing workflow skill](skills/flocker-listing-workflow/SKILL.md) explains the decisions behind native fidelity, photo selection, and the designer handoff. [AGENTS.md](AGENTS.md) routes contributors to the skill.
+The app screen must match the actual iOS or Android app pixel for pixel. Use beautiful stock event and post backgrounds, real portraits, and editable demo copy inside the app. Use the surrounding artwork for marketing headlines. The [listing workflow skill](skills/flocker-listing-workflow/SKILL.md) sets the standard for staging, verification, and handoff. [AGENTS.md](AGENTS.md) routes contributors to the skill.
 
 The kit already has the tools Zoe needs for routine edits. Use the offline browser editor and gallery for words, portraits and crops. Engineers use the native simulators for app comparisons and Node with Playwright for repeatable PNGs. When evaluating video, use a local still extractor such as FFmpeg or AVFoundation, then compare the frames in the listing canvas. None of those engineering tools is needed to browse the generated gallery.
 
@@ -36,7 +40,7 @@ You can also open `frontend/content.js` in any text editor. Change the `images` 
 
 ## Generate screenshots
 
-The exporter writes iPhone and Android PNGs to `app-previews/`, with a `.txt` beside each PNG. Each text file records the description, route, source images and corresponding license references. Treat the supplied images as draft creative for review.
+The exporter writes iPhone and Android PNGs to `app-previews/`, with a `.txt` beside each PNG. Each text file records the description, route, source images and corresponding license references.
 
 For an individual crop, use capture or listing view, set the browser’s responsive viewport, and use its device screenshot command. For a repeatable batch, use the optional exporter with a local installation of Node and Playwright. The previews and editor do not depend on Playwright.
 
@@ -90,8 +94,8 @@ Capture each route in the table below, including the selected tab or open menu. 
 
 1. Copy glyph shapes, view boxes, strokes, fills, and selected states from `src/components/ui/icons.tsx`. Check the rail’s visible icon sizes in `RailButton.tsx` and the bottom tabs in `src/app/(tabs)/_layout.tsx`.
 2. Copy type, spacing, glass and scrims from the relevant native component, the app’s `ai/skills/style-guide.md`, and `src/theme/`. Compare host placement, each rail control and count, event facts and Details, bottom tabs, safe-area spacing, and the chosen RSVP surface. The feed uses an anchored RSVP popup. Event Details uses a bottom sheet.
-3. Keep the staged names, descriptions and licensed images in `frontend/content.js`. The safe areas follow the reference devices. Store artwork reserves the top inset while omitting OS status glyphs.
-4. Rebuild both sets and the desktop gallery. Verify the seven requested page types plus the feed, all four event and post variants, and the full-width preview at short and tall desktop window sizes. Have a second reviewer compare both platforms against the native captures before marking the set ready. Record any intentional differences.
+3. Keep the staged names, descriptions and licensed images in `frontend/content.js`. Measure the safe areas from the reference devices. Reserve the top inset and omit the phone status glyphs for the listing, as agreed.
+4. Rebuild both sets and the desktop gallery. Verify the seven requested page types plus the feed, all four event and post variants, and the full-width preview at short and tall desktop window sizes. Have a second reviewer compare both platforms against the native captures before marking the set ready. Record differences Jason has approved and flag open parity gaps.
 
 ## Store guidelines
 
@@ -112,15 +116,15 @@ The export sizes above are kit presets. Before each submission, check the offici
 
 The covers and post crops use stock photos and stills from clips purchased for the Flocker video project. The handoff is for Flocker collaborators working under the applicable asset license terms. The portraits are face-centered crops from selected photos in the local library. The original portrait files are in the local photo library. [The source notes](frontend/assets/SOURCES.md) record the supplier and license source. Keep the source page, creator, access date and applicable license or identifiable-person permission with each replacement. Avoid implying that any stock model uses or endorses Flocker. [Pexels license](https://www.pexels.com/license/)
 
-The web views use Flocker’s typography, colors and screen conventions from the mobile source. They model selected local interactions for screenshot production. Compare final selections with the app build you plan to submit.
+Compare each final app screen with the corresponding state in the native build you plan to submit. Check the source and a simulator capture on each platform before signing off on a changed screen.
 
 ## Local photo library
 
-The local `photo-library` folder holds the selected portraits and their source notes, the original Pexels downloads, and original copies of the four event photographs used in the kit. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The photo library, browser photos, and generated exports are Git-ignored.
+The local `photo-library` folder holds selected original portraits and event photos with their source notes. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The current public checkout Git-ignores the photo library, browser photos, and generated gallery.
 
 In the editor, open **Browse portraits** to filter the demo portraits by Men, Women, or Unsorted. Select a thumbnail to edit its fictional profile. The remaining portrait originals are grouped under `photo-library/portraits/men` and `photo-library/portraits/women`, with available per-image notes alongside them. Shared provider notes are in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
 
-The listing rail deliberately uses a white wing for every state except Going, which uses blue. Ended-event rail icons stay solid in the listing. The RSVP popup and bottom sheet offer the usual choices.
+Follow the [listing workflow skill’s display rules](skills/flocker-listing-workflow/SKILL.md#start-with-the-actual-app) for the event rail and RSVP menus.
 
 Use the appropriate original-portrait folder when adding or removing candidates. Import a chosen portrait through the editor and set its portrait group. Remove or replace any staged profile reference when a portrait leaves the listing. The stock photo purchase record is in `photo-library/flocker-video`. [The skip list](frontend/assets/rejected-portrait-ids.tsv) records provider IDs to skip in later searches.
 
