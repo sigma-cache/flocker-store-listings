@@ -169,22 +169,28 @@
         text-decoration: underline;
       }
       .stage {
-        position: relative;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        min-width: 0;
+        min-height: 0;
+        padding: 14px 14px 12px;
+        gap: 8px;
+      }
+      .preview-frame {
+        display: grid;
+        place-items: center;
         min-width: 0;
         min-height: 0;
         overflow: hidden;
       }
       .preview-image {
-        position: absolute;
-        inset: 15px 15px 33px;
         display: block;
-        width: calc(100% - 30px);
-        height: calc(100% - 48px);
+        max-width: 100%;
+        max-height: 100%;
         object-fit: contain;
+        box-shadow: 0 0 0 1px var(--line);
       }
       .size {
-        position: absolute;
-        inset: auto 0 9px;
         color: var(--muted);
         font-size: 12px;
         text-align: center;
@@ -236,13 +242,9 @@
         .preview-header {
           padding: 8px;
         }
-        .preview-image {
-          inset: 6px 6px 27px;
-          width: calc(100% - 12px);
-          height: calc(100% - 33px);
-        }
-        .size {
-          bottom: 6px;
+        .stage {
+          padding: 8px;
+          gap: 6px;
         }
       }
       @media (max-width: 490px) {
@@ -284,7 +286,9 @@
           </div>
         </header>
         <div class="stage">
-          <img class="preview-image" id="preview" alt="" />
+          <div class="preview-frame" id="preview-frame">
+            <img class="preview-image" id="preview" alt="" />
+          </div>
           <span class="size" id="size"></span>
         </div>
       </main>
@@ -310,11 +314,25 @@
         const title = document.querySelector("#shot-title");
         const description = document.querySelector("#shot-description");
         const image = document.querySelector("#preview");
+        const frame = document.querySelector("#preview-frame");
         const download = document.querySelector("#download");
         const size = document.querySelector("#size");
         const notes = document.querySelector("#notes");
         let lastPlatform;
         let downloadUrl;
+
+        function fitPreview() {
+          if (!image.naturalWidth) return;
+          const scale = Math.min(
+            frame.clientWidth / image.naturalWidth,
+            frame.clientHeight / image.naturalHeight,
+          );
+          image.style.width = image.naturalWidth * scale + "px";
+          image.style.height = image.naturalHeight * scale + "px";
+        }
+
+        image.addEventListener("load", fitPreview);
+        new ResizeObserver(fitPreview).observe(frame);
 
         function imageUrl(shot) {
           return "data:image/png;base64," + images[shot.image];

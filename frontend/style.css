@@ -1003,7 +1003,7 @@ svg {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  padding: 26px 12px 0;
+  padding: 26px 12px 14px;
   background: linear-gradient(155deg, var(--listing-top), var(--listing-base));
 }
 .listing .workbench {
@@ -1032,11 +1032,8 @@ svg {
   height: auto;
   min-height: 0;
   border: 3px solid #fff;
-  border-radius: 25px 25px 0 0;
+  border-radius: 25px;
   box-shadow: 0 9px 38px #161e4633;
-}
-.listing .phone.has-tabs {
-  margin-bottom: -3px;
 }
 #listing-link {
   text-align: center;
@@ -1049,7 +1046,7 @@ svg {
 }
 @media (max-height: 700px) {
   .listing .workspace {
-    padding-top: 16px;
+    padding-block: 16px 10px;
   }
   .listing-copy {
     flex-basis: 76px;
