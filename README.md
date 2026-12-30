@@ -7,7 +7,7 @@ For a fresh clone, copy the handoff’s `assets/events/` and `assets/people/` di
 ## Project layout
 
 - `frontend/` holds the offline preview, editor, editable content, and browser assets.
-- `scripts/` holds the screenshot exporter.
+- `scripts/` holds the screenshot exporter and the desktop review gallery builder.
 - `photo-library/` holds the local selections and purchase records.
 - `app-previews/` holds generated PNGs and their image notes.
 
@@ -41,6 +41,12 @@ node scripts/capture.mjs ios listing feed/pool       # just the selected shot
 ```
 
 Install Playwright in a separate tools folder if you do not already have it, then use `npx playwright install chromium` there. Set `PLAYWRIGHT_MODULE` to that folder’s `node_modules/playwright` path when running the exporter. `CHROME_BIN` can point at a local Chrome executable. Set `FLOCKER_SHOT_DIR` to write exports to a different folder. Batch output starts from the scripted RSVP and save defaults so the same edit gives the same result.
+
+## Review screenshots on desktop
+
+Run `node scripts/review.mjs` after generating screenshots in listing mode, then open `app-previews/index.html`. Choose an image on the left to see a larger preview on the right. Use **Download PNG** for the original image and **Image notes** for its source record.
+
+To share the gallery offline, zip `app-previews/index.html` and `app-previews/review-images.js` together and ask the recipient to unzip before opening it. The gallery contains the original PNGs and their notes. After regenerating listings, rerun the gallery builder to pick up any new screenshots.
 
 ## Store guidelines
 
