@@ -16,7 +16,7 @@ The prototype uses fictional people and event activity. See the [Pexels license]
 
 ### December 30 portrait set
 
-Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to its demo profile. Names, bios and Los Angeles locations belong to fictional profiles. Original attachments are preserved in `photo-library/attached-originals`. The browser uses 640 × 640 face-centered crops with the same filenames for active portraits. Source matches were checked on 2026-12-30.
+Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to its demo profile. Names, bios and Los Angeles locations belong to fictional profiles. The remaining originals are in `photo-library/portraits`. The browser uses 640 × 640 face-centered crops with the same filenames for active portraits. Source matches were checked on 2026-12-30.
 
 | Preview file | Source | Demo profile and permission record |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to
 | `people/cast-15.jpg` | Attachment #15. Original provider unverified. | Fictional profile Claire Walsh. Source license and model permission unverified. |
 | `people/cast-16.jpg` | Andrea Piacquadio, [Pexels #3781529](https://www.pexels.com/photo/smiling-woman-in-black-and-yellow-long-sleeve-shirt-holding-blue-book-3781529/) | Fictional profile Liv Baker. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 | `people/cast-17.jpg` | Attachment #17. Original provider unverified. | Fictional profile Leo Cruz. Source license and model permission unverified. |
-| `people/cast-18.jpg` | Attachment #18. Original provider unverified. | Retired from the previews. Original attachment retained. |
+| `people/cast-18.jpg` | Attachment #18. Original provider unverified. | Removed from the portrait set. |
 | `people/cast-19.jpg` | Ron Lach, [Pexels #8159657](https://www.pexels.com/photo/portrait-of-a-man-winking-8159657/) | Fictional profile Theo Park. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 
 ## Events
