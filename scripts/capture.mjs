@@ -10,23 +10,31 @@ const viewports = {
   android: { width: 360, height: 640 },
 };
 if (!viewports[platform] || !["listing", "capture"].includes(mode)) {
-  console.error("Usage: node capture.mjs [ios|android] [listing|capture] [route]");
+  console.error(
+    "Usage: node scripts/capture.mjs [ios|android] [listing|capture] [route]",
+  );
   process.exit(1);
 }
 let playwright;
 try {
   playwright = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 } catch {
-  console.error("Playwright is required for batch export. See README.md for setup.");
+  console.error(
+    "Playwright is required for batch export. See README.md for setup.",
+  );
   process.exit(1);
 }
-const pageUrl = new URL("index.html", import.meta.url);
+const pageUrl = new URL("../frontend/index.html", import.meta.url);
 const output = resolve(
-  process.env.FLOCKER_SHOT_DIR || fileURLToPath(new URL("exports/", import.meta.url)),
+  process.env.FLOCKER_SHOT_DIR ||
+    fileURLToPath(new URL("../exports/", import.meta.url)),
   platform,
   mode,
 );
-const sourceNotes = await readFile(new URL("assets/SOURCES.md", import.meta.url), "utf8");
+const sourceNotes = await readFile(
+  new URL("assets/SOURCES.md", pageUrl),
+  "utf8",
+);
 await mkdir(output, { recursive: true });
 
 const browser = await playwright.chromium.launch(
@@ -50,9 +58,13 @@ try {
     await page.locator("#screen").locator(":scope > *").first().waitFor();
     const images = await page.evaluate(async (activeRoute) => {
       await document.fonts.ready;
-      const id = activeRoute.startsWith("feed/") ? activeRoute.split("/")[1] : undefined;
+      const id = activeRoute.startsWith("feed/")
+        ? activeRoute.split("/")[1]
+        : undefined;
       const root = id
-        ? [...document.querySelectorAll("[data-card]")].find((item) => item.dataset.card === id)
+        ? [...document.querySelectorAll("[data-card]")].find(
+            (item) => item.dataset.card === id,
+          )
         : document.querySelector("#screen");
       const screenImages = [...root.querySelectorAll("img[src]")];
       await Promise.all(screenImages.map((img) => img.decode()));
@@ -61,7 +73,11 @@ try {
           screenImages
             .filter((img) => {
               const rect = img.getBoundingClientRect();
-              return rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+              return (
+                rect.height > 0 &&
+                rect.bottom > 0 &&
+                rect.top < window.innerHeight
+              );
             })
             .map((img) =>
               img.getAttribute("src").startsWith("data:")
@@ -72,7 +88,10 @@ try {
       ];
     }, shot.route);
     const name = shot.route.replaceAll("/", "-");
-    await page.screenshot({ path: resolve(output, `${name}.png`), animations: "disabled" });
+    await page.screenshot({
+      path: resolve(output, `${name}.png`),
+      animations: "disabled",
+    });
     const credits = images.map((src) => {
       const asset = src.replace(/^assets\//, "");
       const pexels = /^people\/(\d+)\.jpg$/.exec(asset);

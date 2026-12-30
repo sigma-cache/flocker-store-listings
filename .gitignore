@@ -2,5 +2,5 @@
 /node_modules/
 /exports/
 /photo-library/
-/assets/events/
-/assets/people/
+/frontend/assets/events/
+/frontend/assets/people/
