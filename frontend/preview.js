@@ -1,7 +1,10 @@
 (() => {
   const data = window.flockerContent;
   const icon = window.flockerIcon;
+  const nativeIcon = window.flockerNativeIcon;
+  const railIcon = window.flockerRailIcon;
   const main = document.querySelector("main");
+  const workspace = document.querySelector(".workspace");
   const screen = document.querySelector("#screen");
   const tabs = document.querySelector("#app-tabs");
   const overlay = document.querySelector("#overlay");
@@ -63,23 +66,27 @@
     `<a class="face-link" href="#profile/${e(id)}" aria-label="${e(person(id).name)}">${avatar(id, size)}</a>`;
   const button = (action, label, body, id = "", className = "") =>
     `<button type="button" class="${className}" data-action="${action}" data-id="${e(id)}" aria-label="${e(label)}">${body}</button>`;
-  const backButton = () => button("back", "Back", icon("back", 25), "", "icon-control");
+  const backButton = () =>
+    button("back", "Back", nativeIcon("arrowLeft", 24), "", "icon-control");
   const cardId = (item) => item.id;
   const currentHash = () => location.hash || "#feed";
   const feedItems = [...data.events, ...data.posts];
   const post = (id) => data.posts.find((item) => item.id === id);
   const rsvpLabels = {
-    going: "I’m going",
+    going: "I'm going",
     maybe: "I might go",
-    cant: "I can’t go",
-    request: "Request to go",
+    cant: "I can't go",
+    request: "Request to join",
     pending: "Request sent",
+    pendingMaybe: "Request sent",
   };
+  const rsvpShort = { going: "Going", maybe: "Maybe", cant: "Can't go", pending: "Requested", pendingMaybe: "Requested" };
   const rsvpIcon = {
     going: "wing",
     maybe: "question",
     cant: "close",
     pending: "send",
+    pendingMaybe: "send",
     request: "send",
   };
   const peopleGoing = (item) => {
@@ -92,18 +99,30 @@
     }
     return people;
   };
+  const peopleMaybe = (item) => [
+    ...(item.maybe || []).filter((id) => id !== data.me),
+    ...(state.rsvp[item.id] === "maybe" ? [data.me] : []),
+  ];
   const camera = (item, index = 0, className = "cover") => {
     const position = item.positions?.[index] || "50% 50%";
     return `<img class="${className}" src="${e(item.images[index])}" style="object-position:${e(position)}" alt="">`;
   };
-  const railButton = (action, name, symbol, item, count, selected = false, disabled = false) =>
+  const railButton = (
+    action,
+    name,
+    symbol,
+    item,
+    count,
+    selected = false,
+    disabled = false,
+  ) =>
     `<button type="button" class="rail-button ${selected ? "chosen" : ""}" aria-label="${e(name)}"
       data-action="${action}" data-id="${e(item.id)}" ${disabled ? "disabled" : ""}>
-      ${icon(symbol, action === "rsvp" ? 30 : 25, !["question", "close"].includes(symbol))}
-      ${action === "more" ? "" : `<span>${e(count)}</span>`}
+      ${railIcon(symbol, selected)}
+      ${action === "more" ? "" : `<span class="rail-count" aria-hidden="true">${e(count || "")}</span>`}
     </button>`;
-  const eventFact = (symbol, text) =>
-    `<span class="event-fact">${icon(symbol, 14)}<span>${e(text)}</span></span>`;
+  const eventFact = (symbol, text, friends) =>
+    `<span class="event-fact">${nativeIcon(symbol, 13, symbol === "people" ? 2 : undefined)}<span>${e(text)}</span>${friends ? `<small class="roster-friends">${friends} friend${friends === 1 ? "" : "s"}</small>` : ""}</span>`;
 
   function card(item, single = false) {
     const isEvent = Boolean(item.host);
@@ -111,8 +130,30 @@
     const author = item.host || item.author;
     const answer = state.rsvp[item.id];
     const going = isEvent ? peopleGoing(item) : [];
-    const featured = (item.featuredGuests || []).filter((id) => going.includes(id));
-    const index = Math.min(state.photoIndex[item.id] || 0, item.images.length - 1);
+    const maybe = isEvent ? peopleMaybe(item) : [];
+    const friendsGoing = going.filter((id) => data.friends.includes(id)).length;
+    const eventFacts = isEvent
+      ? [
+          ["clock", window.secondaryViews.whenLine(item)],
+          ["pin", [item.city, item.distance].filter(Boolean).join(" · ")],
+          [
+            "people",
+            [
+              going.length && going.length + " going",
+              maybe.length && maybe.length + " maybe",
+            ]
+              .filter(Boolean)
+              .join(", "),
+          ],
+        ].filter(([, text]) => text)
+      : [];
+    const featured = (item.featuredGuests || []).filter((id) =>
+      going.includes(id),
+    );
+    const index = Math.min(
+      state.photoIndex[item.id] || 0,
+      item.images.length - 1,
+    );
     const faces = isEvent
       ? [...new Set([...featured, ...going])]
           .slice(0, 4)
@@ -129,14 +170,33 @@
         ${item.images.map((_, i) => `<button type="button" aria-label="Photo ${i + 1}" aria-current="${i === index}" data-action="photo" data-id="${e(item.id)}" data-value="${i}"></button>`).join("")}
       </div>`
         : "";
-    const phase = item.status === "live" ? "Happening now" : ended ? "Ended" : "";
+    const phase =
+      item.status === "live"
+        ? "Live"
+        : ended
+          ? "Ended"
+          : item.daysUntil === 0
+            ? "Today"
+            : item.daysUntil === 1
+              ? "In 1 day"
+              : item.daysUntil > 1 && item.daysUntil <= 7
+                ? `In ${item.daysUntil} days`
+                : "";
+    const likeNames = (item.likers || []).slice(0, 3).map((id) => {
+      const name = person(id).name;
+      return name.length > 10 ? name.slice(0, 10).trimEnd() + "…" : name;
+    });
+    const likedByViewer = Boolean(state.likes[item.id]);
+    if (!likeNames.length && likedByViewer) likeNames.push("You");
+    const otherLikes = Math.max(0, (item.likes || 0) + Number(likedByViewer) - likeNames.length);
+    const likeWords = `<span class="like-names">${e(likeNames.join(", "))}</span>${otherLikes ? `<span class="like-total">+ ${otherLikes} ${otherLikes === 1 ? "like" : "likes"}</span>` : ""}`;
     const postText = `
       <div class="post-caption">
         ${link(`profile/${author}`, `<span class="card-title">${e(person(author).name)}</span>`)}
         ${item.linkedEvent && event(item.linkedEvent) ? link(`event/${item.linkedEvent}`, `<span class="linked-event">${icon("calendar", 13)} ${e(event(item.linkedEvent).title)} · Ended</span>`) : ""}
         <p>${e(item.description)}</p>
       </div>
-      <div class="liker-strip">${faces}${button("likers", "View likes", `${e((item.likers || []).map((id) => person(id).name.split(" ")[0]).join(", "))} + ${Math.max(0, item.likes - (item.likers || []).length + Number(Boolean(state.likes[item.id])))} likes ${icon("chevronDown", 12)}`, item.id)}</div>`;
+      <div class="liker-strip">${faces}${button("likers", "View likes", `${likeWords} ${icon("chevronDown", 12)}`, item.id)}</div>`;
     return `
       <article class="feed-card ${isEvent ? "event-card" : "post-card"}" data-card="${e(item.id)}" aria-label="${e(item.title)}">
         ${camera(item, index)}
@@ -146,13 +206,14 @@
           ${
             isEvent
               ? `
-            <a class="details-target" href="#event/${e(item.id)}">
-              ${phase ? `<span class="phase ${e(item.status)}">${phase}</span>` : ""}
-              <span class="card-title">${e(item.title)}</span>
-              ${eventFact("clock", item.when)}
-              ${eventFact("pin", [item.city, item.distance].filter(Boolean).join(" · "))}
-              <span class="card-roster">${eventFact("people", `${going.length} going${item.maybe?.length ? ` · ${item.maybe.length} maybe` : ""}`)}<span class="details-label">Details ${icon("chevronRight", 12)}</span></span>
-            </a>
+            <div class="event-card-facts">
+              <a class="details-target" href="#event/${e(item.id)}" aria-label="${e(item.title)}">
+                ${phase ? `<span class="phase ${e(item.status)}">${phase}</span>` : ""}
+                <span class="card-title">${e(item.title)}</span>
+                ${eventFacts.map(([symbol, text]) => eventFact(symbol, text, symbol === "people" ? friendsGoing : 0)).join("")}
+              </a>
+              <a class="details-label" href="#event/${e(item.id)}">Details ${nativeIcon("chevron", 11)}</a>
+            </div>
             <div class="feed-faces">${faces}</div>`
               : postText
           }
@@ -163,15 +224,15 @@
             isEvent
               ? railButton(
                   "rsvp",
-                  "RSVP options",
+                  `${rsvpShort[answer] ? rsvpShort[answer] + ", change RSVP" : "RSVP"}${going.length + maybe.length ? `, ${going.length + maybe.length} going or maybe` : ""}`,
                   rsvpIcon[answer] || "wing",
                   item,
                   answer === "going"
                     ? going.length
                     : answer === "maybe"
-                      ? item.maybe.length + 1
+                      ? maybe.length
                       : "",
-                  ["going", "pending"].includes(answer) && !ended,
+                  ["going", "pending", "pendingMaybe"].includes(answer),
                   ended,
                 )
               : railButton(
@@ -184,7 +245,7 @@
                 )
           }
           ${railButton("comments", "Comments", "comment", item, (item.comments || 0) + (state.comments[item.id]?.length || 0))}
-          ${isEvent ? railButton("save", state.saved[item.id] ? "Unsave" : "Save event", "bookmark", item, "", state.saved[item.id] && !ended, ended) : ""}
+          ${railButton("save", state.saved[item.id] ? "Remove from saved" : "Save", "bookmark", item, Number(Boolean(state.saved[item.id])), Boolean(state.saved[item.id]), ended)}
           ${railButton("share", isEvent ? "Invite" : "Share", "share", item, "", false, ended)}
           ${railButton("more", "More", "more", item, "")}
         </div>
@@ -196,10 +257,7 @@
     const ended = item.status === "ended";
     const answer = state.rsvp[item.id];
     const guests = peopleGoing(item);
-    const maybe = [
-      ...(item.maybe || []).filter((id) => id !== data.me),
-      ...(answer === "maybe" ? [data.me] : []),
-    ];
+    const maybe = peopleMaybe(item);
     const active = state.guestTabs[item.id] || "all";
     const group =
       active === "going"
@@ -209,12 +267,38 @@
           : [...new Set([...guests, ...maybe])];
     const chat = data.threads.find((thread) => thread.event === item.id);
     const details = [
-      ["Start", item.start, "clock"],
-      ["End", item.end, "clock"],
+      [ended ? "Started" : "Start", item.start, "start"],
+      [ended ? "Ended" : "End", item.end, "end"],
       ["", item.venue || item.place, "pin"],
-      ["", `${guests.length} / ${item.capacity} going`, "people"],
+      [
+        "",
+        [
+          item.capacity && `${guests.length} of ${item.capacity} spots`,
+          item.requiresApproval ? "Host approves requests" : "Open to anyone",
+        ]
+          .filter(Boolean)
+          .join(" · "),
+        "people",
+      ],
     ];
     const review = ended && item.guests.includes(data.me);
+    const mutuals = (id) => {
+      const count = Number(person(id).mutuals);
+      return count ? `${count} mutual${count === 1 ? "" : "s"}` : "";
+    };
+    const mark =
+      !answer || answer === "going"
+        ? nativeIcon("wingMenu", 21)
+        : answer === "maybe"
+          ? nativeIcon("questionMenu", 21, 2.5)
+          : icon(rsvpIcon[answer], 21);
+    const rsvpTile = `<button type="button" class="action-tile rsvp-tile ${e(answer)}" data-action="rsvp" data-id="${e(item.id)}" ${ended ? "disabled" : ""}>${mark}<span>${e(rsvpLabels[answer] || "RSVP")}</span></button>`;
+    const chatTile =
+      chat && (ended || answer === "going")
+        ? `<a class="action-tile" href="#chat/${e(chat.id)}">${nativeIcon("inbox", 21)}<span>Chat</span></a>`
+        : `<button type="button" class="action-tile locked" data-action="event-chat" data-id="${e(item.id)}">${nativeIcon("inbox", 21)}<span>Chat</span></button>`;
+    const inviteTile = `<button type="button" class="action-tile" data-action="share" data-id="${e(item.id)}">${railIcon("share")}<span>Invite</span></button>`;
+    const reviewTile = `<a class="action-tile ${state.reviews?.[item.id] ? "" : "review-tile"}" href="#review/${e(item.id)}">${state.reviews?.[item.id] ? icon("check", 21) : nativeIcon("review", 21)}<span>${state.reviews?.[item.id] ? "Reviewed" : "Review"}</span></a>`;
     return `
       <div class="event-page">
         ${camera(item, 0, "event-backdrop")}
@@ -222,10 +306,9 @@
           ${backButton()}
           <a class="event-host" href="#profile/${e(item.host)}">
             ${avatar(item.host)}
-            <span><strong>${e(person(item.host).name)}</strong><small>Hosted ${e(person(item.host).hosted || 4)} events</small></span>
-            <em>${e(person(item.host).mutuals)} mutuals</em>
+            <span><strong>${e(person(item.host).name)} ${mutuals(item.host) ? `<em>· ${e(mutuals(item.host))}</em>` : ""}</strong><small>Hosted ${e(person(item.host).hosted || 4)} events</small></span>
           </a>
-          ${button("more", "More", icon("moreVertical"), item.id, "icon-control")}
+          ${button("more", "More", nativeIcon("menu", 22), item.id, "icon-control")}
         </header>
         <div class="event-scroll scroll">
           <div class="event-heading">
@@ -235,53 +318,38 @@
           <div class="event-details">
             ${details
               .map(
-                ([label, value, glyph], i) => `<div class="event-detail">${icon(glyph, 15)}
-              ${label ? `<span class="detail-label">${ended ? (i ? "Ended" : "Started") : label}</span>` : ""}
-              ${glyph === "pin" ? `<button type="button" data-action="location" data-id="${e(item.id)}">${e(value)}</button>` : `<span>${e(value)}</span>`}
+                ([
+                  label,
+                  value,
+                  glyph,
+                ]) => `<div class="event-detail ${label ? "event-time" : ""}">
+              ${label ? `<span class="time-glyph ${glyph}"></span><span class="detail-label">${label}</span>` : nativeIcon(glyph, 13, glyph === "people" ? 2 : undefined)}
+              ${glyph === "pin" ? `<button type="button" data-action="location" data-id="${e(item.id)}">${e(value)}</button>${item.distance ? `<span class="detail-distance">· ${e(item.distance.replace(/ miles?$/, " mi"))}</span>` : ""}` : `<span class="${label ? "detail-value" : ""}">${e(value)}</span>`}
             </div>`,
               )
               .join("")}
           </div>
-          <div class="event-tools">
-            ${
-              review
-                ? `<a class="action-tile accent-tile" href="#review/${e(item.id)}">${icon(state.reviews?.[item.id] ? "check" : "thumbUp")}<span>${state.reviews?.[item.id] ? "Reviewed" : "Review"}</span></a>`
-                : `<button type="button" class="action-tile rsvp-tile ${e(answer)}" data-action="rsvp" data-id="${e(item.id)}" ${ended ? "disabled" : ""}>${icon(rsvpIcon[answer] || "wing")}<span>${e(ended ? "RSVP closed" : rsvpLabels[answer] || "RSVP")}</span></button>`
-            }
-            <button type="button" class="action-tile" data-action="share" data-id="${e(item.id)}" ${ended ? "disabled" : ""}>${icon("share")}<span>Invite</span></button>
-            ${
-              chat && (ended || answer === "going")
-                ? `<a class="action-tile" href="#chat/${e(chat.id)}">${icon("chat")}<span>Chat</span></a>`
-                : `<button type="button" class="action-tile locked" data-action="event-chat" data-id="${e(item.id)}">${icon("chat")}<span>Chat</span></button>`
-            }
-          </div>
           <div class="event-about"><h2>About</h2><p>${e(item.description)}</p></div>
-          ${
-            item.images.length > 1
-              ? `<div class="event-gallery" aria-label="Event photos">${item.images
-                  .map(
-                    (_, i) =>
-                      `<button type="button" aria-label="View photo ${i + 1}" data-action="gallery" data-id="${e(item.id)}" data-value="${i}">${camera(item, i)}</button>`,
-                  )
-                  .join("")}</div>`
-              : ""
-          }
+          <div class="event-tools">
+            ${review ? reviewTile + chatTile + rsvpTile : rsvpTile + (ended ? "" : inviteTile) + chatTile}
+          </div>
           <div class="guest-tabs" aria-label="Guest list filters">
             ${[
               ["all", "All"],
-              ["going", "Going"],
-              ["maybe", "Maybe"],
+              ["going", "Going", guests.length],
+              ["maybe", "Maybe", maybe.length],
             ]
               .map(
-                ([value, label]) =>
-                  `<button type="button" data-action="guest-tab" data-id="${e(item.id)}" data-value="${value}" aria-pressed="${active === value}">${label}</button>`,
+                ([value, label, count]) =>
+                  `<button type="button" data-action="guest-tab" data-id="${e(item.id)}" data-value="${value}" aria-label="${label}" aria-pressed="${active === value}">${label}${count === undefined ? "" : ` <small>· ${count}</small>`}</button>`,
               )
               .join("")}
           </div>
           <div class="guest-grid">
-            ${group.map((id) => `<a href="#profile/${e(id)}">${avatar(id, 105)}<strong>${e(person(id).name)}</strong><small class="${id === item.host ? "" : "mutuals"}">${id === data.me ? "You" : id === item.host ? "Host" : person(id).mutuals ? `${person(id).mutuals} mutuals` : ""}</small></a>`).join("") || "<p>No guests here yet.</p>"}
+            ${group.map((id) => `<a href="#profile/${e(id)}" data-guest-match="${e(person(id).name.toLowerCase())}">${avatar(id, 105)}<strong>${e(person(id).name)}</strong><small class="${id === item.host ? "" : "mutuals"}">${id === data.me ? "You" : id === item.host ? "Host" : e(mutuals(id))}</small></a>`).join("") || "<p>No guests here yet.</p>"}
           </div>
         </div>
+        <label class="event-search">${nativeIcon("search", 18)}<input type="search" data-search-guests placeholder="Search guests" aria-label="Search guests"></label>
       </div>`;
   }
 
@@ -290,8 +358,7 @@
       <div class="feed">
         <div class="feed-scroll scroll">${feedItems.map((item) => card(item)).join("")}</div>
         <div class="feed-tools">
-          ${button("filter", "Feed filters", icon("filter", 24), "", "icon-control")}
-          <a class="icon-control" href="#search" aria-label="Search">${icon("search", 25)}</a>
+          ${button("filter", "Filters", nativeIcon("filter", 24), "", "feed-filter")}
         </div>
       </div>`;
   }
@@ -303,19 +370,28 @@
     ["search", "search", "Search"],
     ["profile", "profile", "Profile"],
   ];
-  function renderTabs(route) {
-    const show = navigation.some(([name]) => route === name);
+  function renderTabs(route, show) {
     tabs.hidden = !show;
-    tabs.innerHTML = show
-      ? `<nav class="app-tabs" aria-label="Flocker">${navigation
-          .map(
-            ([name, glyph, label]) => `
-      <a href="#${name}" aria-label="${label}" class="${name === "create" ? "new-tab" : ""}" ${name === route ? 'aria-current="page"' : ""}>
-        <span>${icon(glyph, name === "create" ? 23 : 25, name === route && glyph !== "search")}</span>
-      </a>`,
-          )
-          .join("")}</nav>`
-      : "";
+    if (!show) {
+      tabs.innerHTML = "";
+      return;
+    }
+    const unread = data.threads.some((thread) => thread.unread && !state.readChats?.[thread.id]);
+    const pending = (data.pending || []).some(
+      (id) => !state.pendingResponses?.[id],
+    );
+    tabs.innerHTML = `<nav class="app-tabs" aria-label="Flocker">${navigation
+      .map(([name, glyph, label]) => {
+        const active = name === route;
+        const useFilled =
+          active && ["home", "inbox", "profile"].includes(glyph);
+        const dot =
+          (name === "inbox" && unread) || (name === "profile" && pending);
+        return `<a href="#${name}" aria-label="${label}" class="${name === "create" ? "new-tab" : ""}" ${active ? 'aria-current="page"' : ""}>
+        <span><span class="tab-glyph">${nativeIcon(useFilled ? glyph + "Active" : glyph, name === "create" ? 22 : 26, active && glyph === "search" ? 2.8 : undefined)}${dot ? '<i class="tab-dot" aria-hidden="true"></i>' : ""}</span></span>
+      </a>`;
+      })
+      .join("")}</nav>`;
   }
 
   function searchPage() {
@@ -368,7 +444,8 @@
       if (route === "inbox" && id === "activity") state.inboxTab = "activity";
       if (route === "inbox" && id === "messages") state.inboxTab = "chats";
       if (route === "inbox" && id === "new") state.inboxTab = "new";
-      if (route === "feed" && feedItems.some((item) => item.id === id)) lastCard = id;
+      if (route === "feed" && feedItems.some((item) => item.id === id))
+        lastCard = id;
     }
     const actualId = route === "profile" && !data.people[id] ? undefined : id;
     const ctx = {
@@ -391,13 +468,16 @@
     const keepScroll = key === previousRoute ? scroll?.scrollTop : undefined;
     previousRoute = key;
     main.classList.toggle("photo-page", route === "feed" || route === "post");
-    main.classList.toggle(
-      "has-tabs",
-      navigation.some(([name]) => route === name),
-    );
+    const showTabs =
+      navigation.some(([name]) => route === name) &&
+      !(route === "inbox" && ["activity", "new"].includes(id)) &&
+      !(route === "profile" && actualId && actualId !== data.me);
+    main.classList.toggle("has-tabs", showTabs);
     if (route === "feed") screen.innerHTML = feed();
-    else if (route === "event" && event(id)) screen.innerHTML = eventPage(event(id));
-    else if (route === "post") screen.innerHTML = card(post(id) || data.posts.at(-1), true);
+    else if (route === "event" && event(id))
+      screen.innerHTML = eventPage(event(id));
+    else if (route === "post")
+      screen.innerHTML = card(post(id) || data.posts.at(-1), true);
     else if (route === "search") screen.innerHTML = searchPage();
     else if (route === "create") screen.innerHTML = createPage();
     else if (page) {
@@ -406,17 +486,19 @@
     } else
       screen.innerHTML =
         '<header class="plain-header"><h1>Screen unavailable</h1></header><a class="return-home" href="#feed">Back to the feed</a>';
-    renderTabs(route);
+    renderTabs(route, showTabs);
     if (route === "feed") {
       const viewport = screen.querySelector(".feed-scroll");
       const cards = [...viewport.children];
       viewport.scrollTop =
-        keepScroll ?? (cards.find((item) => item.dataset.card === lastCard)?.offsetTop || 0);
+        keepScroll ??
+        (cards.find((item) => item.dataset.card === lastCard)?.offsetTop || 0);
       viewport.addEventListener(
         "scroll",
         () => {
           lastCard =
-            cards[Math.round(viewport.scrollTop / viewport.clientHeight)]?.dataset.card || lastCard;
+            cards[Math.round(viewport.scrollTop / viewport.clientHeight)]
+              ?.dataset.card || lastCard;
           updatePreviewLinks(`#feed/${lastCard}`);
         },
         { passive: true },
@@ -431,14 +513,27 @@
     }
   }
 
-  const overlayClose = () => button("dismiss", "Close", icon("close"), "", "icon-control");
-  function showOverlay(title, body, trigger, popup = false) {
+  const overlayClose = () =>
+    button("dismiss", "Close", icon("close"), "", "icon-control");
+  function positionSheet() {
+    if (!overlay.open || !overlay.classList.contains("sheet")) return;
+    const bounds = main.getBoundingClientRect();
+    const zoom = Number.parseFloat(getComputedStyle(main).zoom) || 1;
+    const frame = parseFloat(getComputedStyle(main).borderLeftWidth) * zoom;
+    overlay.style.left = `${(bounds.left + frame) / zoom}px`;
+    overlay.style.width = `${(bounds.width - frame * 2) / zoom}px`;
+    overlay.style.top = `${(bounds.bottom - frame - overlay.getBoundingClientRect().height) / zoom}px`;
+  }
+  function showOverlay(title, body, trigger, kind = "sheet") {
+    const popup = kind === "popup" || kind === true;
     if (overlay.open) overlay.close();
-    overlay.className = popup ? "popup" : "sheet";
+    overlay.style.width = "";
+    const zoom = Number.parseFloat(getComputedStyle(main).zoom) || 1;
+    overlay.className = popup ? "popup" : kind === "rsvp-sheet" ? "sheet rsvp-sheet" : "sheet";
     overlay.setAttribute("aria-label", title);
-    overlay.innerHTML = `${popup ? "" : `<header><h2>${e(title)}</h2>${overlayClose()}</header>`}${body}`;
+    overlay.innerHTML = `${popup || kind === "rsvp-sheet" ? "" : `<header><h2>${e(title)}</h2>${overlayClose()}</header>`}${body}`;
     overlay.showModal();
-    if (popup) overlay.focus({ preventScroll: true });
+    if (popup || kind === "rsvp-sheet") overlay.focus({ preventScroll: true });
     if (popup && trigger) {
       const bounds = main.getBoundingClientRect();
       const anchor = trigger.getBoundingClientRect();
@@ -447,35 +542,44 @@
         anchor.right + panel.width + 8 < bounds.right
           ? anchor.right + 6
           : anchor.left - panel.width - 6;
-      const y = trigger.classList.contains("rail-button") ? anchor.top - 8 : anchor.bottom + 6;
-      overlay.style.left = `${Math.max(bounds.left + 8, Math.min(x, bounds.right - panel.width - 8))}px`;
-      overlay.style.top = `${Math.max(bounds.top + 8, Math.min(y, bounds.bottom - panel.height - 8))}px`;
+      const y = trigger.classList.contains("rail-button")
+        ? anchor.top - 8
+        : anchor.bottom + 6;
+      overlay.style.left = `${Math.max(bounds.left + 8, Math.min(x, bounds.right - panel.width - 8)) / zoom}px`;
+      overlay.style.top = `${Math.max(bounds.top + 8, Math.min(y, bounds.bottom - panel.height - 8)) / zoom}px`;
     } else {
-      const bounds = main.getBoundingClientRect();
-      overlay.style.left = `${bounds.left}px`;
-      overlay.style.top = `${bounds.bottom - overlay.offsetHeight}px`;
-      overlay.style.width = `${bounds.width}px`;
+      positionSheet();
+      requestAnimationFrame(positionSheet);
     }
   }
   const menuItem = (action, glyph, label, id, value, extra = "") =>
-    `<button type="button" class="menu-item ${extra}" data-action="${action}" data-id="${e(id)}" data-value="${e(value)}">${icon(glyph, 20)}<span>${e(label)}</span></button>`;
+    `<button type="button" class="menu-item ${extra}" data-action="${action}" data-id="${e(id)}" data-value="${e(value)}">${glyph === "wing" ? nativeIcon("wingMenu", 20) : glyph === "question" ? nativeIcon("questionMenu", 20, 2.5) : glyph === "trash" ? nativeIcon("trash", 20) : icon(glyph, 20)}<span>${e(label)}</span></button>`;
   function showRsvp(item, trigger) {
     if (item.status === "ended") return;
+    const popup = trigger?.classList.contains("rail-button");
+    const approval = item.requiresApproval && !item.invited;
     const choices = item.invited
-      ? ["cant", "maybe", "going"]
-      : item.requiresApproval
-        ? ["maybe", "request"]
-        : ["maybe", "going"];
+      ? ["going", "maybe", "cant"]
+      : approval
+        ? ["request", "maybe"]
+        : ["going", "maybe"];
     const answer = state.rsvp[item.id];
     const body = choices
+      .filter((choice) =>
+        answer === "pending"
+          ? choice === "maybe"
+          : answer === "pendingMaybe"
+            ? choice === "request"
+            : choice !== answer,
+      )
       .map((choice) =>
         menuItem(
           "answer",
-          rsvpIcon[choice],
-          rsvpLabels[choice],
+          approval && choice === "maybe" ? "send" : rsvpIcon[choice],
+          approval && choice === "maybe" ? "Request maybe" : rsvpLabels[choice],
           item.id,
-          choice,
-          choice === "going" ? "blue-ink" : "",
+          approval && choice === "maybe" ? "request-maybe" : choice,
+          choice === "going" ? "blue-ink" : choice === "maybe" ? "maybe-ink" : choice === "cant" ? "cant-ink" : "",
         ),
       )
       .join("");
@@ -485,15 +589,17 @@
         (answer
           ? menuItem(
               "answer",
-              "close",
-              answer === "pending" ? "Cancel request" : "Remove my RSVP",
+              "trash",
+              ["pending", "pendingMaybe"].includes(answer)
+                ? "Cancel request"
+                : "Remove my RSVP",
               item.id,
               "remove",
-              "menu-separator",
+              popup ? "menu-separator" : "destructive",
             )
           : ""),
       trigger,
-      true,
+      popup ? "popup" : "rsvp-sheet",
     );
   }
   function showComments(item, trigger) {
@@ -585,9 +691,16 @@
     answer: (item, trigger) => {
       const value = trigger.dataset.value;
       if (value === "remove") delete state.rsvp[item.id];
-      else state.rsvp[item.id] = value === "request" ? "pending" : value;
+      else
+        state.rsvp[item.id] =
+          value === "request"
+            ? "pending"
+            : value === "request-maybe"
+              ? "pendingMaybe"
+              : value;
       overlay.close();
-      if (currentHash().endsWith("/rsvp")) history.replaceState(null, "", `#event/${item.id}`);
+      if (currentHash().endsWith("/rsvp"))
+        history.replaceState(null, "", `#event/${item.id}`);
       save();
       render();
     },
@@ -614,6 +727,9 @@
         [
           menuItem("comments", "chat", "Comments", item.id),
           menuItem("share", "share", item.host ? "Invite" : "Share", item.id),
+          ...(item.host && item.images.length > 1
+            ? [menuItem("gallery", "image", "Event gallery", item.id, 0)]
+            : []),
         ].join(""),
         trigger,
         true,
@@ -625,17 +741,27 @@
       <div class="sheet-scroll">${(item.likers || []).map((id) => `<a class="comment-row" href="#profile/${e(id)}">${avatar(id, 42)}<strong>${e(person(id).name)}</strong></a>`).join("")}</div>`,
         trigger,
       ),
-    gallery: (item, trigger) => openGallery(item, Number(trigger.dataset.value), trigger),
+    gallery: (item, trigger) =>
+      openGallery(item, Number(trigger.dataset.value), trigger),
     "gallery-prev": (item, trigger) =>
       openGallery(
         item,
-        (Number(overlay.dataset.photo) + item.images.length - 1) % item.images.length,
+        (Number(overlay.dataset.photo) + item.images.length - 1) %
+          item.images.length,
         trigger,
       ),
     "gallery-next": (item, trigger) =>
-      openGallery(item, (Number(overlay.dataset.photo) + 1) % item.images.length, trigger),
+      openGallery(
+        item,
+        (Number(overlay.dataset.photo) + 1) % item.images.length,
+        trigger,
+      ),
     location: (item, trigger) =>
-      showOverlay("Location", `<p class="sheet-text">${e(item.venue || item.place)}</p>`, trigger),
+      showOverlay(
+        "Location",
+        `<p class="sheet-text">${e(item.venue || item.place)}</p>`,
+        trigger,
+      ),
     "event-chat": (item) => {
       if (state.rsvp[item.id] === "going" && item.status !== "ended") {
         let thread = data.threads.find((entry) => entry.event === item.id);
@@ -675,7 +801,9 @@
         return;
       }
       overlay.close();
-      toast(`Shared with ${count} ${count === 1 ? "person" : "people"} in this preview.`);
+      toast(
+        `Shared with ${count} ${count === 1 ? "person" : "people"} in this preview.`,
+      );
     },
     filter: (_, trigger) =>
       showOverlay(
@@ -724,22 +852,34 @@
     showComments(feedItems.find((item) => item.id === id));
   });
   screen.addEventListener("input", (event) => {
-    if (!event.target.matches("[data-search-events]")) return;
+    const results = event.target.matches("[data-search-events]")
+      ? "data-match"
+      : event.target.matches("[data-search-guests]")
+        ? "data-guest-match"
+        : "";
+    if (!results) return;
     const query = event.target.value.trim().toLowerCase();
-    for (const match of screen.querySelectorAll("[data-match]"))
-      match.hidden = !match.dataset.match.includes(query);
+    for (const match of screen.querySelectorAll(`[${results}]`))
+      match.hidden = !match.getAttribute(results).includes(query);
   });
 
   let touch;
   screen.addEventListener(
     "touchstart",
     (event) => {
-      if (event.touches.length !== 1 || event.target.closest("button, a, input, textarea")) {
+      if (
+        event.touches.length !== 1 ||
+        event.target.closest("button, a, input, textarea")
+      ) {
         touch = undefined;
         return;
       }
       const { clientX, clientY } = event.touches[0];
-      touch = { clientX, clientY, id: event.target.closest("[data-card]")?.dataset.card };
+      touch = {
+        clientX,
+        clientY,
+        id: event.target.closest("[data-card]")?.dataset.card,
+      };
     },
     { passive: true },
   );
@@ -756,13 +896,17 @@
       if (id && currentHash().startsWith("#feed")) {
         const item = feedItems.find((entry) => entry.id === id);
         jumpPhoto(item, (state.photoIndex[id] || 0) + (dx < 0 ? 1 : -1));
-      } else if (dx > 0 && /^#(event|chat|review|profile\/|friends|post)/.test(currentHash())) {
+      } else if (
+        dx > 0 &&
+        /^#(event|chat|review|profile\/|friends|post)/.test(currentHash())
+      ) {
         back();
       }
     },
     { passive: true },
   );
 
+  let fitListing;
   function updatePreviewLinks(key) {
     const shot = data.listing.find((item) => `#${item.route}` === key);
     captureLink.href = `?capture=1${key}`;
@@ -772,8 +916,10 @@
       item.toggleAttribute("aria-current", item.hash === key);
     if (params.has("listing") && shot) {
       document.body.dataset.tone = shot.tone || "blue";
-      listingCopy.querySelector("h1").textContent = shot.headline;
+      const heading = listingCopy.querySelector("h1");
+      if (heading.textContent !== shot.headline) heading.textContent = shot.headline;
       listingCopy.hidden = false;
+      fitListing?.();
     }
   }
 
@@ -782,7 +928,7 @@
     ["#event/tacos", "Event details"],
     ["#event/tacos/rsvp", "RSVP options"],
     ...data.posts.map((item) => [`#post/${item.id}`, `Post · ${item.title}`]),
-    ["#profile/rsvp", "Profile · Attending"],
+    ["#profile/rsvp", "Profile · Events"],
     ["#profile/saved", "Profile · Saved"],
     ["#friends", "Friends"],
     ["#inbox/messages", "Inbox · Messages"],
@@ -790,9 +936,47 @@
     ["#chat/tacos", "Event chat"],
     ["#review/campfire", "Event review"],
   ];
-  picker.innerHTML = routes.map(([route, label]) => link(route, e(label))).join("");
+  picker.innerHTML = routes
+    .map(([route, label]) => link(route, e(label)))
+    .join("");
+  document.body.dataset.platform = params.get("platform") || "ios";
   if (params.has("capture")) document.body.classList.add("capture");
-  if (params.has("listing")) document.body.classList.add("listing");
+  if (params.has("listing")) {
+    document.body.classList.add("listing");
+    // Fit one native-sized app surface into the artwork. Component measurements stay in app units.
+    const [width, height] =
+      params.get("platform") === "android" ? [411.43, 923.43] : [402, 874];
+    main.style.setProperty("--listing-screen-width", width + "px");
+    main.style.setProperty("--listing-screen-height", height + "px");
+    fitListing = () => {
+      const style = getComputedStyle(workspace);
+      const caption = listingCopy.getBoundingClientRect();
+      const captionMargin = parseFloat(
+        getComputedStyle(listingCopy).marginBottom,
+      );
+      const availableWidth =
+        workspace.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      const availableHeight =
+        workspace.clientHeight -
+        parseFloat(style.paddingTop) -
+        parseFloat(style.paddingBottom) -
+        caption.height -
+        captionMargin;
+      const scale = Math.min(
+        1,
+        availableWidth / (width + 6),
+        availableHeight / (height + 6),
+      );
+      main.style.setProperty("--listing-screen-scale", Math.max(0.1, scale));
+      positionSheet();
+    };
+    const layout = new ResizeObserver(fitListing);
+    layout.observe(workspace);
+    layout.observe(listingCopy);
+    document.fonts.ready.then(fitListing);
+  }
   window.addEventListener("hashchange", render);
   render();
 })();

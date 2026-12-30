@@ -1,16 +1,21 @@
 /* Secondary screens. Type, faces, color, and spacing follow ai/skills/style-guide.md. */
+:root {
+  --zoe-page: #121214;
+  --zoe-raised: #1c1c1e;
+  --zoe-ink: #f5f6f8;
+  --zoe-muted: #9a9daa;
+  --zoe-line: #2a2a2e;
+  --zoe-blue: #798bea;
+  --zoe-fill: #5466cc;
+  --zoe-tint: #2c2c31;
+  --zoe-face-edge: #ffffff26;
+}
+
 .zoe-header,
 .zoe-scroll,
 .zoe-inbox-search,
 .zoe-review-foot,
 .zoe-compose {
-  --zoe-page: var(--surface, #f4f6fa);
-  --zoe-raised: var(--raised, #fff);
-  --zoe-ink: var(--ink, #14151a);
-  --zoe-muted: var(--muted, #5b5f6e);
-  --zoe-line: var(--line, #e7e9f2);
-  --zoe-blue: var(--brand, #5466cc);
-  --zoe-tint: #e4e8fb;
   color: var(--zoe-ink);
   background: var(--zoe-page);
 }
@@ -20,10 +25,9 @@
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 8px;
   flex: none;
-  min-height: 50px;
-  padding: 4px 10px;
+  min-height: 57px;
+  padding: 4px 10px 8px;
 }
 
 .zoe-header h1,
@@ -39,6 +43,9 @@
 }
 
 .zoe-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10.5px;
   flex: 1;
   min-width: 0;
 }
@@ -131,10 +138,10 @@
   right: 0;
   min-width: max-content;
   padding: 4px;
-  background: #fff;
-  border: 1px solid #e7e9f2;
+  background: var(--zoe-tint);
+  border: 1px solid var(--zoe-line);
   border-radius: 14px;
-  box-shadow: 0 5px 25px #14151a1a;
+  box-shadow: 0 5px 25px #0006;
 }
 
 .zoe-menu-items :is(a, button) {
@@ -144,7 +151,7 @@
   gap: 8px;
   padding: 8px 10px;
   font-size: 13px;
-  color: #14151a;
+  color: var(--zoe-ink);
   background: transparent;
   border: 0;
   border-radius: 10px;
@@ -152,7 +159,7 @@
 }
 
 .zoe-menu-items :is(a, button):hover {
-  background: #f4f6fa;
+  background: var(--zoe-page);
 }
 
 .zoe-empty {
@@ -164,24 +171,26 @@
 }
 
 .zoe-profile {
-  padding: 0 12px 12px;
+  padding: 0;
 }
 
 .zoe-profile-photo {
   position: relative;
-  height: min(53dvh, 452px);
-  min-height: 240px;
+  flex: 1;
+  min-height: 0;
+  margin: 0 12px;
   overflow: hidden;
   color: white;
-  background: #252630;
+  background: var(--zoe-fill);
   border-radius: 20px;
 }
 
 .zoe-profile-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 37%;
 }
 
 .zoe-profile-photo::after {
@@ -195,18 +204,16 @@
   content: "";
 }
 
-.zoe-profile-name,
 .zoe-profile-photo-actions {
   position: absolute;
-  z-index: 1;
-  color: #fff;
-  text-shadow: 0 1px 3px #0008;
+  right: 8px;
+  bottom: calc(100% + 2px);
+  display: grid;
+  gap: 24px;
 }
 
 .zoe-profile-name {
   display: grid;
-  bottom: 12px;
-  left: 12px;
   font-size: 16px;
   line-height: 22px;
 }
@@ -217,27 +224,19 @@
 
 .zoe-profile-name span {
   font-size: 11.5px;
-}
-
-.zoe-profile-photo-actions {
-  display: grid;
-  gap: 12px;
-  right: 7px;
-  bottom: 45px;
+  color: #ffffffe6;
 }
 
 .zoe-profile-photo-actions .zoe-icon-button,
 .zoe-photo-relation {
-  justify-items: center;
-  gap: 3px;
-  min-width: 50px;
-  font-size: 10px;
-  text-shadow: inherit;
-}
-
-.zoe-photo-relation {
   display: grid;
+  gap: 2px;
+  min-width: 58px;
   justify-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
 }
 
 .zoe-photo-relation span {
@@ -248,7 +247,8 @@
 .zoe-profile-stats {
   display: flex;
   justify-content: space-around;
-  margin: 9px 0;
+  margin: 9px 12px 0;
+  padding: 5.75px 0;
 }
 
 .zoe-profile-stats > :is(a, button) {
@@ -266,32 +266,36 @@
 
 .zoe-profile-stats strong {
   color: var(--zoe-ink);
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 600;
+  line-height: 18px;
 }
 
 .zoe-profile-bio {
-  margin: 5px 0 9px;
-  color: var(--zoe-ink);
+  max-width: calc(100% - 68px);
+  margin: 5px 0 0;
+  color: white;
   font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  overflow-wrap: anywhere;
 }
 
 .zoe-profile-tabs,
 .zoe-line-tabs {
-  position: relative;
   display: flex;
   align-items: stretch;
-  margin: 0;
-  border-bottom: 1px solid #e7e9f2;
+  flex: none;
+  background: var(--zoe-page);
 }
 
 .zoe-profile-tabs {
   position: sticky;
   top: 0;
   z-index: 2;
-  justify-content: space-between;
-  min-height: 42px;
-  margin: 0 -12px 2px;
+  min-height: 37px;
+  margin: 0 0 2px;
+  border-bottom: 0;
   background: var(--zoe-page);
 }
 
@@ -303,7 +307,7 @@
   justify-content: center;
   padding: 7px 2px 8px;
   margin-bottom: -1px;
-  color: #14151a;
+  color: var(--zoe-ink);
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -312,12 +316,21 @@
 }
 
 .zoe-profile-tabs button {
-  flex: 1 1 auto;
+  position: relative;
+  flex: 1 1 0;
+  justify-content: center;
+  height: 37px;
+  margin: 0;
+  padding: 0 0 7px;
+  border: 0;
+  color: var(--zoe-muted);
+  font-size: 11px;
+  line-height: 16px;
 }
 
 .zoe-profile-tabs button[aria-pressed="true"],
 .zoe-line-tabs button[aria-pressed="true"] {
-  color: #5466cc;
+  color: var(--zoe-blue);
   border-bottom-color: currentColor;
 }
 
@@ -325,16 +338,16 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
-  margin: 0 -12px;
 }
 
 .zoe-profile a.zoe-tile {
   position: relative;
   display: block;
-  aspect-ratio: 0.81;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   color: #fff;
   background: #222430;
+  border-radius: 4px;
 }
 
 .zoe-tile img {
@@ -344,11 +357,7 @@
 }
 
 .zoe-tile-ended img {
-  filter: grayscale(1) brightness(0.8);
-}
-
-.zoe-tile-ended .zoe-tile-badge {
-  display: none;
+  filter: grayscale(0.9) brightness(0.8);
 }
 
 .zoe-tile-badge {
@@ -369,15 +378,17 @@
   inset: auto 0 0;
   display: grid;
   gap: 2px;
-  padding: 22px 6px 6px;
-  text-shadow: 0 1px 2px #0009;
-  background: linear-gradient(transparent, #0008 76%, #000a);
+  padding: 6px;
+  text-shadow: 0 1px 1.5px #0009;
 }
 
 .zoe-tile-caption strong {
+  overflow: hidden;
   font-size: 10.5px;
   font-weight: 500;
   line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .zoe-tile-caption small {
@@ -422,11 +433,10 @@
 }
 
 .zoe-line-tabs {
-  flex: none;
-  gap: 20px;
+  gap: 17.5px;
   margin: 0;
-  padding: 0 12px;
-  background: #f4f6fa;
+  padding: 7px 12px 0;
+  border-bottom: 1px solid var(--zoe-line);
 }
 
 .zoe-friends,
@@ -436,15 +446,15 @@
 
 .zoe-search {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 0 12px;
-  margin: 10px 0 12px;
+  gap: 7px;
+  min-height: 28px;
+  padding: 0 10.5px;
   color: var(--zoe-muted);
   background: var(--zoe-raised);
   border: 1px solid var(--zoe-line);
-  border-radius: 12px;
+  border-radius: 99px;
 }
 
 .zoe-search input,
@@ -470,19 +480,15 @@
 }
 
 .zoe-list-title {
-  margin: 10px 0 4px;
-  color: var(--zoe-muted);
-  font-size: 11px;
+  margin: 8px 0 0;
+  color: var(--zoe-ink);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
 }
 
 .zoe-row {
   display: flex;
   align-items: center;
-  min-height: 74px;
-  border-bottom: 1px solid #14151a0b;
 }
 
 .zoe-row[hidden],
@@ -494,20 +500,20 @@
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 12px;
+  gap: 10.5px;
   min-width: 0;
-  padding: 5px 0;
+  padding: 10.5px 0;
 }
 
 .zoe-row-avatar {
   display: block;
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   overflow: hidden;
   background: var(--zoe-tint);
-  border: 1px solid #14151a19;
-  border-radius: 15.4px;
+  border: 1px solid var(--zoe-face-edge);
+  border-radius: 13.44px;
 }
 
 .zoe-row-avatar img,
@@ -524,8 +530,8 @@
 }
 
 .zoe-row-copy strong {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .zoe-row-copy small {
@@ -536,17 +542,16 @@
 
 .zoe-row time {
   flex: none;
-  margin: 2px 0 0 auto;
-  align-self: flex-start;
+  margin-left: auto;
+  padding-left: 10px;
   color: var(--zoe-muted);
   font-size: 10.5px;
 }
 
 .zoe-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin: 0 5px 2px 0;
+  flex: none;
+  width: 7px;
+  height: 7px;
   background: #798bea;
   border-radius: 50%;
 }
@@ -575,53 +580,58 @@
   color: var(--zoe-blue);
   background: transparent;
   border: 0;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .zoe-inbox-search {
-  flex: none;
+  position: absolute;
+  z-index: 2;
+  inset: auto 60px 16px;
   display: flex;
-  justify-content: center;
-  padding: 4px 12px;
+  min-height: 38px;
+  align-items: center;
+  background: var(--zoe-raised);
+  border: 1px solid var(--zoe-line);
+  border-radius: 999px;
+  box-shadow:
+    0 8px 24px #0008,
+    0 2px 6px #0006;
 }
 
 .zoe-inbox-search .zoe-search {
-  width: min(100%, 290px);
-  min-height: 39px;
-  margin: 4px auto;
-  padding: 0 14px;
-  background: #fffffff0;
-  border-radius: 999px;
-  box-shadow: 0 2px 12px #14151a12;
+  min-height: 37px;
+  border: 0;
+  background: transparent;
 }
 
 .zoe-chat-header-link {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  font-size: 15px;
+  font-size: 12.5px;
+  line-height: 17px;
 }
 
 .zoe-chat-header-link img {
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   object-fit: cover;
-  border: 1px solid #14151a19;
-  border-radius: 9px;
+  border: 1px solid var(--zoe-face-edge);
+  border-radius: 7.2px;
 }
 
 .zoe-chat {
   padding: 2px 12px 9px;
-  background: linear-gradient(#f4f6fa, #edf0fa);
+  background: linear-gradient(#121214, #15161f);
 }
 
 .zoe-chat-intro {
   display: grid;
   justify-items: center;
-  padding: 10px 0 18px;
+  padding: 10.5px 0 21px;
 }
 
 .zoe-chat-intro > a {
@@ -629,7 +639,7 @@
   width: 111px;
   height: 111px;
   overflow: hidden;
-  border: 1px solid #14151a19;
+  border: 1px solid var(--zoe-face-edge);
   border-radius: 27px;
 }
 
@@ -653,14 +663,14 @@
 .zoe-encryption {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 13px;
-  padding: 9px 13px;
+  gap: 10.5px;
+  margin-top: 17.5px;
+  padding: 10.5px 14px;
   background: var(--zoe-tint);
-  border-radius: 12px;
-  font-size: 11.5px;
+  border-radius: 10.5px;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 16px;
+  line-height: 17px;
   text-align: center;
 }
 
@@ -676,7 +686,7 @@
   margin: 0 0 10px 33px;
   background: var(--zoe-raised);
   border-radius: 18px;
-  box-shadow: 0 3px 10px #14151a16;
+  box-shadow: 0 3px 10px #0005;
 }
 
 .zoe-shared-card img {
@@ -737,14 +747,14 @@
 
 button.zoe-bubble {
   max-width: 78%;
-  padding: 9px 11px;
+  padding: 7px 10.5px;
   color: var(--zoe-ink);
   background: var(--zoe-raised);
   border: 0;
-  border-radius: 16px 16px 16px 3px;
-  box-shadow: 0 3px 10px #14151a14;
-  font-size: 13px;
-  line-height: 19px;
+  border-radius: 18px 18px 18px 2px;
+  box-shadow: 0 3px 10px #0004;
+  font-size: 14px;
+  line-height: 20px;
   text-align: left;
   overflow-wrap: anywhere;
 }
@@ -752,7 +762,7 @@ button.zoe-bubble {
 .mine .zoe-bubble {
   color: #fff;
   background: linear-gradient(#5c6dce, #5466cc);
-  border-radius: 16px 16px 3px 16px;
+  border-radius: 18px 18px 2px 18px;
 }
 
 .zoe-sent,
@@ -772,21 +782,26 @@ button.zoe-bubble {
 
 .zoe-compose {
   padding: 8px 12px 10px;
-  background: #edf0fa;
+  background: #15161f;
 }
 
 .zoe-compose-field {
   display: flex;
   align-items: center;
-  min-height: 42px;
-  padding: 0 3px 0 13px;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 4px;
   background: var(--zoe-raised);
-  border: 1px solid var(--zoe-line);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 .zoe-compose-field button {
-  color: var(--zoe-blue);
+  flex: none;
+  min-height: 32px;
+  width: 46px;
+  color: white;
+  background: var(--zoe-fill);
+  border-radius: 8px;
 }
 
 .zoe-review {
@@ -821,25 +836,28 @@ button.zoe-bubble {
   height: 100%;
   min-height: 96px;
   object-fit: cover;
-  border-radius: 15px;
+  border-radius: 14px;
 }
 
 .zoe-review-summary dl {
   display: grid;
   gap: 5px;
   margin: 0;
-  padding: 10px 9px;
-  background: #fff9;
+  padding: 0 12px;
+  background: #ffffff1c;
   border: 1px solid var(--zoe-line);
-  border-radius: 15px;
+  border-radius: 14px;
 }
 
 .zoe-review-summary dl > div {
   display: grid;
-  grid-template-columns: 16px 39px minmax(0, 1fr);
-  gap: 5px;
-  align-items: baseline;
+  position: relative;
+  grid-template-columns: 13px auto minmax(0, 1fr);
+  gap: 8px;
+  min-height: 31px;
+  align-items: center;
   font-size: 11.5px;
+  line-height: 15px;
 }
 
 .zoe-review-summary svg {
@@ -886,8 +904,8 @@ button.zoe-thumb {
 
 .zoe-thumb[aria-pressed="true"][data-value="up"] {
   color: #fff;
-  background: var(--zoe-blue);
-  border-color: var(--zoe-blue);
+  background: var(--zoe-fill);
+  border-color: var(--zoe-fill);
 }
 
 .zoe-thumb[aria-pressed="true"][data-value="down"] {
@@ -939,7 +957,7 @@ button.zoe-thumb {
   height: 72px;
   overflow: hidden;
   background: var(--zoe-tint);
-  border: 1px solid #14151a19;
+  border: 1px solid var(--zoe-face-edge);
   border-radius: 17.3px;
 }
 
@@ -967,13 +985,11 @@ button.zoe-thumb {
 
 .zoe-review-person-name small {
   color: var(--zoe-blue);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .zoe-review-questions {
-  margin-top: 14px;
-  padding-top: 2px;
-  border-top: 1px solid var(--zoe-line);
+  padding-bottom: 21px;
 }
 
 .zoe-review-questions h2 {
@@ -999,8 +1015,8 @@ button.zoe-thumb {
 
 .zoe-chips button[aria-pressed="true"] {
   color: #fff;
-  background: var(--zoe-blue);
-  border-color: var(--zoe-blue);
+  background: var(--zoe-fill);
+  border-color: var(--zoe-fill);
 }
 
 .zoe-review-foot {
@@ -1039,8 +1055,8 @@ button.zoe-ghost {
   place-items: center;
   padding: 0 14px;
   color: #fff;
-  background: #5466cc;
-  border: 1px solid #5466cc;
+  background: var(--zoe-fill);
+  border: 1px solid var(--zoe-fill);
   border-radius: 16px;
   font-size: 14px;
   font-weight: 600;
@@ -1048,8 +1064,9 @@ button.zoe-ghost {
 
 .zoe-review-foot .zoe-outline {
   min-width: 88px;
-  color: #5466cc;
-  background: #fff;
+  color: var(--zoe-blue);
+  background: #ffffff1c;
+  border-color: var(--zoe-blue);
 }
 
 .zoe-review-foot button:disabled,
@@ -1072,15 +1089,15 @@ button.zoe-ghost {
 .zoe-dialog {
   width: min(92%, 370px);
   padding: 14px;
-  color: #14151a;
-  background: #f4f6fa;
-  border: 1px solid #e7e9f2;
+  color: var(--zoe-ink);
+  background: var(--zoe-page);
+  border: 1px solid var(--zoe-line);
   border-radius: 18px;
   font: inherit;
 }
 
 .zoe-dialog::backdrop {
-  background: #14151a77;
+  background: #0008;
 }
 
 .zoe-dialog-head {
@@ -1114,4 +1131,898 @@ button.zoe-ghost {
 .zoe-dialog .zoe-primary {
   width: 100%;
   margin-top: 9px;
+}
+
+.zoe-header > button[data-action="secondary-back"],
+.zoe-header > button[data-action="review-close"],
+.zoe-header > button[data-action="review-questions"],
+.zoe-header > button[data-action="people-search"],
+.zoe-header > button[data-action="inbox-tab"] {
+  width: 34.5px;
+  height: 45px;
+  justify-content: start;
+}
+.zoe-header.chat-header {
+  gap: 8px;
+}
+.zoe-header.profile-header {
+  min-height: 49px;
+}
+.zoe-header-actions > :is(.zoe-menu, .zoe-icon-button) {
+  margin-left: auto;
+}
+.zoe-profile-hero {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+.zoe-profile-hero > .zoe-icon-button {
+  min-height: 33px;
+}
+.zoe-profile-foot {
+  position: absolute;
+  z-index: 1;
+  inset: auto 12px 10px;
+  color: white;
+  text-shadow: 0 1px 3px #0008;
+}
+.zoe-profile-foot .zoe-profile-name {
+  position: static;
+}
+.zoe-profile-stats > * + * {
+  border-left: 1px solid var(--zoe-line);
+}
+.zoe-profile-compact {
+  display: flex;
+  gap: 9px;
+  padding: 0 5px 8px;
+}
+.zoe-profile-compact img {
+  display: block;
+  width: 60px;
+  height: 109px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.zoe-profile-compact-text {
+  min-width: 0;
+  flex: 1;
+}
+.zoe-profile-compact .zoe-profile-name {
+  position: static;
+  font-size: 14.5px;
+  line-height: 16px;
+  color: var(--zoe-ink);
+  text-shadow: none;
+}
+.zoe-profile-compact .zoe-profile-name span {
+  color: var(--zoe-muted);
+  font-size: 11px;
+}
+.zoe-profile-compact .zoe-profile-stats {
+  margin: 2px 0 0;
+  padding: 2.25px 0;
+}
+.zoe-profile-compact .zoe-profile-bio {
+  max-width: none;
+  margin-right: 5px;
+  color: var(--zoe-ink);
+}
+.zoe-profile-tabs button[aria-pressed="true"] {
+  color: var(--zoe-ink);
+}
+.zoe-profile-tabs button[aria-pressed="true"]::after {
+  position: absolute;
+  inset: auto calc(50% - 17.5px) 4px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  content: "";
+}
+.zoe-profile.own-profile {
+  position: relative;
+  z-index: 3;
+  margin-top: -4px;
+  padding-top: 4px;
+}
+.zoe-profile.own-profile ~ .zoe-inbox-search {
+  z-index: 4;
+}
+.own-profile .zoe-profile-tabs button {
+  font-size: 10.5px;
+}
+.zoe-tile::before {
+  position: absolute;
+  inset: 32% 0 0;
+  background: linear-gradient(transparent, #000b);
+  content: "";
+}
+.zoe-row-heading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+}
+.zoe-row-copy .zoe-unread {
+  color: #798bea;
+}
+.zoe-row-compact .zoe-row-link {
+  padding-block: 7px;
+}
+.zoe-friends,
+.zoe-inbox {
+  padding-bottom: 70px;
+}
+.zoe-friends {
+  padding-top: 7px;
+}
+.zoe-friends .zoe-row {
+  border-bottom: 1px solid #ffffff1a;
+}
+.zoe-friends .zoe-row-copy small {
+  font-size: 11px;
+}
+.zoe-line-tabs button {
+  padding: 3.5px 0 1.75px;
+  line-height: 16px;
+}
+.zoe-inbox-search input {
+  font-size: 15px;
+}
+.zoe-inbox-search > button {
+  min-width: 34px;
+  padding-right: 7px;
+}
+.zoe-presence-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 8.75px;
+  color: var(--zoe-muted);
+  border: 1px solid var(--zoe-line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.zoe-presence-pill::before {
+  width: 7px;
+  height: 7px;
+  background: #16a34a;
+  border-radius: 50%;
+  content: "";
+}
+.zoe-presence-pill[data-presence="snoozed"]::before {
+  background: #f59e0b;
+}
+.zoe-presence-pill[data-presence="offline"]::before {
+  background: #5a646e;
+}
+.zoe-presence .zoe-menu-items {
+  right: auto;
+  left: 0;
+}
+.zoe-chat-header-link :is(strong, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zoe-chat-header-link strong {
+  font-weight: 500;
+}
+.zoe-chat-header-link small {
+  color: var(--zoe-muted);
+  font-size: 10.5px;
+  line-height: 14px;
+}
+.zoe-chat-members summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.zoe-chat-members .zoe-menu-items {
+  max-height: 55vh;
+  overflow: auto;
+}
+.zoe-compose-field input {
+  font-size: 14px;
+}
+.zoe-compose-field button[data-action="chat-camera"] {
+  width: 36px;
+  min-height: 28px;
+}
+.zoe-review-fixed {
+  z-index: 2;
+  padding: 7px 12px 14px;
+  background: var(--zoe-page);
+  border-bottom: 1px solid var(--zoe-line);
+}
+.zoe-review-fixed h2 {
+  margin: 0;
+}
+
+.zoe-review-time dd {
+  text-align: right;
+}
+.zoe-review-start::after {
+  position: absolute;
+  inset: auto 8% -3px;
+  border-bottom: 1px solid var(--zoe-line);
+  content: "";
+}
+.zoe-review-start > span,
+.zoe-review-end > span {
+  width: 7px;
+  height: 7px;
+  margin: auto;
+  background: var(--zoe-muted);
+  border-radius: 50%;
+}
+.zoe-review-start > span::after {
+  position: absolute;
+  z-index: 1;
+  top: 23px;
+  height: 20px;
+  border-left: 1px dotted var(--zoe-muted);
+  content: "";
+}
+.zoe-review-end > span {
+  width: 8px;
+  height: 8px;
+  background: none;
+  border: 1.5px solid var(--zoe-muted);
+}
+.zoe-review-summary .zoe-review-place {
+  grid-template-columns: 13px 1fr;
+}
+.zoe-review-place dd {
+  color: var(--zoe-blue);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* Native geometry. Sizes are the app's own points; NativeWind's rem is 14, and Poppins with no
+   line height set draws at 1.4. */
+.zoe-header,
+.zoe-scroll,
+.zoe-inbox-search,
+.zoe-review-foot,
+.zoe-compose,
+.zoe-line-tabs {
+  line-height: 1.4;
+}
+.zoe-row-button {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  width: 96px;
+  place-items: center;
+  padding: 5.25px 0;
+  border: 1.5px solid;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 15.4px;
+  text-align: center;
+}
+.zoe-row-button.is-narrow {
+  width: 82px;
+}
+.zoe-scroll .is-primary {
+  color: #fff;
+  background: var(--zoe-fill);
+  border-color: var(--zoe-fill);
+}
+.zoe-scroll .is-outline {
+  color: var(--zoe-blue);
+  background: var(--zoe-raised);
+  border-color: var(--zoe-blue);
+}
+.zoe-scroll .is-quiet {
+  color: #fff;
+  background: var(--zoe-raised);
+  border-color: #ffffff73;
+}
+
+/* Headers (ScreenHeader, InboxScreen, PeopleListScreen, ProfileTitleRow). */
+.zoe-header {
+  box-sizing: border-box;
+  min-height: 0;
+  padding: calc(var(--safe-top, 0px) + 4px) 10px 7px;
+}
+.zoe-header h1 {
+  line-height: 28px;
+}
+.zoe-header > button.zoe-icon-button {
+  width: 34.5px;
+  min-width: 34.5px;
+  height: 45px;
+  justify-content: start;
+}
+.zoe-header.friends-header {
+  padding-top: calc(var(--safe-top, 0px) + 6px);
+  padding-bottom: 0;
+  height: calc(var(--safe-top, 0px) + 37.5px);
+}
+.zoe-header.friends-header .zoe-header-actions .zoe-icon-button {
+  min-width: 26px;
+  min-height: 26px;
+}
+.zoe-header.inbox-header {
+  padding-top: calc(var(--safe-top, 0px) + 6px);
+  padding-bottom: 3.5px;
+}
+.zoe-header.inbox-header .zoe-header-actions .zoe-icon-button {
+  width: 31.5px;
+  min-width: 31.5px;
+  height: 31.5px;
+  min-height: 31.5px;
+}
+.zoe-header.profile-header {
+  min-height: 0;
+  padding-top: calc(var(--safe-top, 0px) + 6px);
+}
+.zoe-header.profile-header .zoe-header-actions .zoe-icon-button {
+  min-width: 24px;
+  min-height: 24px;
+}
+.zoe-header.chat-header {
+  gap: 8px;
+}
+.zoe-header.chat-header .zoe-header-actions .zoe-menu > .zoe-icon-button {
+  width: 38.5px;
+  min-width: 38.5px;
+  height: 38.5px;
+}
+.zoe-header.chat-header .zoe-chat-members > .zoe-icon-button {
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 5.25px;
+  gap: 5.25px;
+}
+.zoe-activity-filter {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  padding: 12.5px 0 5.25px;
+  color: var(--zoe-blue);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.zoe-presence-pill {
+  gap: 5.25px;
+  line-height: 16.8px;
+}
+
+/* Profile, folded over its grid (ProfileHeader). */
+.zoe-profile-compact {
+  align-items: flex-start;
+  gap: 9px;
+  padding: 0 5px 8px;
+}
+.zoe-profile-compact > a {
+  flex: none;
+}
+.zoe-profile-compact .zoe-profile-name {
+  font-size: 14.5px;
+  line-height: 16px;
+}
+.zoe-profile-compact .zoe-profile-name strong {
+  margin-top: -0.8px;
+}
+body[data-platform="android"] .zoe-profile-compact .zoe-profile-name strong {
+  margin-top: -2.9px;
+}
+/* iOS draws a line this tight with its letters at the line's top; Android centres them. */
+body[data-platform="ios"] .zoe-profile-compact .zoe-profile-name strong {
+  position: relative;
+  top: -2.1px;
+}
+.zoe-profile-compact .zoe-profile-name span {
+  margin-top: -3px;
+  line-height: 15.4px;
+}
+.zoe-profile-compact .zoe-profile-stats {
+  margin: 5.25px 0 0;
+}
+.zoe-profile-stats > :is(a, button) {
+  padding: 1.75px 0;
+  line-height: 14px;
+}
+.zoe-profile-compact .zoe-profile-bio {
+  margin: 7.25px 0 0;
+}
+.zoe-profile-bio b {
+  color: var(--zoe-blue);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.zoe-fold-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 26px;
+}
+.zoe-fold-actions .zoe-row-button {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+.zoe-profile-tabs {
+  min-height: 0;
+  box-sizing: border-box;
+  height: 43.25px;
+  margin: 0;
+  padding-bottom: 8px;
+}
+.zoe-profile-tabs button {
+  height: 35.25px;
+  padding: 8.75px 0 9px;
+}
+.zoe-profile-tabs button[aria-pressed="true"]::after {
+  inset: auto calc(50% - 17.5px) 3.5px;
+}
+.zoe-tiles {
+  padding: 0 2px;
+}
+/* The live lift and the ended grey are blends over the photo (ContentGrid). */
+.zoe-tile-tone {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  mix-blend-mode: soft-light;
+  opacity: 0.2;
+}
+.zoe-tile-ended .zoe-tile-tone {
+  background: #00000040;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+.zoe-tile-ended img {
+  filter: grayscale(0.9);
+}
+.zoe-tile::before {
+  z-index: 1;
+  inset: 32% 0 0;
+  background: linear-gradient(transparent, #000000b3);
+}
+.zoe-tile-badge {
+  box-sizing: border-box;
+  z-index: 2;
+  background: #00000080;
+  border: 1px solid #ffffff73;
+}
+.zoe-tile-caption {
+  z-index: 2;
+  display: block;
+  padding: 6px;
+  text-shadow: 0 1px 4px #000000d9;
+}
+.zoe-tile-caption strong {
+  display: block;
+  line-height: 13.65px;
+}
+.zoe-tile-caption small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 500;
+  line-height: 12.6px;
+}
+.zoe-tile-caption > span {
+  gap: 0;
+  margin-top: 3px;
+  line-height: 14px;
+}
+.zoe-tile-counts b {
+  margin: 0 6px 0 1.75px;
+  color: #ffffffe6;
+  font-weight: 500;
+}
+.zoe-tile-counts.is-post b {
+  margin-left: 3.5px;
+}
+
+/* Lists of people and the Inbox (PersonRow, InboxRow, PreviewHeading). */
+.zoe-line-tabs {
+  gap: 17.5px;
+  margin-top: 8px;
+  padding: 7px 12px 0;
+}
+.zoe-line-tabs button {
+  padding: 3.5px 0 1.75px;
+  line-height: 16px;
+}
+.zoe-line-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--zoe-fill);
+}
+.zoe-line-tabs button span {
+  margin-left: 3.5px;
+  font-size: 11px;
+  font-weight: 400;
+}
+.zoe-list-title {
+  margin: 0;
+  line-height: 19.6px;
+}
+.zoe-list-title span {
+  margin: 0 5.25px;
+  color: var(--zoe-muted);
+}
+.zoe-list-title b {
+  color: var(--zoe-blue);
+  font-weight: 600;
+}
+.zoe-section-bar button {
+  padding: 0;
+  line-height: 18.2px;
+}
+.zoe-row-copy strong {
+  line-height: 18.2px;
+}
+.zoe-row-copy small {
+  margin-top: 1.75px;
+  line-height: 16.8px;
+}
+.zoe-row-copy small b {
+  color: var(--zoe-blue);
+  font-weight: 600;
+}
+.zoe-row-small .zoe-row-copy small {
+  margin-top: 1px;
+  font-size: 11.5px;
+  line-height: 16.1px;
+}
+.zoe-row-avatar {
+  box-sizing: border-box;
+}
+.zoe-inbox .zoe-row-avatar {
+  border: 0;
+}
+.zoe-row-copy .zoe-dot {
+  width: 7px;
+  height: 7px;
+}
+.zoe-friends {
+  padding-top: 7px;
+}
+.zoe-friends .zoe-row {
+  gap: 0;
+  border-bottom: 0;
+}
+.zoe-people .zoe-row + .zoe-row {
+  border-top: 1px solid #ffffff1a;
+}
+.zoe-friends .zoe-row-copy small {
+  font-size: 11px;
+  line-height: 15.4px;
+}
+.zoe-friends .zoe-row > .zoe-menu,
+.zoe-friends .zoe-row > .zoe-icon-button {
+  margin-left: 3.5px;
+}
+.zoe-friends .zoe-row > .zoe-menu > summary,
+.zoe-friends .zoe-row > .zoe-icon-button {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+}
+.zoe-friends .zoe-row > .zoe-menu {
+  color: var(--zoe-muted);
+}
+.zoe-suggestions {
+  padding-bottom: 10.5px;
+}
+.zoe-suggestions + .zoe-people .zoe-list-title {
+  margin-bottom: 10.5px;
+}
+.zoe-suggest-close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  margin-right: 7px;
+  place-items: center;
+  color: var(--zoe-muted);
+}
+.zoe-inbox {
+  padding-top: 7px;
+}
+.zoe-inbox > section + section {
+  margin-top: 0;
+  padding-top: 3.5px;
+}
+.zoe-day {
+  padding-top: 3.5px;
+}
+.zoe-day + .zoe-day {
+  padding-top: 10.5px;
+}
+
+/* The floating search pill (FloatingSearchBar). */
+.zoe-inbox-search {
+  box-sizing: border-box;
+  inset: auto 60px 16px;
+  min-height: 0;
+  height: 38px;
+  color: var(--zoe-muted);
+  box-shadow:
+    0 8px 24px #00000080,
+    0 2px 6px #00000066;
+}
+.zoe-friends ~ .zoe-inbox-search {
+  bottom: 29px;
+}
+body[data-platform="android"] .zoe-friends ~ .zoe-inbox-search {
+  bottom: 30px;
+}
+.zoe-inbox-search .zoe-search {
+  min-height: 0;
+  gap: 7px;
+}
+.zoe-search input::placeholder,
+.zoe-compose input::placeholder {
+  color: var(--zoe-muted);
+  opacity: 1;
+}
+.zoe-inbox-search > button {
+  min-width: 18px;
+  padding: 0 10.5px 0 0;
+}
+
+/* Chat (ChatScreen, MessageBubble, SubmitField). */
+.zoe-chat {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 10px;
+}
+.zoe-chat-intro {
+  flex: 1 0 auto;
+  align-content: start;
+  padding: 10.5px 0 21px;
+}
+.zoe-chat-intro > a {
+  border: 0;
+  border-radius: 26.64px;
+}
+.zoe-chat-intro strong {
+  margin-top: 10.5px;
+  line-height: 21px;
+}
+.zoe-chat-intro small {
+  margin-top: -1px;
+  line-height: 16.8px;
+}
+.zoe-chat-header-link {
+  gap: 7px;
+  min-height: 31px;
+}
+.zoe-chat-header-link img {
+  border: 0;
+}
+.zoe-chat-line {
+  flex: none;
+  gap: 0;
+  margin: 1.75px 0 0;
+}
+.zoe-chat-line.starts {
+  margin-top: 10.5px;
+}
+.zoe-chat-avatar {
+  width: 28px;
+  height: 28px;
+  margin-right: 3.5px;
+  border-radius: 6.72px;
+}
+.zoe-chat-line.theirs:not(.ends) .zoe-chat-avatar {
+  visibility: hidden;
+}
+button.zoe-bubble {
+  padding: 7px 10.5px;
+  background: var(--zoe-tint);
+  border-radius: 8px 18px 18px 8px;
+  line-height: 19.6px;
+}
+.zoe-chat-line.theirs.ends .zoe-bubble {
+  border-bottom-left-radius: 2px;
+}
+.zoe-chat-line.mine .zoe-bubble {
+  background: linear-gradient(#5c6dce, #5466cc);
+  border-radius: 18px 8px 8px 18px;
+}
+.zoe-chat-line.mine.ends .zoe-bubble {
+  border-bottom-right-radius: 2px;
+}
+.zoe-sent,
+.zoe-message-time {
+  margin-top: 1.75px;
+}
+.zoe-compose {
+  padding: 7px 12px 42px;
+}
+body[data-platform="android"] .zoe-compose {
+  padding-bottom: 32px;
+}
+.zoe-compose-field {
+  gap: 7px;
+  height: 44px;
+  min-height: 0;
+}
+.zoe-compose-field button[data-action="chat-camera"] {
+  width: 36px;
+  height: 28px;
+  min-height: 0;
+}
+.zoe-compose-tools {
+  display: flex;
+  gap: 6px;
+}
+.zoe-compose-tools i {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+}
+.zoe-compose-field button[type="submit"],
+.zoe-compose.is-typing .zoe-compose-tools {
+  display: none;
+}
+.zoe-compose.is-typing button[type="submit"] {
+  display: grid;
+}
+
+/* Event Review (EventReviewScreen, EventMeta). */
+.zoe-review {
+  padding: 0 16px 21px;
+}
+.zoe-review-head {
+  padding-top: 7px;
+}
+.zoe-review-fixed {
+  padding: 0 16px 14px;
+}
+.zoe-review-title h2 {
+  padding: 0;
+}
+.zoe-review-title .zoe-menu summary {
+  width: 24.5px;
+  min-width: 24.5px;
+  height: 26px;
+  min-height: 26px;
+  color: var(--zoe-muted);
+  justify-content: end;
+}
+.zoe-review-summary {
+  margin-top: 6px;
+}
+.zoe-review-summary dl {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+}
+.zoe-review-summary dl > div {
+  gap: 9px;
+  min-height: 32px;
+  padding: 0 12px;
+}
+.zoe-review-summary :is(dt, svg) {
+  color: #c9cbd3;
+}
+.zoe-review-start::after {
+  inset: auto 10% 0;
+  border-bottom: 0.5px solid #ffffff40;
+}
+.zoe-review-start > span,
+.zoe-review-end > span {
+  box-sizing: border-box;
+  background: #c9cbd3;
+}
+.zoe-review-end > span {
+  background: none;
+  border-color: #c9cbd3;
+}
+.zoe-review-start > span::after {
+  top: 22.5px;
+  left: 17.9px;
+  height: 18.5px;
+  border-left: 0;
+  width: 1.25px;
+  background: repeating-linear-gradient(#c9cbd3 0 1.5px, transparent 1.5px 4px);
+}
+.zoe-thumbs-large {
+  padding: 14px 0 0;
+}
+.zoe-review-people {
+  margin-top: 17.5px;
+}
+.zoe-review-people h2 {
+  margin: 0;
+  line-height: 22.4px;
+}
+.zoe-review-people h2 button {
+  min-width: 16px;
+  min-height: 16px;
+  margin-left: 5.25px;
+}
+.zoe-review-person {
+  padding: 8.75px 0;
+  border: 0;
+}
+.zoe-review-person + .zoe-review-person {
+  border-top: 1px solid var(--zoe-line);
+}
+.zoe-review-person-row {
+  gap: 0;
+}
+.zoe-review-person-row > a {
+  box-sizing: border-box;
+  margin-right: 0;
+  border: 0;
+  border-radius: 17.28px;
+}
+.zoe-review-person-row > div {
+  margin-left: 10.5px;
+}
+.zoe-review-person-name {
+  overflow: hidden;
+  margin-bottom: 7px;
+  line-height: 21px;
+  white-space: nowrap;
+}
+.zoe-review-person-row > .zoe-menu {
+  margin-left: 7px;
+  color: var(--zoe-muted);
+}
+.zoe-review-person-row > .zoe-menu summary {
+  width: 24.5px;
+  min-width: 24.5px;
+  height: 35px;
+  min-height: 35px;
+  justify-content: end;
+}
+.zoe-review-foot {
+  padding: 3.5px 16px 46px;
+}
+body[data-platform="android"] .zoe-review-foot {
+  padding-bottom: 36px;
+}
+button.zoe-ghost {
+  margin-bottom: 3.5px;
+}
+.zoe-review-foot .zoe-primary,
+.zoe-review-foot .zoe-outline {
+  min-height: 42px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+.zoe-review-foot .zoe-primary:not(:disabled) {
+  box-shadow: 0 4px 16px #4756bc59;
+}
+.zoe-profile-stats > :is(a, button) + :is(a, button) {
+  border-left: 1px solid var(--zoe-line);
+}
+.zoe-menu {
+  display: grid;
+}
+.zoe-chat-header-link small {
+  font-weight: 400;
+}
+.zoe-review-foot .zoe-primary:disabled {
+  color: #fff;
+}
+.zoe-review-place dd {
+  color: #c9cbd3;
+  font-weight: 400;
+  text-decoration: none;
+}
+.zoe-review-place dd a {
+  color: var(--zoe-blue);
+  font-weight: 500;
+  text-decoration: underline;
+}
+.zoe-review-place dd small {
+  font-size: 11.5px;
 }

@@ -15,7 +15,7 @@ For a fresh clone, copy the handoff’s `assets/events/` and `assets/people/` di
 
 - **Events** use a shared feed-card layout. Golden Hour Pool Party is live, Taco Tuesday is an invitation, Rooftop Soccer requests approval, and Campfire & Guitar has ended. Each card links to its event details and guest list. Scroll the feed or use the left-hand picker.
 - **Posts** use a shared layout with a different photo and caption for each gathering. These are moments from past gatherings. The campfire recap also links to its ended event. Posts have likes and comments. Events have RSVPs.
-- **Other screenshots** include Profile with Attending and Saved, Friends, Inbox with Activity and Messages, event chat, Event Review, and the RSVP popup. Tap a portrait to open its profile, or tap the event title to reach details.
+- **Other screenshots** include Profile with Events and Saved, Friends, Inbox with Activity and Messages, event chat, Event Review, and the RSVP popup. Tap a portrait to open its profile, or tap the event title to reach details.
 - **Open capture view** shows only the app screen. **Open listing view** adds the editable headline and background. The listing design can say “Discover events near you” above the app UI.
 
 ## Edit photos and words
@@ -47,6 +47,44 @@ Install Playwright in a separate tools folder if you do not already have it, the
 Open `app-previews/index.html` in your checkout. Choose an image on the left to see it at the largest size that fits the right pane. Use **Download PNG** for the original image and **Image notes** for its source record.
 
 If the gallery is missing or the screenshots have changed, generate them in listing mode and run `node scripts/review.mjs`. The HTML and its companion `review-images.js` must stay together.
+
+## Refresh the screens from the native app
+
+Engineers maintain the preview against the Flocker app checkout. Record the native commit and the devices you measure. Use a demo account on both simulators, select **Settings → Appearance → Dark**, and stage the same screen and interaction state on each device.
+
+```sh
+app="$HOME/Code/flocker-app"
+git -C "$app" rev-parse HEAD
+cd "$app"
+npm run dev -- --dev-client --localhost --port 8081
+```
+
+Open the installed Flocker development build on iPhone and Android and connect it to Metro. Follow the native repo’s README to build and install the client when needed. Use `adb reverse tcp:8081 tcp:8081` if the Android emulator connects through localhost. Check each simulator is showing the current bundle before taking references.
+
+```sh
+mkdir -p /tmp/flight/listing-reference
+xcrun simctl status_bar booted override --time '9:41'
+xcrun simctl io booted screenshot /tmp/flight/listing-reference/ios-feed.png
+adb exec-out screencap -p > /tmp/flight/listing-reference/android-feed.png
+adb shell wm size
+adb shell wm density
+```
+
+Capture each route in the table below, including the selected tab or open menu. Save the screenshots outside this repo. Open the screenshot kit in capture view at the matching logical device width and height to compare. For the listing PNG, the app surface scales as a single unit inside the marketing artwork.
+
+| Preview | Native source under `src/` |
+| --- | --- |
+| Event feed and post | `features/feed/screens/FeedScreen.tsx`, `features/feed/components/FeedCard.tsx`, `RailButton.tsx`, `RsvpControl.tsx` |
+| Event details and RSVP options | `features/feed/screens/EventDetailsScreen.tsx`, `features/events/components/EventSummary.tsx`, `EventMeta.tsx`, `EventActionRow.tsx`, `features/events/lib/rsvpMenu.ts` |
+| Profile with Events and Saved | `features/profile/screens/ProfileScreen.tsx`, `features/profile/components/ProfileHeader.tsx`, `features/profile/lib/contentTabs.tsx` |
+| Friends | `features/flock/screens/FriendScreen.tsx`, `features/shared/components/PeopleListScreen.tsx` |
+| Inbox, Activity, and chat | `features/inbox/screens/InboxScreen.tsx`, `features/chat/screens/ChatScreen.tsx`, `features/chat/components/MessageBubble.tsx` |
+| Event Review | `features/events/screens/EventReviewScreen.tsx` |
+
+1. Copy glyph shapes, view boxes, strokes, fills, and selected states from `src/components/ui/icons.tsx`. Check the rail’s visible icon sizes in `RailButton.tsx` and the bottom tabs in `src/app/(tabs)/_layout.tsx`.
+2. Copy type, spacing, glass and scrims from the relevant native component, the app’s `ai/skills/style-guide.md`, and `src/theme/`. Compare host placement, each rail control and count, event facts and Details, bottom tabs, safe-area spacing, and the chosen RSVP surface. The feed uses an anchored RSVP popup. Event Details uses a bottom sheet.
+3. Keep the staged names, descriptions and licensed images in `frontend/content.js`. The safe areas follow the reference devices. Store artwork reserves the top inset while omitting OS status glyphs.
+4. Rebuild both sets and the desktop gallery. Verify the seven requested page types plus the feed, all four event and post variants, and the full-width preview at short and tall desktop window sizes. Have a second reviewer compare both platforms against the native captures before marking the set ready. Record any intentional differences.
 
 ## Store guidelines
 

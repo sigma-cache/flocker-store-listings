@@ -6,13 +6,13 @@
     <title>Flocker · Listing review</title>
     <style>
       :root {
-        color-scheme: light;
+        color-scheme: dark;
         font-family: system-ui, sans-serif;
-        color: #14151a;
-        background: #eff1f7;
-        --muted: #5b5f6e;
-        --brand: #4756bc;
-        --line: #dce1ee;
+        color: #f5f6f8;
+        background: #000;
+        --muted: #9a9daa;
+        --brand: #798bea;
+        --line: #2a2a2e;
       }
       * {
         box-sizing: border-box;
@@ -43,7 +43,7 @@
         grid-template-rows: auto minmax(0, 1fr);
         min-width: 0;
         min-height: 0;
-        background: #fff;
+        background: #121214;
         border-right: 1px solid var(--line);
       }
       .rail-header {
@@ -75,7 +75,7 @@
       }
       select {
         border: 1px solid var(--line);
-        background: #f8f9fc;
+        background: #1c1c1e;
         color: inherit;
         border-radius: 7px;
         font: inherit;
@@ -101,12 +101,12 @@
         line-height: 1.35;
       }
       .shot:hover {
-        background: #f3f5fa;
+        background: #1c1c1e;
       }
       .shot[aria-current] {
-        border-color: #aab6f1;
-        background: #eef1ff;
-        color: #2c3b83;
+        border-color: #798bea;
+        background: #2c2c31;
+        color: #f5f6f8;
       }
       .shot img {
         display: block;
@@ -129,7 +129,7 @@
         padding: 17px 26px;
         min-height: 93px;
         border-bottom: 1px solid var(--line);
-        background: #f9faff;
+        background: #121214;
       }
       .shot-title {
         font-size: 21px;
@@ -151,7 +151,7 @@
       .action {
         border: 1px solid var(--line);
         border-radius: 8px;
-        background: #fff;
+        background: #121214;
         font: inherit;
         font-size: 13px;
         font-weight: 620;
@@ -161,8 +161,8 @@
         white-space: nowrap;
       }
       .primary {
-        background: var(--brand);
-        border-color: var(--brand);
+        background: #5466cc;
+        border-color: #5466cc;
         color: #fff;
       }
       .action:hover {

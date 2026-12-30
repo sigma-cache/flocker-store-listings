@@ -53,11 +53,13 @@ try {
   for (const shot of shots) {
     const url = new URL(pageUrl);
     url.searchParams.set(mode, "1");
+    url.searchParams.set("platform", platform);
     url.hash = shot.route;
     await page.goto(url.href);
     await page.locator("#screen").locator(":scope > *").first().waitFor();
     const images = await page.evaluate(async (activeRoute) => {
       await document.fonts.ready;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const id = activeRoute.startsWith("feed/")
         ? activeRoute.split("/")[1]
         : undefined;

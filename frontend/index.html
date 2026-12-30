@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
     <title>Flocker · Listing previews</title>
     <link rel="icon" href="assets/icons/flocker-wing.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="views.css" />
     <script defer src="content.js"></script>
     <script defer src="icons.js"></script>
+    <script defer src="native-icons.js"></script>
     <script defer src="views.js"></script>
     <script defer src="preview.js"></script>
   </head>
@@ -34,7 +35,11 @@
         <div id="screen" class="screen"></div>
         <div id="app-tabs"></div>
         <div id="toast" class="toast" role="status" hidden></div>
-        <dialog id="overlay" aria-label="Flocker actions" tabindex="-1"></dialog>
+        <dialog
+          id="overlay"
+          aria-label="Flocker actions"
+          tabindex="-1"
+        ></dialog>
       </main>
     </div>
   </body>
