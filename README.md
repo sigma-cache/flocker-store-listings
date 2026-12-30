@@ -47,4 +47,6 @@ The web views use Flocker’s typography, colors and screen conventions from the
 
 The local `photo-library` folder holds the selected portraits and their source notes, the original Pexels downloads, and original copies of the four event photographs used in the kit. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The photo library, browser photos, and generated exports are Git-ignored.
 
+Keep a source and permission record alongside each selected portrait in `photo-library/winners`. The stock photo purchase record is in `photo-library/flocker-video`. `rejected-portrait-ids.tsv` records provider IDs to skip in later searches.
+
 The initial screenshot drafts and standalone handoff ZIP are in Downloads. Open this checkout’s `index.html` to work on the listing or use the export commands above to generate a new set.
