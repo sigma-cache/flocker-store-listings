@@ -9,10 +9,14 @@ The prototype uses fictional people and event activity. See the [Pexels license]
 | Prototype file                | Source                                                                                                                | License record                                                                                                               |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `people/kaboompics-32723.jpg` | Karolina Grabowska, [Kaboompics #32723](https://kaboompics.com/photo/32723/smiling-woman-in-a-pink-barbiecore-blazer) | [Kaboompics Standard License](https://kaboompics.com/page/license-and-faq). See the local portrait notes for release status. |
+| `people/unsplash-Ll9YOG20UFI.jpg` | Nolan Manning, [Unsplash Ll9YOG20UFI](https://unsplash.com/photos/smiling-woman-at-wooden-table-Ll9YOG20UFI) | Demo profile Ava Cole. [Unsplash License](https://unsplash.com/license). Model permission unverified. |
+| `people/kaboompics-39640.jpg` | Karolina Grabowska, [Kaboompics #39640](https://kaboompics.com/photo/39640/woman-touching-hair-in-seated-studio-portrait) | Demo profile Tess Diaz. [Kaboompics Standard License](https://kaboompics.com/page/license-and-faq). Model permission unverified. |
+| `people/kaboompics-41532.jpg` | Karolina Grabowska, [Kaboompics #41532](https://kaboompics.com/photo/41532/smiling-woman-in-black-top-and-white-pants) | Demo profile Nina Lee. [Kaboompics Standard License](https://kaboompics.com/page/license-and-faq). Model permission unverified. |
+| `people/17910791.jpg` | Macx Converge, [Pexels #17910791](https://www.pexels.com/photo/smiling-handsome-model-17910791/) | Demo profile Max Santos. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 
 ### December 30 portrait set
 
-Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to its demo profile. Names, bios and Los Angeles locations belong to fictional profiles. Original attachments are preserved in `photo-library/attached-originals`. The browser uses 640 × 640 face-centered crops with the same filenames. Source matches were checked on 2026-12-30.
+Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to its demo profile. Names, bios and Los Angeles locations belong to fictional profiles. Original attachments are preserved in `photo-library/attached-originals`. The browser uses 640 × 640 face-centered crops with the same filenames for active portraits. Source matches were checked on 2026-12-30.
 
 | Preview file | Source | Demo profile and permission record |
 | --- | --- | --- |
@@ -33,7 +37,7 @@ Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to
 | `people/cast-15.jpg` | Attachment #15. Original provider unverified. | Fictional profile Claire Walsh. Source license and model permission unverified. |
 | `people/cast-16.jpg` | Andrea Piacquadio, [Pexels #3781529](https://www.pexels.com/photo/smiling-woman-in-black-and-yellow-long-sleeve-shirt-holding-blue-book-3781529/) | Fictional profile Liv Baker. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 | `people/cast-17.jpg` | Attachment #17. Original provider unverified. | Fictional profile Leo Cruz. Source license and model permission unverified. |
-| `people/cast-18.jpg` | Attachment #18. Original provider unverified. | Fictional profile Ava Cole. Source license and model permission unverified. |
+| `people/cast-18.jpg` | Attachment #18. Original provider unverified. | Retired from the previews. Original attachment retained. |
 | `people/cast-19.jpg` | Ron Lach, [Pexels #8159657](https://www.pexels.com/photo/portrait-of-a-man-winking-8159657/) | Fictional profile Theo Park. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 
 ## Events
@@ -49,7 +53,7 @@ The covers and recap photos use Adobe Stock photographs and stills from the loca
 | `events/disco.jpg` | Marta B, Adobe Stock #708427417 | Adobe Stock license history, Standard Image |
 | `events/campfire-recap.jpg` | silverkblack, Adobe Stock #221844667, source clip at 00:02.080 | Adobe Stock license history, Enhanced 4K Video |
 | `events/costume.jpg` | Gorodenkoff, Adobe Stock #237666084, source clip at 00:06.480 | Adobe Stock license history, Enhanced 4K Video |
-| `events/soccer-recap.jpg` | Gorodenkoff, Pond5 #229848731, source clip at 00:07.280 | Pond5 proof of purchase #9367339, Individual |
+| `events/soccer-recap.jpg` | Gorodenkoff, Pond5 #229848731, source clip at 00:07.800 | Pond5 proof of purchase #9367339, Individual |
 | `events/food-trucks.jpg` | supamotion, Pond5 #115628718, source clip at 00:14.840 | Pond5 proof of purchase #9367339, Individual |
 
 Purchase records stay in the source video project. Adobe describes the terms for staff and contractors who handle bundled assets. Share the editable source privately with collaborators who are bound by the applicable license terms. [Adobe Stock license information](https://stock.adobe.com/license-terms).

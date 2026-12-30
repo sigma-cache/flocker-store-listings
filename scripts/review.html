@@ -38,6 +38,10 @@
         height: 100dvh;
         overflow: hidden;
       }
+      .rail,
+      .rail-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
       .rail {
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
@@ -241,6 +245,9 @@
           justify-content: flex-start;
           gap: 4px;
         }
+        .category-picker select {
+          flex-basis: 100%;
+        }
         .count {
           display: none;
         }
@@ -388,7 +395,8 @@
             );
           }
           category.value = scope;
-          count.textContent = visible.length + (visible.length === 1 ? " image" : " images");
+          const countLabel = visible.length + (visible.length === 1 ? " image" : " images");
+          if (count.textContent !== countLabel) count.textContent = countLabel;
           if (lastPlatform !== group.id || lastCategory !== scope) {
             list.replaceChildren();
             for (const item of visible) {
