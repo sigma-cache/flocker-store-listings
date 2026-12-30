@@ -44,7 +44,7 @@ Install Playwright in a separate tools folder if you do not already have it, the
 
 ## Review screenshots on desktop
 
-Open `app-previews/index.html` in your checkout. Choose an image on the left to see it at the largest size that fits the right pane. Use **Download PNG** for the original image and **Image notes** for its source record.
+Open `app-previews/index.html` in your checkout. Choose a category and then a thumbnail on the left. The selected image fits the right pane. Choose **All screenshots** to browse the complete set for the current platform. Use **Download PNG** for the original image and **Image notes** for its source record.
 
 If the gallery is missing or the screenshots have changed, generate them in listing mode and run `node scripts/review.mjs`. The HTML and its companion `review-images.js` must stay together.
 

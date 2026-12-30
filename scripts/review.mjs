@@ -29,6 +29,16 @@ const platforms = [
   { id: "android", name: "Android" },
 ];
 const variants = context.window.flockerContent.listing;
+const categories = {
+  feed: "Event feed",
+  post: "Posts",
+  event: "Event details & RSVP",
+  profile: "Profile",
+  friends: "Friends",
+  inbox: "Inbox & chat",
+  chat: "Inbox & chat",
+  review: "Reviews",
+};
 const groups = await Promise.all(
   platforms.map(async (platform) => {
     const shots = await Promise.all(
@@ -45,6 +55,7 @@ const groups = await Promise.all(
         return {
           id,
           image,
+          category: categories[variant.route.split("/")[0]] ?? "Other",
           headline: lines[0] || variant.headline,
           description: lines[2] || variant.description,
           size: lines.find((line) => line.startsWith("Size: "))?.slice(6) || "",

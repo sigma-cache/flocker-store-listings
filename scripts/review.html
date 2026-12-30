@@ -62,18 +62,20 @@
         font-weight: 660;
         letter-spacing: -0.025em;
       }
-      .device-picker {
+      .picker {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
       }
-      .device-picker label,
+      .picker label,
       .count {
         color: var(--muted);
         font-size: 13px;
       }
       select {
+        min-width: 0;
+        max-width: 100%;
         border: 1px solid var(--line);
         background: #1c1c1e;
         color: inherit;
@@ -82,13 +84,16 @@
         font-size: 13px;
         padding: 6px 8px;
       }
+      .category-picker select {
+        flex: 1;
+      }
       .shots {
         overflow-y: auto;
         padding: 9px 10px 18px;
       }
       .shot {
         display: grid;
-        grid-template-columns: 69px minmax(0, 1fr);
+        grid-template-columns: 62px minmax(0, 1fr);
         gap: 12px;
         align-items: center;
         padding: 8px;
@@ -110,8 +115,8 @@
       }
       .shot img {
         display: block;
-        width: 69px;
-        height: 142px;
+        width: 62px;
+        height: 128px;
         object-fit: contain;
         border-radius: 5px;
       }
@@ -231,7 +236,7 @@
         .shot-title {
           font-size: 15px;
         }
-        .device-picker {
+        .picker {
           flex-wrap: wrap;
           justify-content: flex-start;
           gap: 4px;
@@ -266,11 +271,15 @@
       <aside class="rail" aria-label="Listing selection">
         <header class="rail-header">
           <h1>Flocker listing review</h1>
-          <div class="device-picker">
+          <div class="picker">
             <label for="device">Platform</label>
             <select id="device"></select>
-            <span class="count" id="count"></span>
           </div>
+          <div class="picker category-picker">
+            <label for="category">Category</label>
+            <select id="category"></select>
+          </div>
+          <p class="count" id="count" aria-live="polite"></p>
         </header>
         <nav class="shots" id="shots-list" aria-label="Screenshots"></nav>
       </aside>
@@ -309,6 +318,7 @@
           return;
         }
         const device = document.querySelector("#device");
+        const category = document.querySelector("#category");
         const list = document.querySelector("#shots-list");
         const count = document.querySelector("#count");
         const title = document.querySelector("#shot-title");
@@ -319,6 +329,7 @@
         const size = document.querySelector("#size");
         const notes = document.querySelector("#notes");
         let lastPlatform;
+        let lastCategory;
         let downloadUrl;
 
         function fitPreview() {
@@ -354,27 +365,36 @@
           device.add(new Option(group.name, group.id));
 
         function selection() {
-          const [platform, id] = location.hash.slice(1).split("/");
+          const [platform, id, scope] = location.hash.slice(1).split("/");
           const group =
             groups.find((item) => item.id === platform) || groups[0];
-          return {
-            group,
-            shot: group.shots.find((item) => item.id === id) || group.shots[0],
-          };
+          const shot = group.shots.find((item) => item.id === id) || group.shots[0];
+          return { group, shot, scope: scope === "all" ? "all" : shot.category };
+        }
+
+        function shotLink(group, shot, scope) {
+          return "#" + group.id + "/" + shot.id + (scope === "all" ? "/all" : "");
         }
 
         function showSelection() {
-          const { group, shot } = selection();
+          const { group, shot, scope } = selection();
+          const visible = group.shots.filter((item) => scope === "all" || item.category === scope);
           device.value = group.id;
-          count.textContent =
-            group.shots.length +
-            (group.shots.length === 1 ? " image" : " images");
           if (lastPlatform !== group.id) {
+            const options = [...new Set(group.shots.map((item) => item.category))];
+            category.replaceChildren(
+              ...options.map((name) => new Option(name, name)),
+              new Option("All screenshots", "all"),
+            );
+          }
+          category.value = scope;
+          count.textContent = visible.length + (visible.length === 1 ? " image" : " images");
+          if (lastPlatform !== group.id || lastCategory !== scope) {
             list.replaceChildren();
-            for (const item of group.shots) {
+            for (const item of visible) {
               const link = document.createElement("a");
               link.className = "shot";
-              link.href = "#" + group.id + "/" + item.id;
+              link.href = shotLink(group, item, scope);
               link.dataset.id = item.id;
               const small = document.createElement("img");
               small.src = imageUrl(item);
@@ -385,13 +405,19 @@
               link.append(small, name);
               list.append(link);
             }
+            list.scrollTop = 0;
             lastPlatform = group.id;
+            lastCategory = scope;
           }
           for (const link of list.children) {
             if (link.dataset.id === shot.id)
               link.setAttribute("aria-current", "true");
             else link.removeAttribute("aria-current");
           }
+          list.querySelector("[aria-current]")?.scrollIntoView({
+            block: "nearest",
+            inline: "nearest",
+          });
           title.textContent = shot.headline;
           description.textContent = shot.description;
           image.src = imageUrl(shot);
@@ -409,11 +435,19 @@
         }
 
         device.addEventListener("change", () => {
-          const { shot } = selection();
+          const { shot, scope } = selection();
           const group = groups.find((item) => item.id === device.value);
-          const next =
-            group.shots.find((item) => item.id === shot.id) || group.shots[0];
-          location.hash = group.id + "/" + next.id;
+          const next = group.shots.find((item) => item.id === shot.id) ||
+            group.shots.find((item) => item.category === scope) || group.shots[0];
+          location.hash = shotLink(group, next, scope);
+        });
+        category.addEventListener("change", () => {
+          const { group, shot } = selection();
+          const scope = category.value;
+          const next = scope === "all" || shot.category === scope
+            ? shot
+            : group.shots.find((item) => item.category === scope);
+          location.hash = shotLink(group, next, scope);
         });
         list.addEventListener("keydown", (event) => {
           const current = event.target.closest(".shot");
