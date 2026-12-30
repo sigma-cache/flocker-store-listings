@@ -202,7 +202,7 @@
     const count = (glyphName, value, strokeWidth) =>
       `${icon(glyphName, 10, strokeWidth)}<b>${e(value)}</b>`;
     return `<a class="zoe-tile${item.status === "ended" ? " zoe-tile-ended" : ""}" href="${isPost ? `#post/${encodeURIComponent(item.id)}` : eventLink(item.id)}">
-      ${picture(item.images[0], e)}<i class="zoe-tile-tone"></i>
+      <img src="${e(item.images[0])}" style="object-position:${e(item.positions?.[0] ?? "50% 50%")}" alt=""><i class="zoe-tile-tone"></i>
       ${name ? `<span class="zoe-tile-badge" aria-label="${answer ?? (isPost ? "Post" : "Event")}">${icon(name, 22 * scale, 2.4)}</span>` : ""}
       <span class="zoe-tile-caption">
         <strong>${e(label)}</strong>${isPost ? "" : `<small>${e(dayAndTime(item))}</small>`}

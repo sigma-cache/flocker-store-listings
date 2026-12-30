@@ -38,7 +38,7 @@ Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to
 
 ## Events
 
-The event covers and post photo crops come from separately licensed Adobe Stock photographs. The HTML uses a different crop for each post.
+The covers and recap photos use Adobe Stock photographs and stills from the local Flocker video project. The HTML positions each image independently. The purchase records below identify the source assets and license types. Video stills are staged for review.
 
 | Prototype file        | Source                              | License record                              |
 | --------------------- | ----------------------------------- | ------------------------------------------- |
@@ -46,5 +46,10 @@ The event covers and post photo crops come from separately licensed Adobe Stock 
 | `events/tacos.jpg`    | Drazen, Adobe Stock #733466101      | Adobe Stock license history, Standard Image |
 | `events/campfire.jpg` | .shock, Adobe Stock #232457803      | Adobe Stock license history, Standard Image |
 | `events/soccer.jpg`   | Gorodenkoff, Adobe Stock #593944100 | Adobe Stock license history, Standard Image |
+| `events/disco.jpg` | Marta B, Adobe Stock #708427417 | Adobe Stock license history, Standard Image |
+| `events/campfire-recap.jpg` | silverkblack, Adobe Stock #221844667, source clip at 00:02.080 | Adobe Stock license history, Enhanced 4K Video |
+| `events/costume.jpg` | Gorodenkoff, Adobe Stock #237666084, source clip at 00:06.480 | Adobe Stock license history, Enhanced 4K Video |
+| `events/soccer-recap.jpg` | Gorodenkoff, Pond5 #229848731, source clip at 00:07.280 | Pond5 proof of purchase #9367339, Individual |
+| `events/food-trucks.jpg` | supamotion, Pond5 #115628718, source clip at 00:14.840 | Pond5 proof of purchase #9367339, Individual |
 
 Purchase records stay in the source video project. Adobe describes the terms for staff and contractors who handle bundled assets. Share the editable source privately with collaborators who are bound by the applicable license terms. [Adobe Stock license information](https://stock.adobe.com/license-terms).

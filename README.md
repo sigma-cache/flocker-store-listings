@@ -13,7 +13,7 @@ For a fresh clone, copy the handoff’s `assets/events/` and `assets/people/` di
 
 ## Choose a screen
 
-- **Events** use a shared feed-card layout. Golden Hour Pool Party is live, Taco Tuesday is an invitation, Rooftop Soccer requests approval, and Campfire & Guitar has ended. Each card links to its event details and guest list. Scroll the feed or use the left-hand picker.
+- **Events** use a shared feed-card layout. Golden Hour Pool Party is live, Taco Tuesday is an invitation, Rooftop Soccer requests approval, and Campfire & Guitar has ended. Each card links to its event details and guest list. Scroll the feed or use the left-hand picker. Additional demo events marked `profileOnly` populate Events and Saved without adding feed shots.
 - **Posts** use a shared layout with a different photo and caption for each gathering. These are moments from past gatherings. The campfire recap also links to its ended event. Posts have likes and comments. Events have RSVPs.
 - **Other screenshots** include Profile with Events and Saved, Friends, Inbox with Activity and Messages, event chat, Event Review, and the RSVP popup. Tap a portrait to open its profile, or tap the event title to reach details.
 - **Open capture view** shows only the app screen. **Open listing view** adds the editable headline and background. The listing design can say “Discover events near you” above the app UI.
@@ -103,7 +103,7 @@ The export sizes above are kit presets. Before each submission, check the offici
 
 ## Image sources
 
-The covers and post crops use four stock photos purchased for the Flocker video project. The handoff is for Flocker collaborators working under the applicable asset license terms. The portraits are face-centered crops from selected photos in the local library. The original portrait files are in the local photo library. [The source notes](frontend/assets/SOURCES.md) record the supplier and license source. Keep the source page, creator, access date and applicable license or identifiable-person permission with each replacement. Avoid implying that any stock model uses or endorses Flocker. [Pexels license](https://www.pexels.com/license/)
+The covers and post crops use stock photos and stills from clips purchased for the Flocker video project. The handoff is for Flocker collaborators working under the applicable asset license terms. The portraits are face-centered crops from selected photos in the local library. The original portrait files are in the local photo library. [The source notes](frontend/assets/SOURCES.md) record the supplier and license source. Keep the source page, creator, access date and applicable license or identifiable-person permission with each replacement. Avoid implying that any stock model uses or endorses Flocker. [Pexels license](https://www.pexels.com/license/)
 
 The web views use Flocker’s typography, colors and screen conventions from the mobile source. They model selected local interactions for screenshot production. Compare final selections with the app build you plan to submit.
 

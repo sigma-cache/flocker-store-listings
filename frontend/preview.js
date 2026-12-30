@@ -14,7 +14,9 @@
   const listingCopy = document.querySelector("#listing-copy");
   const params = new URLSearchParams(location.search);
   const storageKey = "flocker-listing-preview-v1";
+  const demoRevision = 2;
   const initial = () => ({
+    demoRevision,
     saved: { ...data.initial.saved },
     rsvp: { ...data.initial.rsvp },
     likes: {},
@@ -31,7 +33,16 @@
   const state = initial();
   // Some browsers disable storage for local files. The preview still works for the open session.
   try {
-    Object.assign(state, JSON.parse(localStorage.getItem(storageKey) || "{}"));
+    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    Object.assign(state, stored);
+    if (stored.demoRevision !== demoRevision) {
+      // Older previews had four events. Add the new profile defaults once without losing choices.
+      for (const item of data.events.filter((item) => item.profileOnly)) {
+        state.saved[item.id] = data.initial.saved[item.id];
+        state.rsvp[item.id] = data.initial.rsvp[item.id];
+      }
+      state.demoRevision = demoRevision;
+    }
   } catch {
     // Start with the shared demo defaults.
   }
@@ -70,7 +81,8 @@
     button("back", "Back", nativeIcon("arrowLeft", 24), "", "icon-control");
   const cardId = (item) => item.id;
   const currentHash = () => location.hash || "#feed";
-  const feedItems = [...data.events, ...data.posts];
+  const feedEvents = data.events.filter((item) => !item.profileOnly);
+  const feedItems = [...feedEvents, ...data.posts];
   const post = (id) => data.posts.find((item) => item.id === id);
   const rsvpLabels = {
     going: "I'm going",
@@ -806,7 +818,7 @@
         "Feed",
         [
           `<a class="menu-item" href="#feed/${e(data.events[0].id)}">${icon("home")}For you</a>`,
-          ...data.events
+          ...feedEvents
             .filter((item) => item.status === "live")
             .map(
               (item) =>
@@ -920,7 +932,7 @@
   }
 
   const routes = [
-    ...data.events.map((item) => [`#feed/${item.id}`, item.title]),
+    ...feedEvents.map((item) => [`#feed/${item.id}`, item.title]),
     ["#event/tacos", "Event details"],
     ["#event/tacos/rsvp", "RSVP options"],
     ...data.posts.map((item) => [`#post/${item.id}`, `Post · ${item.title}`]),
