@@ -120,7 +120,7 @@ The local `photo-library` folder holds the selected portraits and their source n
 
 In the editor, open **Browse portraits** to filter the demo portraits by Men, Women, or Unsorted. Select a thumbnail to edit its fictional profile. The remaining portrait originals are grouped under `photo-library/portraits/men` and `photo-library/portraits/women`, with available per-image notes alongside them. Shared provider notes are in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
 
-The preview’s event-card rail uses a white wing until Going and a blue wing for Going. The RSVP popup and bottom sheet offer the usual choices.
+The listing rail deliberately uses a white wing for every state except Going, which uses blue. Ended-event rail icons stay solid in the listing. The RSVP popup and bottom sheet offer the usual choices.
 
 Use the appropriate original-portrait folder when adding or removing candidates. Import a chosen portrait through the editor and set its portrait group. Remove or replace any staged profile reference when a portrait leaves the listing. The stock photo purchase record is in `photo-library/flocker-video`. [The skip list](frontend/assets/rejected-portrait-ids.tsv) records provider IDs to skip in later searches.
 
