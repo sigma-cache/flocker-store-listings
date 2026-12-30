@@ -42,7 +42,20 @@ node scripts/capture.mjs ios listing feed/pool       # just the selected shot
 
 Install Playwright in a separate tools folder if you do not already have it, then use `npx playwright install chromium` there. Set `PLAYWRIGHT_MODULE` to that folder’s `node_modules/playwright` path when running the exporter. `CHROME_BIN` can point at a local Chrome executable. Set `FLOCKER_SHOT_DIR` to write exports to a different folder. Batch output starts from the scripted RSVP and save defaults so the same edit gives the same result.
 
-Confirm the slots your listing needs before uploading. [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [Google Play preview asset guidelines](https://support.google.com/googleplay/android-developer/answer/9866151)
+## Store guidelines
+
+The export sizes above are kit presets. Before each submission, check the official guidance for the device slots you need, accepted formats and dimensions, and what the screenshots may show.
+
+### Apple App Store
+
+- Device slots, required sizes, and accepted screenshot formats. [App Store Connect screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
+- What screenshots and previews can show, including overlays, fictional account details, and rights to the materials. [App Review Guidelines §2.3, Accurate Metadata](https://developer.apple.com/app-store/review/guidelines/#accurate-metadata)
+- Where and how to upload images and previews. [App Store Connect upload instructions](https://developer.apple.com/help/app-store-connect/manage-app-information/upload-app-previews-and-screenshots/)
+
+### Google Play
+
+- Screenshot dimensions and counts, recommended aspect ratios, feature graphic, and content guidance. [Google Play preview asset guidelines](https://support.google.com/googleplay/android-developer/answer/9866151)
+- Accuracy and content rules for screenshots, promotional images, and listing copy. [Google Play metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842)
 
 ## Image sources
 
