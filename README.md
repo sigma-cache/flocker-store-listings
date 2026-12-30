@@ -9,7 +9,7 @@ For a fresh clone, copy the handoff’s `assets/events/` and `assets/people/` di
 - `frontend/` holds the offline preview, editor, editable content, and browser assets.
 - `scripts/` holds the screenshot exporter.
 - `photo-library/` holds the local selections and purchase records.
-- `exports/` holds generated PNGs and their image notes.
+- `app-previews/` holds generated PNGs and their image notes.
 
 ## Choose a screen
 
@@ -29,7 +29,7 @@ You can also open `frontend/content.js` in any text editor. Change the `images` 
 
 ## Generate screenshots
 
-The exporter writes iPhone and Android PNGs to `exports/`, with a `.txt` beside each PNG. Each text file records the description, route, source images and corresponding license references. Treat the supplied images as draft creative for review.
+The exporter writes iPhone and Android PNGs to `app-previews/`, with a `.txt` beside each PNG. Each text file records the description, route, source images and corresponding license references. Treat the supplied images as draft creative for review.
 
 For an individual crop, use capture or listing view, set the browser’s responsive viewport, and use its device screenshot command. For a repeatable batch, use the optional exporter with a local installation of Node and Playwright. The previews and editor do not depend on Playwright.
 

@@ -27,7 +27,7 @@ try {
 const pageUrl = new URL("../frontend/index.html", import.meta.url);
 const output = resolve(
   process.env.FLOCKER_SHOT_DIR ||
-    fileURLToPath(new URL("../exports/", import.meta.url)),
+    fileURLToPath(new URL("../app-previews/", import.meta.url)),
   platform,
   mode,
 );
