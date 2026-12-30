@@ -21,7 +21,7 @@ For a fresh clone, copy the handoff’s `assets/events/` and `assets/people/` di
 ## Edit photos and words
 
 1. Open **Edit content & photos**. Pick an event, post, person or listing shot.
-2. Edit its words or choose an image from your computer. Use the two percentages to move the crop focus left/right and up/down. For faces, start with a square that leaves room around the head. The editor makes a centered square when it imports a new portrait. A separate profile cover can use a taller crop.
+2. Edit its words or choose an image from your computer. Use the two percentages to move the crop focus left/right and up/down. For portraits, use a square crop with one clearly featured face. The editor makes a centered square when it imports a new portrait. A separate profile cover can use a taller crop.
 3. Choose **Download content.js** and replace the folder’s existing `content.js` with it in `frontend/`. Rename browser downloads such as `content (1).js` to `content.js` before replacing the original. Open or reload **index.html** to review the result.
 4. Open the listing shot in the editor to update its headline, description and photo sources. **Download shot notes** makes a Markdown copy of those fields.
 
@@ -65,7 +65,7 @@ The export sizes above are kit presets. Before each submission, check the offici
 
 ## Image sources
 
-The covers and post crops use four stock photos purchased for the Flocker video project. The handoff is for Flocker collaborators working under the applicable asset license terms. The portraits are face-centered crops from the supplied Pexels photos. The original portrait files are in the local photo library. [The source notes](frontend/assets/SOURCES.md) record the supplier and license source. Keep the source page, creator, access date and applicable license or identifiable-person permission with each replacement. Avoid implying that any stock model uses or endorses Flocker. [Pexels license](https://www.pexels.com/license/)
+The covers and post crops use four stock photos purchased for the Flocker video project. The handoff is for Flocker collaborators working under the applicable asset license terms. The portraits are face-centered crops from selected photos in the local library. The original portrait files are in the local photo library. [The source notes](frontend/assets/SOURCES.md) record the supplier and license source. Keep the source page, creator, access date and applicable license or identifiable-person permission with each replacement. Avoid implying that any stock model uses or endorses Flocker. [Pexels license](https://www.pexels.com/license/)
 
 The web views use Flocker’s typography, colors and screen conventions from the mobile source. They model selected local interactions for screenshot production. Compare final selections with the app build you plan to submit.
 
