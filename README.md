@@ -4,10 +4,17 @@ Open [frontend/index.html](frontend/index.html) in Chrome or Safari. The preview
 
 For a fresh clone, copy the handoff’s `assets/events/` and `assets/people/` directories into `frontend/assets/`. The public repository includes the code, interface graphics, fonts, and [source notes](frontend/assets/SOURCES.md). The event photos and portraits stay in the local checkout.
 
+## Working agreement
+
+The [listing workflow skill](skills/flocker-listing-workflow/SKILL.md) explains the decisions behind native fidelity, photo selection, and the designer handoff. [AGENTS.md](AGENTS.md) routes contributors to the skill.
+
+The kit already has the tools Zoe needs for routine edits. Use the offline browser editor and gallery for words, portraits and crops. Engineers use the native simulators for app comparisons and Node with Playwright for repeatable PNGs. When evaluating video, use a local still extractor such as FFmpeg or AVFoundation, then compare the frames in the listing canvas. None of those engineering tools is needed to browse the generated gallery.
+
 ## Project layout
 
 - `frontend/` holds the offline preview, editor, editable content, and browser assets.
 - `scripts/` holds the screenshot exporter and the desktop review gallery builder.
+- `skills/` holds the repo-local operating guide.
 - `photo-library/` holds the local selections and purchase records.
 - `app-previews/` holds generated PNGs and their image notes.
 
@@ -111,10 +118,10 @@ The web views use Flocker’s typography, colors and screen conventions from the
 
 The local `photo-library` folder holds the selected portraits and their source notes, the original Pexels downloads, and original copies of the four event photographs used in the kit. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The photo library, browser photos, and generated exports are Git-ignored.
 
-In the editor, open **Browse portraits** to filter the demo portraits by Men, Women, or Unsorted. Select a thumbnail to edit its fictional profile. The remaining portrait originals and their local source notes are together in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
+In the editor, open **Browse portraits** to filter the demo portraits by Men, Women, or Unsorted. Select a thumbnail to edit its fictional profile. The remaining portrait originals are grouped under `photo-library/portraits/men` and `photo-library/portraits/women`, with available per-image notes alongside them. Shared provider notes are in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
 
 The preview’s event-card rail uses a white wing until Going and a blue wing for Going. The RSVP popup and bottom sheet offer the usual choices.
 
-Keep source and permission records alongside selected portraits in `photo-library/portraits`. The stock photo purchase record is in `photo-library/flocker-video`. [The skip list](frontend/assets/rejected-portrait-ids.tsv) records provider IDs to skip in later searches.
+Use the appropriate original-portrait folder when adding or removing candidates. Import a chosen portrait through the editor and set its portrait group. Remove or replace any staged profile reference when a portrait leaves the listing. The stock photo purchase record is in `photo-library/flocker-video`. [The skip list](frontend/assets/rejected-portrait-ids.tsv) records provider IDs to skip in later searches.
 
 Open `frontend/index.html` to edit the listing and use the export commands above to generate a new set.

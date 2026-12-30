@@ -16,7 +16,7 @@ The prototype uses fictional people and event activity. See the [Pexels license]
 
 ### December 30 portrait set
 
-Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to its demo profile. Names, bios and Los Angeles locations belong to fictional profiles. The remaining originals are in `photo-library/portraits`. The browser uses 640 × 640 face-centered crops with the same filenames for active portraits. Source matches were checked on 2026-12-30.
+Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to its demo profile. Names, bios and Los Angeles locations belong to fictional profiles. The remaining originals are grouped in `photo-library/portraits/men` and `photo-library/portraits/women`. The browser uses 640 × 640 face-centered crops with the same filenames for active portraits. Source matches were checked on 2026-12-30.
 
 | Preview file | Source | Demo profile and permission record |
 | --- | --- | --- |
