@@ -10,6 +10,32 @@ The prototype uses fictional people and event activity. See the [Pexels license]
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `people/kaboompics-32723.jpg` | Karolina Grabowska, [Kaboompics #32723](https://kaboompics.com/photo/32723/smiling-woman-in-a-pink-barbiecore-blazer) | [Kaboompics Standard License](https://kaboompics.com/page/license-and-faq). See the local portrait notes for release status. |
 
+### December 30 portrait set
+
+Jason supplied these 19 JPEGs on 2026-12-30. The table maps each source image to its demo profile. Names, bios and Los Angeles locations belong to fictional profiles. Original attachments are preserved in `photo-library/attached-originals`. The browser uses 640 × 640 face-centered crops with the same filenames. Source matches were checked on 2026-12-30.
+
+| Preview file | Source | Demo profile and permission record |
+| --- | --- | --- |
+| `people/cast-01.jpg` | Simon Robben, [Pexels #614810](https://www.pexels.com/photo/man-in-brown-polo-shirt-614810/) | Fictional profile Jules Rivera. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-02.jpg` | Attachment #2. Original provider unverified. | Fictional profile Emma Reed. Source license and model permission unverified. |
+| `people/cast-03.jpg` | Andrea Piacquadio, [Pexels #733872](https://www.pexels.com/photo/closeup-photo-of-woman-with-brown-coat-and-gray-top-733872/) | Fictional profile Kate Miller. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-04.jpg` | Andrea Piacquadio, [Pexels #874158](https://www.pexels.com/photo/man-standing-near-building-white-black-turtleneck-shirt-874158/) | Fictional profile Ben Foster. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-05.jpg` | Attachment #5. Original provider unverified. | Fictional profile Dan Kim. Source license and model permission unverified. |
+| `people/cast-06.jpg` | Moose Photos, [Pexels #1036623](https://www.pexels.com/photo/woman-wearing-pink-collared-half-sleeved-top-1036623/) | Fictional profile Mia Ortiz. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-07.jpg` | Chloe, [Pexels #1043474](https://www.pexels.com/photo/man-in-white-dress-shirt-holding-suit-jacket-1043474/) | Fictional profile Jack Hayes. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-08.jpg` | Daniel Xavier, [Pexels #1102341](https://www.pexels.com/photo/woman-smiling-1102341/) | Fictional profile Bea Morales. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-09.jpg` | Justin Shaifer, [Pexels #1222271](https://www.pexels.com/photo/photography-of-a-guy-wearing-green-shirt-1222271/) | Fictional profile Malik Brooks. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-10.jpg` | Attachment #10. Original provider unverified. | Fictional profile Kai Ellis. Source license and model permission unverified. |
+| `people/cast-11.jpg` | Attachment #11. Original provider unverified. | Fictional profile Elle Morgan. Source license and model permission unverified. |
+| `people/cast-12.jpg` | Creation Hill, [Pexels #1681010](https://www.pexels.com/photo/man-in-red-jacket-1681010/) | Fictional profile Jay Carter. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-13.jpg` | Ali Pazani, [Pexels #2613260](https://www.pexels.com/photo/woman-wearing-orange-sweater-2613260/) | Fictional profile Ivy Lane. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-14.jpg` | Attachment #14. Original provider unverified. | Fictional profile Alex Park. Source license and model permission unverified. |
+| `people/cast-15.jpg` | Attachment #15. Original provider unverified. | Fictional profile Claire Walsh. Source license and model permission unverified. |
+| `people/cast-16.jpg` | Andrea Piacquadio, [Pexels #3781529](https://www.pexels.com/photo/smiling-woman-in-black-and-yellow-long-sleeve-shirt-holding-blue-book-3781529/) | Fictional profile Liv Baker. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-17.jpg` | Attachment #17. Original provider unverified. | Fictional profile Leo Cruz. Source license and model permission unverified. |
+| `people/cast-18.jpg` | Attachment #18. Original provider unverified. | Fictional profile Ava Cole. Source license and model permission unverified. |
+| `people/cast-19.jpg` | Ron Lach, [Pexels #8159657](https://www.pexels.com/photo/portrait-of-a-man-winking-8159657/) | Fictional profile Theo Park. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+
 ## Events
 
 The event covers and post photo crops come from separately licensed Adobe Stock photographs. The HTML uses a different crop for each post.

@@ -111,6 +111,10 @@ The web views use Flocker’s typography, colors and screen conventions from the
 
 The local `photo-library` folder holds the selected portraits and their source notes, the original Pexels downloads, and original copies of the four event photographs used in the kit. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The photo library, browser photos, and generated exports are Git-ignored.
 
+The 19 attached demo portraits use stable `cast-01.jpg` through `cast-19.jpg` filenames. Their names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each crop with its fictional profile, source and permission status. Full attachments are in `photo-library/attached-originals`, retired crops are in `photo-library/retired-crops`, and downloaded Pexels originals are in `photo-library/pexels-originals`.
+
+The preview’s event-card rail uses a white wing until Going and a blue wing for Going. The RSVP popup and bottom sheet offer the usual choices.
+
 Keep a source and permission record alongside each selected portrait in `photo-library/winners`. The stock photo purchase record is in `photo-library/flocker-video`. [The skip list](frontend/assets/rejected-portrait-ids.tsv) records provider IDs to skip in later searches.
 
 Open `frontend/index.html` to edit the listing and use the export commands above to generate a new set.

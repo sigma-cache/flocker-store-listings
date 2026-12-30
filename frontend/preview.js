@@ -225,14 +225,10 @@
               ? railButton(
                   "rsvp",
                   `${rsvpShort[answer] ? rsvpShort[answer] + ", change RSVP" : "RSVP"}${going.length + maybe.length ? `, ${going.length + maybe.length} going or maybe` : ""}`,
-                  rsvpIcon[answer] || "wing",
+                  "wing",
                   item,
-                  answer === "going"
-                    ? going.length
-                    : answer === "maybe"
-                      ? maybe.length
-                      : "",
-                  ["going", "pending", "pendingMaybe"].includes(answer),
+                  answer === "going" ? going.length : "",
+                  answer === "going",
                   ended,
                 )
               : railButton(
