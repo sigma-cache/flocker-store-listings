@@ -44,9 +44,9 @@ Install Playwright in a separate tools folder if you do not already have it, the
 
 ## Review screenshots on desktop
 
-Run `node scripts/review.mjs` after generating screenshots in listing mode, then open `app-previews/index.html`. Choose an image on the left to see a larger preview on the right. Use **Download PNG** for the original image and **Image notes** for its source record.
+Open `app-previews/index.html` in your checkout. Choose an image on the left to see it at the largest size that fits the right pane. Use **Download PNG** for the original image and **Image notes** for its source record.
 
-To share the gallery offline, zip `app-previews/index.html` and `app-previews/review-images.js` together and ask the recipient to unzip before opening it. The gallery contains the original PNGs and their notes. After regenerating listings, rerun the gallery builder to pick up any new screenshots.
+If the gallery is missing or the screenshots have changed, generate them in listing mode and run `node scripts/review.mjs`. The HTML and its companion `review-images.js` must stay together.
 
 ## Store guidelines
 
@@ -75,4 +75,4 @@ The local `photo-library` folder holds the selected portraits and their source n
 
 Keep a source and permission record alongside each selected portrait in `photo-library/winners`. The stock photo purchase record is in `photo-library/flocker-video`. [The skip list](frontend/assets/rejected-portrait-ids.tsv) records provider IDs to skip in later searches.
 
-The initial screenshot drafts and standalone handoff ZIP are in Downloads. Open this checkout’s `frontend/index.html` to work on the listing or use the export commands above to generate a new set.
+Open `frontend/index.html` to edit the listing and use the export commands above to generate a new set.
