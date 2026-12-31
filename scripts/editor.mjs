@@ -3,6 +3,9 @@ import { mkdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promis
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
+import { editorIdentity } from "./editor-protocol.mjs";
+import { rebaseDraft } from "./draft.mjs";
 import { launchRenderer, openRenderPage, renderShot, viewports } from "./render-shot.mjs";
 
 const host = "127.0.0.1";
@@ -15,6 +18,7 @@ const frontend = fileURLToPath(new URL("../frontend/", import.meta.url));
 const output = resolve(
   process.env.FLOCKER_SHOT_DIR || fileURLToPath(new URL("../app-previews/", import.meta.url)),
 );
+const identity = editorIdentity(resolve(frontend, ".."), output);
 const draftPath = resolve(output, "editor-draft.json");
 const maxBody = 32 * 1024 * 1024;
 const mimeTypes = {
@@ -89,7 +93,22 @@ async function loadDraft() {
   }
 }
 
-async function saveDraft(content) {
+async function openDraft() {
+  const saved = await loadDraft();
+  if (saved === null) return null;
+  if (saved.version !== 1) return { content: requireDraft(saved), legacy: true };
+
+  const source = await readFile(resolve(frontend, "content.js"), "utf8");
+  const scope = { window: {} };
+  runInNewContext(source, scope, { filename: "content.js", timeout: 1_000 });
+  const defaults = requireDraft(JSON.parse(JSON.stringify(scope.window.flockerContent)));
+  return rebaseDraft({ base: requireDraft(saved.base), content: requireDraft(saved.content) }, defaults);
+}
+
+async function saveDraft(input) {
+  const content = input?.version === 1
+    ? { version: 1, base: requireDraft(input.base), content: requireDraft(input.content) }
+    : requireDraft(input);
   await mkdir(output, { recursive: true });
   const temporaryPath = resolve(output, `editor-draft.${randomUUID()}.tmp`);
   try {
@@ -173,10 +192,12 @@ const server = createServer(async (request, response) => {
     if (request.headers.host !== `${host}:${port}`)
       throw new RequestError(403, "Use the editor's local address.");
     const pathname = decodeURIComponent(new URL(request.url, origin).pathname);
-    if (pathname === "/api/draft" && request.method === "GET") {
-      json(response, 200, await loadDraft());
+    if (pathname === "/api/status" && request.method === "GET") {
+      json(response, 200, { identity });
+    } else if (pathname === "/api/draft" && request.method === "GET") {
+      json(response, 200, await openDraft());
     } else if (pathname === "/api/draft" && request.method === "PUT") {
-      await saveDraft(requireDraft(await readJson(request)));
+      await saveDraft(await readJson(request));
       response.writeHead(204).end();
     } else if (pathname === "/api/png" && request.method === "POST") {
       const input = await readJson(request);

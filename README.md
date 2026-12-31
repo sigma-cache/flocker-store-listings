@@ -2,11 +2,11 @@
 
 ## For Zoe
 
-1. Once the local editor is running, open [the listing editor](http://127.0.0.1:4173/). Choose a platform next to **Edit listings** and a listing thumbnail on the far left.
+1. Ask your AI to open the Flocker listing editor in this repo. It can run [the startup command](#start-the-editor) and open the editor for you. Choose a platform next to **Edit listings** and a listing thumbnail on the far left.
 2. Click a portrait in the preview to highlight its cast member under **Faces**. Pick a replacement or drag one onto the portrait. Use **Men** or **Women** to narrow the cast. Open **Scenes** to choose or drag a background into a photo slot on the left.
 3. Use **Save** at the bottom left when you're ready to keep your edits. The editor reopens the saved draft. **Download PNG** renders the selected platform at full resolution. Both platforms use the same photos and choices.
 
-**Current handoff status.** The GitHub repo is public and a fresh clone has no photos or gallery. The complete handoff requires the selected photo originals, browser crops, license records, and gallery in the clone. Confirm private repo access with Jason before adding paid stock originals. With the local files, put the event photos and portrait crops in `frontend/assets/events/` and `frontend/assets/people/`, then follow the gallery steps below.
+The checkout includes the event and portrait photos and their source records. The first launch builds the thumbnails and review gallery from these files. Your draft and generated screenshots are local to the checkout.
 
 ## Working agreement
 
@@ -31,15 +31,17 @@ Engineers use the native simulators to maintain parity and the local Playwright 
 
 ## Start the editor
 
-From the checkout, run the same Node and Playwright setup used for the batch exporter below.
+Run this from the repo root. Node.js 22 or newer is required.
 
 ```sh
-node scripts/editor.mjs
+npm start
 ```
 
-Open [the local editor](http://127.0.0.1:4173/). It saves `app-previews/editor-draft.json` beside the generated gallery, and uses the selected draft to render each PNG. Clicking a face in the center replaces that cast member in the selected listing. An event's feed and detail shots share the same cast. The left-hand slots use those same cast selections. Both paths reuse existing cast photos. Use the file picker or drop a local file on a photo field to import a new image. Record a new photo's source and license in the listing's notes.
+The first run prepares the pinned Playwright renderer and Chromium, builds the gallery, and opens [the local editor](http://127.0.0.1:4173/). Keep the launcher running while editing. For an AI without a desktop browser, `npm start -- --no-open` prints the address for its browser tool.
 
-Run the local editor server to open the editable preview, save drafts, and download PNGs.
+The editor saves your work in `app-previews/editor-draft.json`. Changes you make in the editor carry forward while untouched fields follow the current repo defaults. The editor marks conflicts and lets you switch to **View repo defaults** and back to your draft without losing your edits. Older drafts stay intact and get a notice when they cover the current defaults. Keep this local file if you move the checkout.
+
+Click a face to replace that cast member in the listing. An event’s feed and detail shots share the same cast. Use the file picker or drop a local photo onto a photo field to import it. Record the photo’s source and license in the listing’s notes.
 
 ## Generate screenshots
 
@@ -54,13 +56,13 @@ node scripts/capture.mjs ios capture                 # app screen alone
 node scripts/capture.mjs ios listing feed/pool       # just the selected shot
 ```
 
-Install Playwright in a separate tools folder if you do not already have it, then use `npx playwright install chromium` there. Set `PLAYWRIGHT_MODULE` to that folder’s `node_modules/playwright` path when running the exporter. `CHROME_BIN` can point at a local Chrome executable. Set `FLOCKER_SHOT_DIR` to write exports to a different folder. Batch output starts from the scripted RSVP and save defaults so the same edit gives the same result.
+`npm start` prepares the same renderer used for batch exports. For an existing setup, `PLAYWRIGHT_MODULE` can point at an installed Playwright package and `CHROME_BIN` can point at a local Chrome executable. Set `FLOCKER_SHOT_DIR` to write exports to a different folder. Batch output starts from the scripted RSVP and save defaults so the same edit gives the same result.
 
 ## Review screenshots on desktop
 
 Open `app-previews/index.html` in your checkout. Choose a category and then a thumbnail on the left. The selected image fits the right pane. **All screenshots** is the default and shows the complete set for the current platform. Use **Download PNG** for the original image and **Image notes** for its source record.
 
-If the gallery is missing or the screenshots have changed, generate them in listing mode and run `node scripts/review.mjs`. The HTML and its companion `review-images.js` must stay together.
+The launcher builds a missing or outdated gallery. After a manual export, run `node scripts/review.mjs` to refresh it. The HTML and its companion `review-images.js` must stay together.
 
 ## Refresh the screens from the native app
 
@@ -123,12 +125,12 @@ Compare each final app screen with the corresponding state in the native build y
 
 ## Local photo library
 
-The local `photo-library` folder holds selected original portraits and event photos with their source notes. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The current public checkout Git-ignores the photo library, browser photos, and generated gallery.
+The local `photo-library` folder holds selected original portraits and event photos with their source notes. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The repo tracks the photo library and browser photos. Git ignores generated gallery files and the local editor draft.
 
-In the editor, open **Faces** to filter the demo portraits by Men or Women. Select a thumbnail to edit its fictional profile. The remaining portrait originals are grouped under `photo-library/portraits/men` and `photo-library/portraits/women`, with per-image license records in each folder’s `license/` subdirectory. Shared provider notes are in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
+In the editor, open **Faces** to filter the demo portraits by Men or Women. Select a thumbnail to edit its fictional profile. The remaining portrait originals are grouped under `photo-library/portraits/men` and `photo-library/portraits/women`, with per-image license records in each folder’s `license/` subdirectory. Shared provider notes are in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Click a face in the preview and choose **Edit profile** to update its fictional name or bio. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
 
 Follow the [listing workflow skill’s display rules](skills/flocker-listing-workflow/SKILL.md#start-with-the-actual-app) for the event rail and RSVP menus.
 
 Use the appropriate original-portrait folder when adding or removing candidates. Import a chosen portrait through the editor and set its portrait group. Remove or replace any staged profile reference when a portrait leaves the listing. The stock photo purchase record is in `photo-library/flocker-video`. [The skip list](frontend/assets/rejected-portrait-ids.tsv) records provider IDs to skip in later searches.
 
-Open `frontend/index.html` to edit the listing and use the export commands above to generate a new set.
+Use the local editor to stage and download a single screenshot, or run the export commands above to build a set from the repo defaults.

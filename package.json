@@ -1,0 +1,14 @@
+{
+  "name": "flocker-store-listings",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "test": "node --test scripts/draft.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}

@@ -2,16 +2,21 @@
   const original = window.flockerContent;
   const online = location.protocol !== "file:";
   let draftError = "";
+  let saved = null;
   if (online) {
     try {
       const response = await fetch("/api/draft");
       if (!response.ok) throw new Error();
-      window.flockerContent = (await response.json()) || original;
+      saved = await response.json();
+      if (saved?.people) saved = { content: saved, legacy: true };
     } catch {
       draftError = "Could not load the saved draft. Reload before making changes.";
     }
   }
-  const data = window.flockerContent;
+  const draft = saved?.content || structuredClone(original);
+  let data = draft;
+  window.flockerContent = data;
+  let viewingDefaults = false;
   const form = document.querySelector("#edit-form");
   const status = document.querySelector("#edit-status");
   const portraitFilters = document.querySelector("#portrait-filters");
@@ -27,6 +32,9 @@
   const frame = document.querySelector("#editor-frame");
   const exportButton = document.querySelector("#editor-export");
   const saveButton = document.querySelector("#editor-save");
+  const draftView = document.querySelector("#editor-draft-view");
+  const draftSummary = document.querySelector("#editor-draft-summary");
+  const draftToggle = document.querySelector("#editor-draft-toggle");
   const casting = window.flockerCast;
   const sceneAssets = new Map();
   for (const entry of [...original.events, ...original.posts]) {
@@ -69,8 +77,19 @@
     fitPreview();
   }
   function updateActions() {
-    saveButton.disabled = !online || !dirty || saving || Boolean(pendingPhotos || draftError);
+    saveButton.disabled = !online || viewingDefaults || !dirty || saving || Boolean(pendingPhotos || draftError);
     exportButton.disabled = !online || exporting || Boolean(pendingPhotos || draftError);
+    draftToggle.disabled = saving || exporting || pendingPhotos > 0;
+    draftView.hidden = !online || Boolean(draftError) || (!saved && !dirty);
+    draftToggle.textContent = viewingDefaults ? "Return to my draft" : "View repo defaults";
+    draftSummary.textContent = viewingDefaults
+      ? "Viewing repo defaults. Your draft is safe."
+      : saved?.legacy
+        ? "This older draft may differ from the current repo defaults."
+        : saved?.conflicts
+          ? "Some repo defaults changed. Your saved choices are shown where both changed."
+          : "Your draft";
+    form.inert = portraitGrid.inert = editPerson.disabled = !online || viewingDefaults || Boolean(draftError);
   }
   async function saveDraft() {
     if (saveButton.disabled) return;
@@ -82,10 +101,11 @@
       const response = await fetch("/api/draft", {
         method: "PUT",
         headers: savedHeaders,
-        body: JSON.stringify(data),
+        body: JSON.stringify(saved?.legacy ? draft : { version: 1, base: original, content: draft }),
       });
       if (!response.ok) throw new Error();
       dirty = revision !== savingRevision;
+      if (!saved?.legacy) saved = { content: draft };
       status.textContent = dirty ? "Unsaved changes" : "Draft saved";
     } catch {
       status.textContent = "Could not save. Select Save to try again.";
@@ -95,6 +115,15 @@
     }
   }
   saveButton.addEventListener("click", saveDraft);
+  draftToggle.addEventListener("click", () => {
+    viewingDefaults = !viewingDefaults;
+    data = viewingDefaults ? original : draft;
+    window.flockerContent = data;
+    status.textContent = viewingDefaults ? "" : dirty ? "Unsaved changes" : "";
+    buildListingRail();
+    selectListing();
+    updateActions();
+  });
   window.addEventListener("beforeunload", (event) => {
     if (dirty) event.preventDefault();
   });
@@ -269,7 +298,7 @@
   }
 
   window.flockerEditorFace = (id, replacement, slotLabel) => {
-    if (!data.people[id] || !casting.record(data, selectedRoute)) return;
+    if (viewingDefaults || !data.people[id] || !casting.record(data, selectedRoute)) return;
     previewFace = id;
     const faceTargets = targets.filter((target) => target.kind === "faces" && target.base() === id);
     activeTarget = faceTargets.find((target) => target.label === slotLabel) || faceTargets[0];
@@ -413,11 +442,10 @@
         preview.src = value;
         path.value = value;
       }));
-      record.positions ||= [];
       const position = document.createElement("input");
-      position.value = record.positions[index] || "50% 50%";
+      position.value = record.positions?.[index] || "50% 50%";
       position.addEventListener("change", () => {
-        record.positions[index] = position.value;
+        (record.positions ||= [])[index] = position.value;
         preview.style.objectPosition = position.value;
         changed();
       });
@@ -586,19 +614,24 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   form.addEventListener("submit", (event) => event.preventDefault());
-  for (const shot of data.listing) {
-    const link = document.createElement("a");
-    link.className = "editor-listing-option";
-    link.href = "#" + shot.route;
-    const thumbnail = document.createElement("img");
-    thumbnail.alt = "";
-    thumbnail.loading = "lazy";
-    thumbnail.addEventListener("error", () => { thumbnail.hidden = true; });
-    const title = document.createElement("span");
-    title.textContent = shot.headline;
-    link.append(thumbnail, title);
-    listingRail.append(link);
-    listingLinks.set(shot.route, { link, thumbnail, title });
+  function buildListingRail() {
+    listingRail.replaceChildren();
+    listingLinks.clear();
+    for (const shot of data.listing) {
+      const link = document.createElement("a");
+      link.className = "editor-listing-option";
+      link.href = "#" + shot.route;
+      const thumbnail = document.createElement("img");
+      thumbnail.alt = "";
+      thumbnail.loading = "lazy";
+      thumbnail.addEventListener("error", () => { thumbnail.hidden = true; });
+      const title = document.createElement("span");
+      title.textContent = shot.headline;
+      link.append(thumbnail, title);
+      listingRail.append(link);
+      listingLinks.set(shot.route, { link, thumbnail, title });
+    }
+    updateThumbnails();
   }
   function updateThumbnails() {
     for (const [route, { thumbnail }] of listingLinks) {
@@ -609,6 +642,7 @@
   function selectListing() {
     const route = location.hash.slice(1);
     if (listingLinks.has(route)) selectedRoute = route;
+    else if (!listingLinks.has(selectedRoute)) selectedRoute = data.listing[0].route;
     for (const [key, { link }] of listingLinks) {
       if (key === selectedRoute) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -647,22 +681,14 @@
       updateActions();
     }
   });
-  updateThumbnails();
+  buildListingRail();
   selectListing();
   updateActions();
   if (!online) {
-    form.inert = true;
-    portraitGrid.inert = true;
     stage.hidden = true;
     exportButton.hidden = true;
     saveButton.hidden = true;
     document.querySelector("#editor-offline").hidden = false;
   }
-  if (draftError) {
-    form.inert = true;
-    portraitGrid.inert = true;
-    exportButton.disabled = true;
-    saveButton.disabled = true;
-    status.textContent = draftError;
-  }
+  if (draftError) status.textContent = draftError;
 })();
