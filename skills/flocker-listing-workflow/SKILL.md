@@ -9,7 +9,7 @@ Make beautiful, idealized App Store and Google Play screenshots. Reproduce the a
 
 ## Open the tool for a designer
 
-Use the [README startup command](../../README.md#start-the-editor) from the clone. Keep it running and verify that the center preview, listing thumbnails, and cast photos load. Guide the designer through the browser editor for scene, face, and copy changes. Keep her draft local. Use the native workflow below when maintaining the screen rendering.
+Follow the [README setup](../../README.md#start-the-editor) from the clone. Run `make install` on first setup and `make run` to open the editor. Keep it running and verify that the center preview, listing thumbnails, and cast photos load. Guide the designer through the browser editor for scene, face, and copy changes. Keep her draft local. Use the native workflow below when maintaining the screen rendering.
 
 ## Start with the actual app
 
