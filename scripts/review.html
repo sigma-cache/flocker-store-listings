@@ -297,6 +297,7 @@
             <p class="shot-description" id="shot-description"></p>
           </div>
           <div class="actions">
+            <a class="action" id="edit-listings" href="http://127.0.0.1:4173/">Edit listings</a>
             <a class="action" id="notes" download>Image notes</a>
             <a class="action primary" id="download" download>Download PNG</a>
           </div>
@@ -384,6 +385,7 @@
           return "#" + group.id + "/" + shot.id + (scope === "all" ? "/all" : "");
         }
 
+        const editListings = document.querySelector("#edit-listings");
         function showSelection() {
           const { group, shot, scope } = selection();
           const visible = group.shots.filter((item) => scope === "all" || item.category === scope);
@@ -427,6 +429,9 @@
             block: "nearest",
             inline: "nearest",
           });
+          const editorUrl = new URL(location.protocol === "file:" ? "http://127.0.0.1:4173/" : "/edit.html", location.href);
+          editorUrl.hash = shot.route;
+          editListings.href = editorUrl.href;
           title.textContent = shot.headline;
           description.textContent = shot.description;
           image.src = imageUrl(shot);

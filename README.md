@@ -2,9 +2,9 @@
 
 ## For Zoe
 
-1. Open `app-previews/index.html` in your checkout. Pick a screenshot from the left and use **Download PNG** for the full-size image.
-2. To change the wording or photos, open [frontend/index.html](frontend/index.html) in Chrome or Safari and choose **Edit content & photos**.
-3. Send the updated `content.js` and any new photo source notes to Jason or the engineer generating the next PNGs and gallery.
+1. Once the local editor is running, open [the listing editor](http://127.0.0.1:4173/). Choose a platform next to **Edit listings** and a listing thumbnail on the far left.
+2. Click a portrait in the preview to highlight its cast member under **Faces**. Pick a replacement or drag one onto the portrait. Use **Men** or **Women** to narrow the cast. Open **Scenes** to choose or drag a background into a photo slot on the left.
+3. Use **Save** at the bottom left when you're ready to keep your edits. The editor reopens the saved draft. **Download PNG** renders the selected platform at full resolution. Both platforms use the same photos and choices.
 
 **Current handoff status.** The GitHub repo is public and a fresh clone has no photos or gallery. The complete handoff requires the selected photo originals, browser crops, license records, and gallery in the clone. Confirm private repo access with Jason before adding paid stock originals. With the local files, put the event photos and portrait crops in `frontend/assets/events/` and `frontend/assets/people/`, then follow the gallery steps below.
 
@@ -12,7 +12,7 @@
 
 The app screen must match the actual iOS or Android app pixel for pixel. Use beautiful stock event and post backgrounds, real portraits, and editable demo copy inside the app. Use the surrounding artwork for marketing headlines. The [listing workflow skill](skills/flocker-listing-workflow/SKILL.md) sets the standard for staging, verification, and handoff. [AGENTS.md](AGENTS.md) routes contributors to the skill.
 
-The kit already has the tools Zoe needs for routine edits. Use the offline browser editor and gallery for words, portraits and crops. Engineers use the native simulators for app comparisons and Node with Playwright for repeatable PNGs. When evaluating video, use a local still extractor such as FFmpeg or AVFoundation, then compare the frames in the listing canvas. None of those engineering tools is needed to browse the generated gallery.
+Engineers use the native simulators to maintain parity and the local Playwright renderer for repeatable PNGs. The review gallery opens directly from disk.
 
 ## Project layout
 
@@ -29,20 +29,23 @@ The kit already has the tools Zoe needs for routine edits. Use the offline brows
 - **Other screenshots** include Profile with Events and Saved, Friends, Inbox with Activity and Messages, event chat, Event Review, and the RSVP popup. Tap a portrait to open its profile, or tap the event title to reach details.
 - **Open capture view** shows only the app screen. **Open listing view** adds the editable headline and background. The listing design can say “Discover events near you” above the app UI.
 
-## Edit photos and words
+## Start the editor
 
-1. Open **Edit content & photos**. Pick an event, post, person or listing shot.
-2. Edit its words or choose an image from your computer. Use the two percentages to move the crop focus left/right and up/down. For portraits, use a square crop with one clearly featured face. The editor makes a centered square when it imports a new portrait. A separate profile cover can use a taller crop.
-3. Choose **Download content.js** and replace the folder’s existing `content.js` with it in `frontend/`. Rename browser downloads such as `content (1).js` to `content.js` before replacing the original. Open or reload **index.html** to review the result.
-4. Open the listing shot in the editor to update its headline, description and photo sources. **Download shot notes** makes a Markdown copy of those fields.
+From the checkout, run the same Node and Playwright setup used for the batch exporter below.
 
-You can also open `frontend/content.js` in any text editor. Change the `images` or `photo` paths to use another bundled photo, or copy an asset into `assets` and use its relative path. Use **Four faces on the feed card** in the editor to choose the featured guests. In the source, `guests`, `maybe`, `host` and `featuredGuests` control who appears. `people` stores names and photos shared across screens. `posts` holds each independent recap. `listing` holds the outer layout’s text and photo notes. `initial` controls the starting saves and RSVP answers. Use **Reset demo activity** after changing those defaults.
+```sh
+node scripts/editor.mjs
+```
+
+Open [the local editor](http://127.0.0.1:4173/). It saves `app-previews/editor-draft.json` beside the generated gallery, and uses the selected draft to render each PNG. Clicking a face in the center replaces that cast member in the selected listing. An event's feed and detail shots share the same cast. The left-hand slots use those same cast selections. Both paths reuse existing cast photos. Use the file picker or drop a local file on a photo field to import a new image. Record a new photo's source and license in the listing's notes.
+
+Run the local editor server to open the editable preview, save drafts, and download PNGs.
 
 ## Generate screenshots
 
-The exporter writes iPhone and Android PNGs to `app-previews/`, with a `.txt` beside each PNG. Each text file records the description, route, source images and corresponding license references.
+The exporter writes iPhone and Android PNGs to `app-previews/`, with each PNG’s `.txt` source record in its platform’s `listing/license/` folder. Each text file records the description, route, source images and corresponding license references.
 
-For an individual crop, use capture or listing view, set the browser’s responsive viewport, and use its device screenshot command. For a repeatable batch, use the optional exporter with a local installation of Node and Playwright. The previews and editor do not depend on Playwright.
+Export a draft screenshot in the editor, or use the batch exporter to render the repository's `frontend/content.js` defaults.
 
 ```sh
 node scripts/capture.mjs ios listing                 # 1320 × 2868
@@ -122,7 +125,7 @@ Compare each final app screen with the corresponding state in the native build y
 
 The local `photo-library` folder holds selected original portraits and event photos with their source notes. The original project and purchase records are in `Documents/flocker/flocker_video` on the asset owner’s computer. The current public checkout Git-ignores the photo library, browser photos, and generated gallery.
 
-In the editor, open **Browse portraits** to filter the demo portraits by Men, Women, or Unsorted. Select a thumbnail to edit its fictional profile. The remaining portrait originals are grouped under `photo-library/portraits/men` and `photo-library/portraits/women`, with available per-image notes alongside them. Shared provider notes are in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
+In the editor, open **Faces** to filter the demo portraits by Men or Women. Select a thumbnail to edit its fictional profile. The remaining portrait originals are grouped under `photo-library/portraits/men` and `photo-library/portraits/women`, with per-image license records in each folder’s `license/` subdirectory. Shared provider notes are in `photo-library/portraits`. The attached photos retain their original `cast-NN.jpg` identifiers. Fictional names and bios are editable under People in the content editor. [The photo source table](frontend/assets/SOURCES.md) pairs each preview crop with its source and permission status.
 
 Follow the [listing workflow skill’s display rules](skills/flocker-listing-workflow/SKILL.md#start-with-the-actual-app) for the event rail and RSVP menus.
 

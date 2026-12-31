@@ -503,7 +503,7 @@
         day: "Yesterday",
       },
       {
-        person: "kai",
+        person: "malik",
         detail: "Accepted your friend request",
         time: "1d",
         day: "Yesterday",

@@ -16,11 +16,11 @@ The prototype uses fictional people and event activity. See the [Pexels license]
 
 ### December 30 portrait set
 
-The table credits the photographers and Pexels listings where the source has been verified. Entries with an unverified source are marked individually. The demo names, bios, and Los Angeles locations are fictional. The browser uses 640 × 640 face-centered crops with the same filenames for active portraits. Source matches were checked on 2026-12-30.
+The table credits the photographers and Pexels listings where the source has been verified. Entries with an unverified source are marked individually. The demo names, bios, and Los Angeles locations are fictional. Active portraits use the filenames below. The Malik Brooks and Theo Park previews use the color-adjusted JPEGs selected for the gallery. Source matches were checked on 2026-12-30.
 
 | Preview file | Source | Demo profile and permission record |
 | --- | --- | --- |
-| `people/cast-01.jpg` | Simon Robben, [Pexels #614810](https://www.pexels.com/photo/man-in-brown-polo-shirt-614810/) | Fictional profile Jules Rivera. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+| `people/cast-01.jpg` | Simon Robben, [Pexels #614810](https://www.pexels.com/photo/man-in-brown-polo-shirt-614810/) | Fictional profile Julian Rivera. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 | `people/cast-02.jpg` | Attachment #2. Original provider unverified. | Fictional profile Emma Reed. Source license and model permission unverified. |
 | `people/cast-03.jpg` | Andrea Piacquadio, [Pexels #733872](https://www.pexels.com/photo/closeup-photo-of-woman-with-brown-coat-and-gray-top-733872/) | Fictional profile Kate Miller. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 | `people/cast-04.jpg` | Andrea Piacquadio, [Pexels #874158](https://www.pexels.com/photo/man-standing-near-building-white-black-turtleneck-shirt-874158/) | Fictional profile Ben Foster. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
@@ -29,7 +29,7 @@ The table credits the photographers and Pexels listings where the source has bee
 | `people/cast-07.jpg` | Chloe, [Pexels #1043474](https://www.pexels.com/photo/man-in-white-dress-shirt-holding-suit-jacket-1043474/) | Fictional profile Jack Hayes. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 | `people/cast-08.jpg` | Daniel Xavier, [Pexels #1102341](https://www.pexels.com/photo/woman-smiling-1102341/) | Fictional profile Bea Morales. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 | `people/cast-09.jpg` | Justin Shaifer, [Pexels #1222271](https://www.pexels.com/photo/photography-of-a-guy-wearing-green-shirt-1222271/) | Fictional profile Malik Brooks. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
-| `people/cast-10.jpg` | Attachment #10. Original provider unverified. | Fictional profile Kai Ellis. Source license and model permission unverified. |
+| `people/cast-10.jpg` | Attachment #10. Original provider unverified. | Removed from the portrait set. |
 | `people/cast-11.jpg` | Attachment #11. Original provider unverified. | Fictional profile Elle Morgan. Source license and model permission unverified. |
 | `people/cast-12.jpg` | Creation Hill, [Pexels #1681010](https://www.pexels.com/photo/man-in-red-jacket-1681010/) | Fictional profile Jay Carter. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
 | `people/cast-13.jpg` | Ali Pazani, [Pexels #2613260](https://www.pexels.com/photo/woman-wearing-orange-sweater-2613260/) | Fictional profile Ivy Lane. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
@@ -39,6 +39,12 @@ The table credits the photographers and Pexels listings where the source has bee
 | `people/cast-17.jpg` | Attachment #17. Original provider unverified. | Fictional profile Leo Cruz. Source license and model permission unverified. |
 | `people/cast-18.jpg` | Attachment #18. Original provider unverified. | Removed from the portrait set. |
 | `people/cast-19.jpg` | Ron Lach, [Pexels #8159657](https://www.pexels.com/photo/portrait-of-a-man-winking-8159657/) | Fictional profile Theo Park. [Pexels License](https://www.pexels.com/license/). Model permission unverified. |
+
+### Removed color portrait
+
+| Preview file | Source | Demo profile and permission record |
+| --- | --- | --- |
+| `people/7061992.jpg` | PNW Production, [Pexels #7061992](https://www.pexels.com/photo/positive-black-man-with-dreadlocks-7061992/). Accessed 2026-12-30. | Removed from the portrait set. |
 
 ## Events
 

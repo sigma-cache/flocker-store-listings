@@ -25,6 +25,6 @@ Jason approved three display differences for the listing. Use a blue wing for Go
 
 ## Hand it to Zoe
 
-- The handoff is a repo clone with the photos, source records, and working preview gallery. Check it from a fresh clone. Zoe can open the gallery and edit copy, people, and crops in the browser. Jason or an engineer maintains native parity and generates the updated PNGs and gallery from her edits. Follow the [README](../../README.md) for commands and the current asset handoff status.
+- The handoff is a repo clone with the photos, source records, and working preview gallery. Check it from a fresh clone. Zoe can open the gallery and edit copy, people, and crops in the browser. The local editor saves her draft and renders individual PNGs. Jason or an engineer maintains native parity and rebuilds the shared gallery. Follow the [README](../../README.md) for commands and the current asset handoff status.
 - The desktop gallery opens in black with **All screenshots** selected. Categories filter the thumbnails on the left. Selecting a thumbnail fits the whole image in the right pane, even on a short desktop window. Test this in a browser and check that **Download PNG** returns the full image.
 - Regenerate affected iOS and Android PNGs, image notes, and the gallery. When shared UI changes, check the four event cards, four posts, Profile with Events and Saved, Friends, Review, Inbox and Chat, RSVP options, and Event Details. Have Claude review the comparisons in the visible Herdr window. Report any disagreements and which states still lack native proof.

@@ -3,54 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Edit Flocker listing previews</title>
+    <title>Flocker listing editor</title>
     <link rel="icon" href="assets/icons/flocker-wing.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="edit.css" />
     <script defer src="content.js"></script>
+    <script defer src="cast.js"></script>
     <script defer src="edit.js"></script>
   </head>
   <body class="editor-body">
     <main class="editor">
-      <header>
-        <a href="index.html">← All previews</a>
-        <h1>Edit listing content</h1>
-        <p>
-          Choose a variant, edit its text or photos, and download the updated
-          content file.
-        </p>
+      <header class="editor-header">
+        <div>
+          <a href="../app-previews/index.html">← Review gallery</a>
+          <div class="editor-title">
+            <h1>Edit listings</h1>
+            <label class="edit-label">
+              <select id="editor-platform" aria-label="Platform">
+                <option value="ios">iPhone</option>
+                <option value="android">Android</option>
+              </select>
+            </label>
+          </div>
+        </div>
       </header>
-      <label class="edit-label"
-        >Choose what to edit
-        <select id="record-picker"></select
-      ></label>
-      <details class="portrait-browser" id="portrait-browser">
-        <summary>Browse portraits</summary>
-        <label class="edit-label" for="portrait-filter">Show portraits</label>
-        <select id="portrait-filter">
-          <option value="">All portraits</option>
-          <option value="men">Men</option>
-          <option value="women">Women</option>
-          <option value="unsorted">Unsorted</option>
-        </select>
-        <div class="portrait-grid" id="portrait-grid"></div>
-        <p id="portrait-empty" hidden>No portraits in this group.</p>
-      </details>
-      <form id="edit-form"></form>
-      <div class="edit-actions">
-        <button type="button" id="download-content" class="primary-button">
-          Download content.js
-        </button>
-        <button type="button" id="download-notes" class="subtle-button">
-          Download shot notes
-        </button>
+      <div class="editor-columns">
+        <nav class="editor-listing-rail" id="editor-listings" aria-label="Listings"></nav>
+        <section class="editor-controls" aria-label="Edit listing content">
+          <form id="edit-form"></form>
+          <div class="editor-left-actions">
+            <button type="button" class="subtle-button" id="editor-save" disabled>Save</button>
+            <button type="button" class="primary-button" id="editor-export">Download PNG</button>
+          </div>
+        </section>
+        <section class="editor-preview" aria-label="Listing preview">
+          <div id="editor-stage" class="editor-stage">
+            <iframe id="editor-frame" title="Current listing draft"></iframe>
+          </div>
+          <p id="editor-offline" hidden>Open the <a href="http://127.0.0.1:4173/">local listing editor</a> to edit, save, and download screenshots.</p>
+          <p id="edit-status" role="status"></p>
+        </section>
+        <aside class="editor-library" aria-label="Available photos">
+          <div class="library-tabs" aria-label="Photo library">
+            <button type="button" data-library="faces" aria-pressed="true">Faces</button>
+            <button type="button" data-library="scenes" aria-pressed="false">Scenes</button>
+          </div>
+          <div class="library-tabs library-filter" id="portrait-filters" role="group" aria-label="Filter faces">
+            <button type="button" data-portrait-filter="" aria-pressed="true">All</button>
+            <button type="button" data-portrait-filter="men" aria-pressed="false">Men</button>
+            <button type="button" data-portrait-filter="women" aria-pressed="false">Women</button>
+          </div>
+          <p id="library-hint"></p>
+          <button type="button" id="edit-person" class="subtle-button" hidden>Edit profile</button>
+          <div class="portrait-grid" id="portrait-grid"></div>
+          <p id="portrait-empty" hidden>No photos available.</p>
+        </aside>
       </div>
-      <p class="edit-note">
-        Replace <code>content.js</code> in this folder with the downloaded file,
-        then reopen <code>index.html</code>. Chosen photos are included in the
-        download.
-      </p>
-      <p id="edit-status" role="status"></p>
     </main>
   </body>
 </html>

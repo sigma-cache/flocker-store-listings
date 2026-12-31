@@ -1,5 +1,8 @@
 (() => {
-  const data = window.flockerContent;
+  const params = new URLSearchParams(location.search);
+  const embedded = params.has("editor-preview") && window.parent !== window;
+  const baseData = embedded ? window.parent.flockerContent : window.flockerContent;
+  const data = { ...baseData };
   const icon = window.flockerIcon;
   const nativeIcon = window.flockerNativeIcon;
   const railIcon = window.flockerRailIcon;
@@ -12,7 +15,6 @@
   const captureLink = document.querySelector("#capture-link");
   const listingLink = document.querySelector("#listing-link");
   const listingCopy = document.querySelector("#listing-copy");
-  const params = new URLSearchParams(location.search);
   const storageKey = "flocker-listing-preview-v1";
   const demoRevision = 2;
   const initial = () => ({
@@ -33,7 +35,7 @@
   const state = initial();
   // Some browsers disable storage for local files. The preview still works for the open session.
   try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    const stored = embedded ? {} : JSON.parse(localStorage.getItem(storageKey) || "{}");
     Object.assign(state, stored);
     if (stored.demoRevision !== demoRevision) {
       // Older previews had four events. Add the new profile defaults once without losing choices.
@@ -48,7 +50,7 @@
   }
   const save = () => {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(state));
+      if (!embedded) localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {
       /* Session state is still active. */
     }
@@ -71,7 +73,7 @@
   const event = (id) => data.events.find((item) => item.id === id);
   const avatar = (id, size = 42) => {
     const p = person(id);
-    return `<img class="avatar" src="${e(p.photo)}" width="${size}" height="${size}" alt="">`;
+    return `<img class="avatar" data-person="${e(id)}" src="${e(p.photo)}" width="${size}" height="${size}" alt="">`;
   };
   const personLink = (id, size) =>
     `<a class="face-link" href="#profile/${e(id)}" aria-label="${e(person(id).name)}">${avatar(id, size)}</a>`;
@@ -438,6 +440,19 @@
     }, 2700);
   };
   function render() {
+    data.people = baseData.people;
+    if (params.has("listing")) {
+      const route = location.hash.slice(1);
+      const cast = window.flockerCast.record(baseData, route)?.cast;
+      if (cast) {
+        data.people = { ...baseData.people };
+        for (const [from, to] of Object.entries(cast)) {
+          if (Object.hasOwn(baseData.people, from) && Object.hasOwn(baseData.people, to)) {
+            data.people[from] = baseData.people[to];
+          }
+        }
+      }
+    }
     const [route, id, view] = currentHash().slice(1).split("/");
     const key = currentHash();
     if (key !== previousRoute) {
@@ -914,6 +929,60 @@
     },
     { passive: true },
   );
+
+  if (embedded) {
+    function personInPreview(target) {
+      const img = target.closest("img");
+      const linked = target.closest('a[href^="#profile/"]');
+      if (img?.dataset.person && data.people[img.dataset.person]) return img.dataset.person;
+      if (linked?.querySelector("img")) {
+        const id = linked.hash.slice("#profile/".length);
+        if (data.people[id]) return id;
+      }
+      const src = img?.getAttribute("src");
+      if (src) return Object.keys(data.people).find((id) => {
+        const person = data.people[id];
+        return person.photo === src || person.profilePhoto === src;
+      });
+    }
+    function personAtPointer(event) {
+      const direct = personInPreview(event.target);
+      if (direct || !overlay.open || event.target !== overlay) return direct;
+      const over = (node) => {
+        const rect = node.getBoundingClientRect();
+        return event.clientX >= rect.left && event.clientX <= rect.right &&
+          event.clientY >= rect.top && event.clientY <= rect.bottom;
+      };
+      if (over(overlay)) return;
+      const image = [...screen.querySelectorAll("img")].find((image) => over(image) && personInPreview(image));
+      return image ? personInPreview(image) : undefined;
+    }
+    function slotAtPointer(event) {
+      const face = event.target.closest(".feed-faces .face-link, .liker-strip .face-link");
+      if (face) return "Face " + ([...face.parentElement.children].indexOf(face) + 1);
+      if (event.target.closest(".rail .face-link")) return main.classList.contains("photo-page") && location.hash.startsWith("#post/") ? "Author" : "Host";
+    }
+    document.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const id = personAtPointer(event);
+      if (id) window.parent.flockerEditorFace(id, undefined, slotAtPointer(event));
+    }, true);
+    document.addEventListener("wheel", (event) => event.preventDefault(), { capture: true, passive: false });
+    document.addEventListener("touchmove", (event) => event.preventDefault(), { capture: true, passive: false });
+    document.addEventListener("dragover", (event) => {
+      if (event.dataTransfer.types.includes("application/x-flocker-faces") && personAtPointer(event)) {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "copy";
+      }
+    });
+    document.addEventListener("drop", (event) => {
+      event.preventDefault();
+      const replacement = event.dataTransfer.getData("application/x-flocker-faces");
+      const id = personAtPointer(event);
+      if (id && replacement) window.parent.flockerEditorFace(id, replacement, slotAtPointer(event));
+    });
+  }
 
   let fitListing;
   function updatePreviewLinks(key) {

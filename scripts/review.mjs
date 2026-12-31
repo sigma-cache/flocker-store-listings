@@ -47,13 +47,15 @@ const groups = await Promise.all(
         const base = platform.id + "/listing/" + id;
         const image = base + ".png";
         if (!(await exists(image))) return null;
-        const notes = base + ".txt";
+        const licenseNotes = platform.id + "/listing/license/" + id + ".txt";
+        const notes = (await exists(licenseNotes)) ? licenseNotes : base + ".txt";
         const noteText = (await exists(notes))
           ? await readFile(resolve(directory, notes), "utf8")
           : "";
         const lines = noteText.split(/\r?\n/);
         return {
           id,
+          route: variant.route,
           image,
           category: categories[variant.route.split("/")[0]] ?? "Other",
           headline: lines[0] || variant.headline,
