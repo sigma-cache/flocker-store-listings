@@ -30,6 +30,12 @@ export function openRenderPage(browser, platform) {
   });
 }
 
+export class MissingPhotosError extends Error {
+  constructor(names) {
+    super(`Could not open ${names.length === 1 ? "photo" : "photos"}: ${names.join(", ")}. Choose a replacement in the editor.`);
+  }
+}
+
 export async function renderShot(page, pageUrl, { platform, mode, route, path }) {
   const url = new URL(pageUrl);
   url.searchParams.set(mode, "1");
@@ -37,7 +43,7 @@ export async function renderShot(page, pageUrl, { platform, mode, route, path })
   url.hash = route;
   await page.goto(url.href);
   await page.locator("#screen").locator(":scope > *").first().waitFor();
-  const images = await page.evaluate(async (activeRoute) => {
+  const { images, missing } = await page.evaluate(async (activeRoute) => {
     await document.fonts.ready;
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const id = activeRoute.startsWith("feed/")
@@ -49,26 +55,22 @@ export async function renderShot(page, pageUrl, { platform, mode, route, path })
         )
       : document.querySelector("#screen");
     const screenImages = [...root.querySelectorAll("img[src]")];
-    await Promise.all(screenImages.map((img) => img.decode()));
-    return [
-      ...new Set(
-        screenImages
-          .filter((img) => {
-            const rect = img.getBoundingClientRect();
-            return (
-              rect.height > 0 &&
-              rect.bottom > 0 &&
-              rect.top < window.innerHeight
-            );
-          })
-          .map((img) =>
-            img.getAttribute("src").startsWith("data:")
-              ? "Embedded replacement photo"
-              : img.getAttribute("src"),
-          ),
-      ),
-    ];
+    const sourceName = (img) => {
+      const src = img.getAttribute("src");
+      if (src.startsWith("data:")) return "Embedded replacement photo";
+      return src;
+    };
+    const outcomes = await Promise.allSettled(screenImages.map((img) => img.decode()));
+    const missing = outcomes.flatMap((result, index) => result.status === "rejected"
+      ? [sourceName(screenImages[index]).split(/[?#]/, 1)[0] || "Untitled photo"]
+      : []);
+    const images = screenImages.filter((img) => {
+      const rect = img.getBoundingClientRect();
+      return rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+    }).map(sourceName);
+    return { images: [...new Set(images)], missing: [...new Set(missing)] };
   }, route);
+  if (missing.length) throw new MissingPhotosError(missing);
   const png = await page.screenshot({ path, animations: "disabled" });
   return { images, png };
 }

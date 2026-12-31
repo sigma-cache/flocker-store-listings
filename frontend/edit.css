@@ -16,6 +16,19 @@
 }
 .editor-header {
   margin-bottom: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.editor-draft-view {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.editor-draft-view button {
+  flex: none;
+  padding: 0 10px;
+  color: #b7c2ff;
 }
 .editor-title .edit-label {
   margin: 0 0 0 3px;

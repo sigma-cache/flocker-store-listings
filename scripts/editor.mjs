@@ -1,9 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { launchRenderer, openRenderPage, renderShot, viewports } from "./render-shot.mjs";
+import { runInNewContext } from "node:vm";
+import { editorIdentity } from "./editor-protocol.mjs";
+import { listingCast, rebaseDraft, unavailableCastIds } from "./draft.mjs";
+import { launchRenderer, MissingPhotosError, openRenderPage, renderShot, viewports } from "./render-shot.mjs";
 
 const host = "127.0.0.1";
 const port = Number(process.env.FLOCKER_EDITOR_PORT || 4173);
@@ -15,6 +18,7 @@ const frontend = fileURLToPath(new URL("../frontend/", import.meta.url));
 const output = resolve(
   process.env.FLOCKER_SHOT_DIR || fileURLToPath(new URL("../app-previews/", import.meta.url)),
 );
+const identity = editorIdentity(resolve(frontend, ".."), output);
 const draftPath = resolve(output, "editor-draft.json");
 const maxBody = 32 * 1024 * 1024;
 const mimeTypes = {
@@ -89,7 +93,51 @@ async function loadDraft() {
   }
 }
 
-async function saveDraft(content) {
+async function missingDraftPhotos(content) {
+  const peoplePhotos = Object.values(content.people).flatMap((person) => [person.photo, person.profilePhoto]);
+  const scenes = [...content.events, ...content.posts].flatMap((record) => record.images || []);
+  const sources = new Set([...peoplePhotos, ...scenes].filter((src) => typeof src === "string" && src && !src.startsWith("data:")));
+  const root = await realpath(frontend);
+  const missing = await Promise.all([...sources].map(async (src) => {
+    try {
+      const url = new URL(src, origin);
+      if (url.origin === origin) {
+        const path = await realpath(resolve(root, "." + decodeURIComponent(url.pathname)));
+        if (path.startsWith(root + sep) && (await stat(path)).isFile()) return null;
+      }
+    } catch (error) {
+      if (!(error instanceof URIError || error instanceof TypeError || ["ENOENT", "ENOTDIR"].includes(error.code))) throw error;
+    }
+    return src;
+  }));
+  return missing.filter(Boolean);
+}
+
+async function openDraft() {
+  const saved = await loadDraft();
+  if (saved === null) return null;
+  if (saved.version !== 1) {
+    const content = requireDraft(saved);
+    return { content, legacy: true, missingPhotos: await missingDraftPhotos(content) };
+  }
+
+  const source = await readFile(resolve(frontend, "content.js"), "utf8");
+  const scope = { window: {} };
+  runInNewContext(source, scope, { filename: "content.js", timeout: 1_000 });
+  const defaults = requireDraft(JSON.parse(JSON.stringify(scope.window.flockerContent)));
+  const base = requireDraft(saved.base);
+  const edited = requireDraft(saved.content);
+  const result = rebaseDraft({ base, content: edited }, defaults);
+  const cast = [...result.content.events, ...result.content.posts, ...result.content.listing];
+  const missingIds = new Set(cast.flatMap((record) => [...unavailableCastIds(record, result.content.people)]));
+  const missingFaces = Object.fromEntries([...missingIds].map((id) => [id, edited.people[id]?.name || base.people[id]?.name || id]));
+  return { ...result, missingFaces, missingPhotos: await missingDraftPhotos(result.content) };
+}
+
+async function saveDraft(input) {
+  const content = input?.version === 1
+    ? { version: 1, base: requireDraft(input.base), content: requireDraft(input.content) }
+    : requireDraft(input);
   await mkdir(output, { recursive: true });
   const temporaryPath = resolve(output, `editor-draft.${randomUUID()}.tmp`);
   try {
@@ -109,6 +157,9 @@ async function exportPng(input) {
     !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(route) ||
     !content.listing.some((shot) => shot?.route === route)
   ) throw new RequestError(400, "Choose a listing and a supported platform.");
+
+  if (unavailableCastIds(listingCast(content, route), content.people).size)
+    throw new RequestError(409, "A saved face is no longer available in this listing. Choose a replacement before downloading the PNG.");
 
   const browser = await launchRenderer();
   try {
@@ -138,6 +189,7 @@ async function exportPng(input) {
       route,
     });
   } catch (error) {
+    if (error instanceof MissingPhotosError) throw new RequestError(409, error.message);
     console.error("PNG export failed:", error.message);
     throw new RequestError(500, "The PNG could not be rendered. Check that the selected photos are available.");
   } finally {
@@ -173,10 +225,12 @@ const server = createServer(async (request, response) => {
     if (request.headers.host !== `${host}:${port}`)
       throw new RequestError(403, "Use the editor's local address.");
     const pathname = decodeURIComponent(new URL(request.url, origin).pathname);
-    if (pathname === "/api/draft" && request.method === "GET") {
-      json(response, 200, await loadDraft());
+    if (pathname === "/api/status" && request.method === "GET") {
+      json(response, 200, { identity });
+    } else if (pathname === "/api/draft" && request.method === "GET") {
+      json(response, 200, await openDraft());
     } else if (pathname === "/api/draft" && request.method === "PUT") {
-      await saveDraft(requireDraft(await readJson(request)));
+      await saveDraft(await readJson(request));
       response.writeHead(204).end();
     } else if (pathname === "/api/png" && request.method === "POST") {
       const input = await readJson(request);

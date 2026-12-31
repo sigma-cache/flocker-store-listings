@@ -1465,6 +1465,9 @@ button.zoe-ghost {
   min-height: 0;
   padding-top: calc(var(--safe-top, 0px) + 6px);
 }
+.zoe-header.profile-header:has(> .zoe-header-actions > .zoe-menu) {
+  padding-inline-end: 18px;
+}
 .zoe-header.profile-header .zoe-header-actions .zoe-icon-button {
   min-width: 24px;
   min-height: 24px;

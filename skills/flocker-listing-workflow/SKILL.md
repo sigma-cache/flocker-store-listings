@@ -1,11 +1,15 @@
 ---
 name: flocker-listing-workflow
-description: Make Flocker’s App Store and Google Play screenshots with pixel-perfect native UI, selected stock photos, and editable demo copy. Use when staging screenshots, refreshing native screens, or updating the editor and gallery.
+description: Make Flocker’s App Store and Google Play screenshots with pixel-perfect native UI, selected stock photos, and editable demo copy. Use when opening the editor for a designer, staging or exporting screenshots, or refreshing native screens and the gallery.
 ---
 
 # Flocker listing workflow
 
 Make beautiful, idealized App Store and Google Play screenshots. Reproduce the actual Flocker app pixel for pixel on iOS and Android. Inside the app screen, change the backgrounds, faces, and demo wording. Match the native typography, sizes, weights, colors, spacing, icons, and layout. Put marketing headlines such as “Discover events near you” outside the app screen.
+
+## Open the tool for a designer
+
+Use the [README startup command](../../README.md#start-the-editor) from the clone. Keep it running and verify that the center preview, listing thumbnails, and cast photos load. Guide the designer through the browser editor for scene, face, and copy changes. Keep her draft local. Use the native workflow below when maintaining the screen rendering.
 
 ## Start with the actual app
 
