@@ -1,0 +1,18 @@
+UNSPLASH LICENSE NOTE
+Read on 2026-12-29:
+  https://unsplash.com/license
+  https://unsplash.com/terms
+  https://help.unsplash.com/en/articles/2612329-releases-and-trademarks
+This is a summary, not legal advice. These are free Unsplash photos, not Unsplash+.
+
+Allowed: free commercial use and editing. Credit is optional.
+
+Not allowed: selling photos without significant changes; building a competing service;
+machine learning datasets, or technology meant to identify people.
+
+Model releases: NOT DOCUMENTED for these photos. The terms say the license does not
+include the right to use recognizable people's images. Contributors agree their uploads
+have releases, but Unsplash does not guarantee it and suggests asking the contributor.
+
+Every photo in this folder is an unresolved candidate for a public store listing.
+Unsplash bans scripts and scrapers; these were downloaded one at a time.
