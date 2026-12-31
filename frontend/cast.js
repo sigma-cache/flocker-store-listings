@@ -10,17 +10,19 @@ window.flockerCast = {
     return record?.cast?.[id] || id;
   },
   swap(data, record, from, to) {
-    const cast = record.cast ||= {};
     const people = data.people;
     // The preview falls back to the original person if a saved replacement left the repo.
     // Repair that substitution and its reverse without transferring the missing ID.
-    if (!Object.hasOwn(people, this.current(record, from))) delete cast[from];
-    for (const [id, replacement] of Object.entries(cast)) {
-      if (replacement === from && !Object.hasOwn(people, id)) delete cast[id];
+    if (record.cast) {
+      if (!Object.hasOwn(people, this.current(record, from))) delete record.cast[from];
+      for (const [id, replacement] of Object.entries(record.cast)) {
+        if (replacement === from && !Object.hasOwn(people, id)) delete record.cast[id];
+      }
     }
     const current = this.current(record, from);
     if (current === to) return;
     const other = Object.keys(people).find((id) => this.current(record, id) === to);
+    const cast = record.cast ||= {};
     if (from === to) delete cast[from];
     else cast[from] = to;
     if (other === current) delete cast[other];
