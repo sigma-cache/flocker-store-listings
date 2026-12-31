@@ -76,6 +76,19 @@
     frame.src = `index.html?listing=1&editor-preview=${++previewTick}&platform=${platform.value}#${selectedRoute}`;
     fitPreview();
   }
+  function missingDraftChoices() {
+    const cast = [...draft.events, ...draft.posts, ...draft.listing];
+    const ids = new Set(cast.flatMap((record) => Object.entries(record.cast || {}).flat()));
+    const faces = [...ids].filter((id) => !Object.hasOwn(draft.people, id))
+      .map((id) => saved?.missingFaces?.[id] || id);
+    const portraits = Object.values(draft.people).flatMap((person) => [person.photo, person.profilePhoto]);
+    const scenes = [...draft.events, ...draft.posts].flatMap((record) => record.images || []);
+    const photos = (saved?.missingPhotos || []).filter((src) => portraits.includes(src) || scenes.includes(src));
+    const warnings = [];
+    if (faces.length) warnings.push(`Saved faces are no longer available: ${faces.join(", ")}. Choose a replacement.`);
+    if (photos.length) warnings.push(`Saved photos are missing: ${photos.map((src) => src.split("/").pop()).join(", ")}. Choose a replacement photo.`);
+    return warnings.join(" ");
+  }
   function updateActions() {
     saveButton.disabled = !online || viewingDefaults || !dirty || saving || Boolean(pendingPhotos || draftError);
     exportButton.disabled = !online || exporting || Boolean(pendingPhotos || draftError);
@@ -84,11 +97,11 @@
     draftToggle.textContent = viewingDefaults ? "Return to my draft" : "View repo defaults";
     draftSummary.textContent = viewingDefaults
       ? "Viewing repo defaults. Your draft is safe."
-      : saved?.legacy
+      : missingDraftChoices() || (saved?.legacy
         ? "This older draft may differ from the current repo defaults."
         : saved?.conflicts
           ? "Some repo defaults changed. Your saved choices are shown where both changed."
-          : "Your draft";
+          : "Your draft");
     form.inert = portraitGrid.inert = editPerson.disabled = !online || viewingDefaults || Boolean(draftError);
   }
   async function saveDraft() {
@@ -105,7 +118,7 @@
       });
       if (!response.ok) throw new Error();
       dirty = revision !== savingRevision;
-      if (!saved?.legacy) saved = { content: draft };
+      if (!saved?.legacy) saved = { ...saved, conflicts: false, content: draft };
       status.textContent = dirty ? "Unsaved changes" : "Draft saved";
     } catch {
       status.textContent = "Could not save. Select Save to try again.";
@@ -180,7 +193,8 @@
   const sceneMime = "application/x-flocker-scenes";
   const libraryType = { faces: faceMime, scenes: sceneMime };
   function currentFace(id) {
-    return casting.current(casting.record(data, selectedRoute), id);
+    const selected = casting.current(casting.record(data, selectedRoute), id);
+    return Object.hasOwn(data.people, selected) ? selected : id;
   }
   function chooseLibrary(kind) {
     library = kind;

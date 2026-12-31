@@ -11,6 +11,11 @@ export function rebaseDraft({ base, content }, defaults) {
 
   function merge(previous, saved, latest, path = []) {
     if (isDeepStrictEqual(saved, previous)) return latest;
+    // A removed person cannot be reintroduced by an edit to their old profile.
+    if (path.length === 2 && path[0] === "people" && previous && latest === undefined) {
+      conflicts = true;
+      return undefined;
+    }
     if (isDeepStrictEqual(latest, previous) || isDeepStrictEqual(saved, latest)) return saved;
 
     const key = path.length === 1 ? recordKeys[path[0]] : undefined;
@@ -39,4 +44,15 @@ export function rebaseDraft({ base, content }, defaults) {
   }
 
   return { content: merge(base, content, defaults), conflicts };
+}
+
+export function unavailableCastIds(record, people) {
+  return new Set(Object.entries(record?.cast || {}).flat().filter((id) => !Object.hasOwn(people, id)));
+}
+
+export function listingCast(content, route) {
+  const [type, id] = route.split("/");
+  if (type === "feed" || type === "event") return content.events.find((event) => event.id === id);
+  if (type === "post") return content.posts.find((post) => post.id === id);
+  return content.listing.find((shot) => shot.route === route);
 }

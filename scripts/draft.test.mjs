@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { rebaseDraft } from "./draft.mjs";
+import { listingCast, rebaseDraft, unavailableCastIds } from "./draft.mjs";
 
 test("keeps explicit edits and adopts current defaults by record identity", () => {
   const base = {
@@ -64,4 +64,19 @@ test("keeps an explicit field removal while picking up untouched defaults", () =
     conflicts: true,
     content: { posts: [{ id: "pool", count: 3 }] },
   });
+});
+
+test("keeps the unavailable swap visible without reintroducing a removed person", () => {
+  const base = {
+    people: { malik: { name: "Malik" }, leo: { name: "Leo" } },
+    events: [{ id: "pool" }],
+  };
+  const content = {
+    people: { malik: { name: "Malik" }, leo: { name: "My Leo" } },
+    events: [{ id: "pool", cast: { malik: "leo", leo: "malik" } }],
+  };
+  const defaults = { people: { malik: { name: "Malik" } }, events: base.events };
+  const result = rebaseDraft({ base, content }, defaults);
+  assert.deepEqual(result, { content: { people: defaults.people, events: content.events }, conflicts: true });
+  assert.deepEqual([...unavailableCastIds(listingCast(result.content, "feed/pool"), result.content.people)], ["leo"]);
 });

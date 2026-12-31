@@ -39,7 +39,7 @@ npm start
 
 The first run prepares the pinned Playwright renderer and Chromium, builds the gallery, and opens [the local editor](http://127.0.0.1:4173/). Keep the launcher running while editing. For an AI without a desktop browser, `npm start -- --no-open` prints the address for its browser tool.
 
-The editor saves your work in `app-previews/editor-draft.json`. Changes you make in the editor carry forward while untouched fields follow the current repo defaults. The editor marks conflicts and lets you switch to **View repo defaults** and back to your draft without losing your edits. Older drafts stay intact and get a notice when they cover the current defaults. Keep this local file if you move the checkout.
+The editor saves your work in `app-previews/editor-draft.json`. Changes you make in the editor carry forward while untouched fields follow the current repo defaults. The editor marks conflicts and lets you switch to **View repo defaults** and back to your draft without losing your edits. Older drafts stay intact and get a notice when they cover the current defaults. If the editor names a retired face or missing photo, pick a replacement in that listing before exporting. Keep this local file if you move the checkout.
 
 Click a face to replace that cast member in the listing. An event’s feed and detail shots share the same cast. Use the file picker or drop a local photo onto a photo field to import it. Record the photo’s source and license in the listing’s notes.
 

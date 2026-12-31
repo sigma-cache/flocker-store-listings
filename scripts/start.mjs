@@ -17,18 +17,21 @@ const require = createRequire(import.meta.url);
 const env = { ...process.env, FLOCKER_SHOT_DIR: previews };
 const openWindow = !process.argv.includes("--no-open");
 
-function run(command, args) {
+function run(command, args, signal) {
   const child = spawn(command, args, {
     cwd: root,
     env,
     stdio: "inherit",
+    signal,
     shell: process.platform === "win32" && command === npm,
   });
   return new Promise((resolve, reject) => {
-    child.once("error", reject);
-    child.once("exit", (code, signal) => {
-      if (code === 0) resolve();
-      else reject(new Error(`${command} ${args.join(" ")} exited with ${signal || code}.`));
+    child.once("error", (error) => {
+      if (error.name !== "AbortError") reject(error);
+    });
+    child.once("exit", (code, reason) => {
+      if (code === 0 || signal?.aborted) resolve();
+      else reject(new Error(`${command} ${args.join(" ")} exited with ${reason || code}.`));
     });
   });
 }
@@ -157,21 +160,34 @@ async function main() {
     return;
   }
 
+  const lifetime = new AbortController();
+  const stop = () => lifetime.abort();
+  process.once("SIGINT", stop);
+  process.once("SIGTERM", stop);
   let stopped = false;
   let failure;
-  const editor = run(process.execPath, ["scripts/editor.mjs"]).catch((error) => {
+  const editor = run(process.execPath, ["scripts/editor.mjs"], lifetime.signal).catch((error) => {
     failure = error;
   }).finally(() => { stopped = true; });
-  for (let attempt = 0; attempt < 20 && !stopped; attempt++) {
-    if (await probe(url) === "editor") {
-      await openBrowser(url);
-      await editor;
-      if (failure) throw failure;
-      return;
+  try {
+    for (let attempt = 0; attempt < 20 && !stopped && !lifetime.signal.aborted; attempt++) {
+      if (await probe(url) === "editor") {
+        await openBrowser(url);
+        await editor;
+        if (failure) throw failure;
+        return;
+      }
+      await setTimeout(200);
     }
-    await setTimeout(200);
+    if (!lifetime.signal.aborted) {
+      throw failure || new Error(`The editor did not respond at ${url}.`);
+    }
+  } finally {
+    stop();
+    await editor;
+    process.off("SIGINT", stop);
+    process.off("SIGTERM", stop);
   }
-  throw failure || new Error(`The editor did not respond at ${url}.`);
 }
 
 main().catch((error) => {
