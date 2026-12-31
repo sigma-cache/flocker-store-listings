@@ -31,13 +31,16 @@ Engineers use the native simulators to maintain parity and the local Playwright 
 
 ## Start the editor
 
-Run this from the repo root. Node.js 22 or newer is required.
+On a Mac with Homebrew, run these two commands from the repo root. Run **make install** on the first setup and again after dependency updates. Use **make run** whenever you want to open the editor.
 
 ```sh
-npm start
+make install
+make run
 ```
 
-The first run prepares the pinned Playwright renderer and Chromium, builds the gallery, and opens [the local editor](http://127.0.0.1:4173/). Keep the launcher running while editing. For an AI without a desktop browser, `npm start -- --no-open` prints the address for its browser tool.
+**make install** uses npm to install the pinned renderer and Chromium. It reuses Node 22 or newer when available and uses Homebrew to install Node 24 if needed. [Homebrew Node 24 formula](https://formulae.brew.sh/formula/node@24)
+
+**make run** calls `npm start`, prepares the gallery, and opens [the local editor](http://127.0.0.1:4173/). Keep it running while editing. An AI with a browser tool can use `make run NO_OPEN=1` and open the address printed by the launcher.
 
 The editor saves your work in `app-previews/editor-draft.json`. Changes you make in the editor carry forward while untouched fields follow the current repo defaults. The editor marks conflicts and lets you switch to **View repo defaults** and back to your draft without losing your edits. Older drafts stay intact and get a notice when they cover the current defaults. If the editor names a retired face or missing photo, pick a replacement in that listing before exporting. Keep this local file if you move the checkout.
 
@@ -56,7 +59,7 @@ node scripts/capture.mjs ios capture                 # app screen alone
 node scripts/capture.mjs ios listing feed/pool       # just the selected shot
 ```
 
-`npm start` prepares the same renderer used for batch exports. For an existing setup, `PLAYWRIGHT_MODULE` can point at an installed Playwright package and `CHROME_BIN` can point at a local Chrome executable. Set `FLOCKER_SHOT_DIR` to write exports to a different folder. Batch output starts from the scripted RSVP and save defaults so the same edit gives the same result.
+`make install` prepares the same renderer used for batch exports. For an existing setup, `PLAYWRIGHT_MODULE` can point at an installed Playwright package and `CHROME_BIN` can point at a local Chrome executable. Set `FLOCKER_SHOT_DIR` to write exports to a different folder. Batch output starts from the scripted RSVP and save defaults so the same edit gives the same result.
 
 ## Review screenshots on desktop
 

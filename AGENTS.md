@@ -4,7 +4,7 @@ Read the [listing workflow skill](skills/flocker-listing-workflow/SKILL.md) for 
 
 When Zoe asks to open or run the tool, start at the repo root:
 
-1. Run `npm start` and keep the session running. It prepares the renderer and gallery, then opens the editor.
+1. On a fresh Mac checkout, run `make install` first. Run `make run` and keep the session running. It prepares the gallery and opens the editor. With a browser tool, use `make run NO_OPEN=1` and open the printed address.
 2. Verify that [the editor](http://127.0.0.1:4173/) shows photo thumbnails, that the center preview loads, and that the cast library shows faces. If the launcher reports a missing asset, identify the file from its output.
 3. Help Zoe choose a listing, change a face or scene, save her draft, and download a PNG. Use the editor for those choices and preserve her local draft. Native app comparisons are part of maintaining the kit.
 
