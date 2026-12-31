@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import { listingCast, rebaseDraft, unavailableCastIds } from "./draft.mjs";
 
 test("keeps explicit edits and adopts current defaults by record identity", () => {
@@ -79,4 +81,27 @@ test("keeps the unavailable swap visible without reintroducing a removed person"
   const result = rebaseDraft({ base, content }, defaults);
   assert.deepEqual(result, { content: { people: defaults.people, events: content.events }, conflicts: true });
   assert.deepEqual([...unavailableCastIds(listingCast(result.content, "feed/pool"), result.content.people)], ["leo"]);
+});
+
+const castContext = { window: {} };
+runInNewContext(readFileSync(new URL("../frontend/cast.js", import.meta.url), "utf8"), castContext);
+const casting = castContext.window.flockerCast;
+
+test("one new selection clears a retired person in a chain of saved cast swaps", () => {
+  const data = { people: { malik: {}, ben: {}, ari: {} } };
+  const record = { cast: { malik: "ben", leo: "malik", ben: "leo" } };
+  casting.swap(data, record, "malik", "ari");
+  assert.equal(casting.current(record, "malik"), "ari");
+  assert.equal(casting.current(record, "ari"), "ben");
+  assert.equal(casting.current(record, "ben"), "malik");
+  assert.equal(unavailableCastIds(record, data.people).size, 0);
+});
+
+test("one new selection clears a swap whose original person was retired", () => {
+  const data = { people: { leo: {}, ben: {} } };
+  const record = { cast: { malik: "leo", leo: "malik" } };
+  casting.swap(data, record, "leo", "ben");
+  assert.equal(casting.current(record, "leo"), "ben");
+  assert.equal(casting.current(record, "ben"), "leo");
+  assert.equal(unavailableCastIds(record, data.people).size, 0);
 });
